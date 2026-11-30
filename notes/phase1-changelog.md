@@ -3856,3 +3856,29 @@ Agent: Claude Code
 - **Status:** In progress; no rule built until the owner answers.
 
 Agent: Claude Code
+
+## 220. ROADMAP.md brought up to #219 (2026-11-30)
+
+- **What:** the Phase 9 lite row's M6 text now covers AmpC at every site (#212, live since #216), case library v2
+  (#213 to #219: unique surnames, negative controls naming the finding they must not produce, Batch A approved, Batch
+  B awaiting the owner's decisions) and the order to M6's exit (Batches B and C, then the frozen evaluation build,
+  #209). Case counts read from `clinical/scenarios/cases` on this branch: 32 cases (16 findings, 12 negative controls,
+  4 ambiguous), 30 approved; knowledge base 0.13.0. Status date 2026-11-30.
+- **Checked:** the website's roadmap generator parses the file with no blocked terms.
+- **Base:** `claude/batch-b-sources` (#217 to #219), so it merges after that branch.
+
+Agent: Claude Code
+
+## 221. The agent image with Batch A pinned (2026-11-30)
+
+- **Image:** clinical-images run 581 for the merge of #217 to #219 (commit cf10aff); its build job passed.
+  Agent `sha256:ff69dccc…` (pulled: knowledge base 0.13.0). `scripts/clinical/verify-images.sh` verifies the
+  signature and SBOM attestation of all four pinned images. The gateway is unchanged and stays pinned.
+- **Also on this branch:** #220 (ROADMAP.md up to #219), which merged into `claude/batch-b-sources` after that branch
+  had already reached main, so it reaches main here.
+- **Deploy (owner run, operator-laptop):** `scripts/clinical/verify-images.sh`; `kubectl diff -k k8s/clinical` (the
+  agent's image only); `kubectl apply -k k8s/clinical`; rollout status for the agent; then
+  `scripts/clinical/load-scenarios.sh` (Batch A's new orders and problems) and a baseline save. Check Hal Pritchard
+  and Fern Whitcombe in LocumView Clinical: each shows the new finding.
+
+Agent: Claude Code
