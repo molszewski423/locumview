@@ -1,6 +1,6 @@
 {
   "_note": "Knowledge base for the Phase 9 lite rules (plan M4). Versioned with the rules: raise version on every change. Every rule names the references in clinical/scenarios/citations.json it rests on. Codes: RxNorm (prescribed products), LOINC (susceptibility results), SNOMED CT (organisms, specimens), ICD-10-CM (problems). Group inducible-ampc holds IDSA 2026's moderate-risk AmpC organisms (Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii, Hafnia alvei) by SNOMED CT code; 62592009 is one concept that also carries the former name Enterobacter aerogenes. IDSA's low-risk Serratia, Morganella and Providencia are deliberately not in it.",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "agents": {
     "amoxicillin": {"display": "Amoxicillin"},
     "ampicillin": {"display": "Ampicillin", "covers_listeria": true},
@@ -12,10 +12,12 @@
     "cefotaxime": {"display": "Cefotaxime", "third_generation_cephalosporin": true},
     "ceftazidime": {"display": "Ceftazidime", "third_generation_cephalosporin": true},
     "cephalexin": {"display": "Cephalexin"},
-    "ciprofloxacin": {"display": "Ciprofloxacin", "oral_bioequivalent": true},
+    "ciprofloxacin": {"display": "Ciprofloxacin", "oral_bioequivalent": true, "qt_label": "fda-ciprofloxacin-label"},
     "daptomycin": {"display": "Daptomycin"},
     "ertapenem": {"display": "Ertapenem", "anaerobic": true},
-    "levofloxacin": {"display": "Levofloxacin", "oral_bioequivalent": true},
+    "fluconazole": {"display": "Fluconazole", "oral_bioequivalent": true},
+    "levofloxacin": {"display": "Levofloxacin", "oral_bioequivalent": true, "qt_label": "fda-levofloxacin-label"},
+    "linezolid": {"display": "Linezolid", "oral_bioequivalent": true, "serotonergic_interaction": true},
     "meropenem": {"display": "Meropenem", "anaerobic": true, "covers_listeria": true},
     "metronidazole": {"display": "Metronidazole", "anaerobic": true, "anaerobic_only": true, "oral_bioequivalent": true},
     "nafcillin": {"display": "Nafcillin", "antistaphylococcal_beta_lactam": true},
@@ -50,7 +52,22 @@
     "atorvastatin": {"display": "Atorvastatin", "class": "statin"},
     "rosuvastatin": {"display": "Rosuvastatin", "class": "statin"},
     "tacrolimus": {"display": "Tacrolimus", "class": "calcineurin-inhibitor"},
-    "cyclosporine": {"display": "Cyclosporine", "class": "calcineurin-inhibitor"}
+    "cyclosporine": {"display": "Cyclosporine", "class": "calcineurin-inhibitor"},
+    "warfarin": {"display": "Warfarin", "systemic_anticoagulant": true, "label": "fda-warfarin-label"},
+    "escitalopram": {"display": "Escitalopram", "serotonergic": true},
+    "citalopram": {"display": "Citalopram", "serotonergic": true},
+    "sertraline": {"display": "Sertraline", "serotonergic": true},
+    "fluoxetine": {"display": "Fluoxetine", "serotonergic": true},
+    "paroxetine": {"display": "Paroxetine", "serotonergic": true},
+    "duloxetine": {"display": "Duloxetine", "serotonergic": true},
+    "venlafaxine": {"display": "Venlafaxine", "serotonergic": true},
+    "amitriptyline": {"display": "Amitriptyline", "serotonergic": true},
+    "buspirone": {"display": "Buspirone", "serotonergic": true},
+    "sumatriptan": {"display": "Sumatriptan", "serotonergic": true},
+    "tramadol": {"display": "Tramadol", "class": "opioid", "serotonergic": true},
+    "fentanyl": {"display": "Fentanyl", "class": "opioid", "serotonergic": true},
+    "methadone": {"display": "Methadone", "class": "opioid", "serotonergic": true},
+    "meperidine": {"display": "Meperidine", "class": "opioid", "serotonergic": true}
   },
   "ade_conditions": {
     "_note": "Problems the medication-safety rules read, by ICD-10-CM prefix, kept apart from the infection conditions. diarrhea: SHM's bowel regimen recommendation applies when the patient is not having diarrhea (#201).",
@@ -60,7 +77,8 @@
   "labs": {
     "_note": "Laboratory results the medication-safety rules read, by LOINC code (Batch B, #224).",
     "platelets": ["777-3", "26515-7"],
-    "creatine-kinase": ["2157-6"]
+    "creatine-kinase": ["2157-6"],
+    "qtc": ["8636-3"]
   },
   "interactions": {
     "_note": "Drug pairs from the labels, one row each (case library v2: a new pair is a row with its source, not new code). 'drug' is the restricted drug the finding names; 'with' the drug that restricts it. Text is the label's own advice (Paxlovid Table 2 and Eliquis 2.6/7.1, read 2026-11-30).",
@@ -77,7 +95,13 @@
     "paxlovid-tacrolimus": {"with": "nirmatrelvir-ritonavir", "drug": "tacrolimus", "refs": ["fda-paxlovid-label"],
       "text": "Nirmatrelvir-ritonavir raises tacrolimus levels. Avoid the combination when close monitoring of tacrolimus levels is not feasible; if they are given together, adjust the tacrolimus dose, monitor levels and adverse reactions closely during and after treatment, and obtain expert consultation."},
     "paxlovid-cyclosporine": {"with": "nirmatrelvir-ritonavir", "drug": "cyclosporine", "refs": ["fda-paxlovid-label"],
-      "text": "Nirmatrelvir-ritonavir raises cyclosporine levels. Avoid the combination when close monitoring of cyclosporine levels is not feasible; if they are given together, adjust the cyclosporine dose, monitor levels and adverse reactions closely during and after treatment, and obtain expert consultation."}
+      "text": "Nirmatrelvir-ritonavir raises cyclosporine levels. Avoid the combination when close monitoring of cyclosporine levels is not feasible; if they are given together, adjust the cyclosporine dose, monitor levels and adverse reactions closely during and after treatment, and obtain expert consultation."},
+    "warfarin-tmp-smx": {"with": "warfarin", "drug": "trimethoprim-sulfamethoxazole", "refs": ["fda-warfarin-label", "fda-tmp-smx-label"],
+      "text": "Trimethoprim-sulfamethoxazole inhibits CYP2C9 and may prolong the prothrombin time on warfarin. Consider a non-interacting alternative if one would work. If it is needed, consider an empiric warfarin dose reduction, and monitor INR closely when it starts and when it stops."},
+    "warfarin-fluconazole": {"with": "warfarin", "drug": "fluconazole", "refs": ["fda-warfarin-label", "fda-fluconazole-label"],
+      "text": "Fluconazole inhibits CYP2C9 and can raise the prothrombin time on warfarin, with bleeding reported. Consider a non-interacting alternative if one would work. If it is needed, consider an empiric warfarin dose reduction, and monitor INR closely when it starts and when it stops."},
+    "warfarin-metronidazole": {"with": "warfarin", "drug": "metronidazole", "refs": ["fda-warfarin-label", "fda-metronidazole-label"],
+      "text": "Metronidazole inhibits CYP2C9 and potentiates the anticoagulant effect of warfarin. Consider a non-interacting alternative if one would work. If it is needed, consider an empiric warfarin dose reduction, and monitor INR closely when it starts and when it stops."}
   },
   "ade_products": {
     "1364435": "apixaban", "854235": "enoxaparin", "1114198": "rivaroxaban",
@@ -111,7 +135,12 @@
     "617311": "atorvastatin", "259255": "atorvastatin",
     "859747": "rosuvastatin", "859751": "rosuvastatin",
     "198377": "tacrolimus", "198378": "tacrolimus",
-    "241834": "cyclosporine"
+    "241834": "cyclosporine",
+    "855332": "warfarin", "855302": "warfarin", "855288": "warfarin",
+    "349332": "escitalopram", "200371": "citalopram", "312941": "sertraline", "310385": "fluoxetine",
+    "1738495": "paroxetine", "596934": "duloxetine", "313585": "venlafaxine", "856834": "amitriptyline",
+    "866083": "buspirone", "313161": "sumatriptan", "835603": "tramadol", "1735003": "fentanyl",
+    "864706": "methadone", "861476": "meperidine"
   },
   "products": {
     "1659149": "piperacillin-tazobactam",
@@ -125,6 +154,10 @@
     "1721476": "ampicillin",
     "1807513": "vancomycin",
     "403920": "daptomycin", "1996246": "daptomycin",
+    "311347": "linezolid", "1662285": "linezolid",
+    "309309": "ciprofloxacin",
+    "197698": "fluconazole", "197700": "fluconazole",
+    "198335": "trimethoprim-sulfamethoxazole", "311681": "metronidazole",
     "309114": "cephalexin",
     "311683": "metronidazole"
   },
@@ -188,7 +221,8 @@
     "afebrile_hours": 24,
     "listeria_age": 50, "listeria_age_who": 60,
     "hit_fall_fraction": 0.5, "hit_onset_days": [5, 10],
-    "daptomycin_ck": 1000, "daptomycin_ck_without_symptoms": 2000
+    "daptomycin_ck": 1000, "daptomycin_ck_without_symptoms": 2000,
+    "qtc_ms": 500, "qtc_rise_ms": 60
   },
   "why": {
     "_note": "One fixed line per rule (and variant) that the finding's data carries as 'Why it matters', so the model restates a reviewed reason instead of writing its own; 'key' is the term try_explanations.py checks the explanation keeps (owner decision, 2026-11-12).",
@@ -207,7 +241,9 @@
     "suspected-hit": {"text": "ASH 2018 recommends estimating the probability of heparin-induced thrombocytopenia with the 4Ts score, and stopping heparin and starting a non-heparin anticoagulant when the score is intermediate or high", "key": "4Ts"},
     "daptomycin-high-ck": {"text": "daptomycin can cause myopathy and rhabdomyolysis; the label calls for weekly CK monitoring, more often with a statin, and stopping daptomycin at the CK levels it gives", "key": "myopathy"},
     "daptomycin-pneumonia": {"text": "daptomycin is not indicated for pneumonia; in community-acquired pneumonia trials it lacked therapeutic effectiveness", "key": "pneumonia"},
-    "drug-interaction": {"text": "the label of one of the drugs restricts this combination", "key": "label"}
+    "drug-interaction": {"text": "the label of one of the drugs restricts this combination", "key": "label"},
+    "linezolid-serotonergic": {"text": "the linezolid label reports serotonin syndrome, including fatal cases, when it is given with serotonergic drugs", "key": "serotonin"},
+    "fluoroquinolone-qtc": {"text": "fluoroquinolones prolong the QT interval and can cause torsade de pointes; their labels say to avoid them with known QT prolongation", "key": "QT"}
   },
   "rules": {
     "bug-drug-mismatch": {"module": "stewardship", "refs": ["clsi-m100", "idsa-shea-asp-2016"]},
@@ -223,6 +259,8 @@
     "suspected-hit": {"module": "ade", "refs": ["ash-hit-2018"]},
     "daptomycin-high-ck": {"module": "ade", "refs": ["fda-daptomycin-label"]},
     "daptomycin-pneumonia": {"module": "stewardship", "refs": ["fda-daptomycin-label", "ats-idsa-cap-2019"]},
-    "drug-interaction": {"module": "ade", "refs": ["fda-paxlovid-label", "fda-apixaban-label", "fda-rivaroxaban-label"]}
+    "drug-interaction": {"module": "ade", "refs": ["fda-paxlovid-label", "fda-apixaban-label", "fda-rivaroxaban-label", "fda-warfarin-label", "fda-tmp-smx-label", "fda-fluconazole-label", "fda-metronidazole-label"]},
+    "linezolid-serotonergic": {"module": "ade", "refs": ["fda-linezolid-label"]},
+    "fluoroquinolone-qtc": {"module": "ade", "refs": ["fda-levofloxacin-label", "fda-ciprofloxacin-label", "aha-torsade-2010"]}
   }
 }

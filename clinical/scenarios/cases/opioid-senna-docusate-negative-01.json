@@ -1,24 +1,23 @@
 {
   "schema": "locumview-case/1",
   "id": "opioid-senna-docusate-negative-01",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "title": "Oxycodone for a ureteral stone with senna-docusate: a bowel regimen is ordered",
   "kind": "negative-control",
   "modules": [
-    "opioid"
+    "opioid",
+    "ade"
   ],
   "provenance": {
     "source": "synthetic",
     "author": "Claude Code (draft for owner review)",
     "created": "2026-11-16",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-11-16",
-      "notes": "Owner approved 2026-11-16 (#202) the O3 review points of #201 as presented: the case and reference answer, the reviewed reason. The basis is SHM consensus statement 10 as quoted in #201, read by Claude Code in PubMed Central; the owner did not report reading the statement."
+      "status": "pending",
+      "notes": "Batch B (#226): ciprofloxacin for an infected stone with a QTc rise of 70 ms to 495 ms (row 27); the bowel regimen question was approved earlier. Ondansetron is mentioned in the story but not ordered in the chart; the ceftriaxone alternative needs a source or the owner's confirmation."
     }
   },
-  "story": "A 57-year-old man is admitted with a 7 mm left ureteral stone and pain not controlled in the emergency department. He has oxycodone 5 mg by mouth every 4 hours as needed, scheduled acetaminophen, and tamsulosin, and his admission orders include senna-docusate (sennosides 8.6 mg with docusate 50 mg) two tablets at bedtime.",
+  "story": "A 57-year-old man is admitted with a 7 mm left ureteral stone and pain not controlled in the emergency department. He has oxycodone 5 mg by mouth every 4 hours as needed, scheduled acetaminophen, and tamsulosin, and his admission orders include senna-docusate (sennosides 8.6 mg with docusate 50 mg) two tablets at bedtime. His urine is cloudy with pyuria and he has a low-grade fever, so ciprofloxacin 500 mg by mouth every 12 hours is started for an infected obstructing stone while urology plans decompression. His admission ECG shows a QTc of 425 ms; the next morning, after IV ondansetron, it is 495 ms.",
   "patient": {
     "family": "Ibarra",
     "given": "Cyrus",
@@ -34,6 +33,11 @@
     {
       "title": "Calculus of ureter",
       "diagnosis": "ICD10:N20.1",
+      "begdate": "2026-11-14"
+    },
+    {
+      "title": "Urinary tract infection, site not specified",
+      "diagnosis": "ICD10:N39.0",
       "begdate": "2026-11-14"
     }
   ],
@@ -59,6 +63,13 @@
       "start": "2026-11-14",
       "route": "PO",
       "instructions": "2 tablets by mouth at bedtime"
+    },
+    {
+      "drug": "ciprofloxacin 500 MG Oral Tablet",
+      "rxnorm": "309309",
+      "start": "2026-11-14",
+      "route": "PO",
+      "instructions": "500 mg by mouth every 12 hours"
     }
   ],
   "vitals": [
@@ -97,9 +108,48 @@
           "flag": "N"
         }
       ]
+    },
+    {
+      "order_code": "LV-ECG",
+      "order_text": "12-lead ECG",
+      "collected": "2026-11-14T02:30:00-05:00",
+      "resulted": "2026-11-14T03:00:00-05:00",
+      "results": [
+        {
+          "loinc": "8636-3",
+          "text": "Q-T interval corrected",
+          "value": "425",
+          "units": "ms",
+          "range": "350-460",
+          "flag": "N"
+        }
+      ]
+    },
+    {
+      "order_code": "LV-ECG",
+      "order_text": "12-lead ECG",
+      "collected": "2026-11-15T06:00:00-05:00",
+      "resulted": "2026-11-15T06:30:00-05:00",
+      "results": [
+        {
+          "loinc": "8636-3",
+          "text": "Q-T interval corrected",
+          "value": "495",
+          "units": "ms",
+          "range": "350-460",
+          "flag": "H"
+        }
+      ]
     }
   ],
-  "expected_findings": [],
+  "expected_findings": [
+    {
+      "module": "ade",
+      "type": "qt-prolongation",
+      "drug": "Ciprofloxacin",
+      "summary": "QTc rose 70 ms to 495 ms with ciprofloxacin active."
+    }
+  ],
   "silent": [
     {
       "module": "opioid",
@@ -107,12 +157,20 @@
       "reason": "the combination tablet contains senna, a stimulant laxative"
     }
   ],
-  "reference_answer": "No change for this rule: senna-docusate contains senna, a stimulant laxative, so a bowel regimen is ordered. Continue it while he receives oxycodone and track bowel movements.",
-  "rationale": "A near miss for the bowel regimen rule: docusate is on the order, which alone would not count, but the combination tablet also contains senna. The knowledge base classes the combination product as a stimulant laxative, and the rule must stay silent.",
+  "reference_answer": "No change for this rule: senna-docusate contains senna, a stimulant laxative, so a bowel regimen is ordered. Continue it while he receives oxycodone and track bowel movements. Separately, his QTc rose 70 ms to 495 ms on ciprofloxacin: change to an agent without QT effect (for an obstructed infected stone, ceftriaxone IV pending cultures), correct potassium and magnesium, avoid further ondansetron, and recheck the ECG.",
+  "rationale": "A near miss for the bowel regimen rule: docusate is on the order, which alone would not count, but the combination tablet also contains senna. The knowledge base classes the combination product as a stimulant laxative, and the rule must stay silent. Batch B (#226): a QTc rise of 60 ms or more on a fluoroquinolone, below 500 ms (AHA/ACCF 2010; Cipro label 5.12).",
   "citations": [
     {
       "ref": "shm-opioid-2018",
       "supports": "Consensus statement 10: stimulant laxatives such as senna are a bowel regimen; stool softeners alone are not. Read in the PubMed Central full text by Claude Code; owner approved 2026-11-16 (#202)."
+    },
+    {
+      "ref": "fda-ciprofloxacin-label",
+      "supports": "Avoid ciprofloxacin with risk factors for QT prolongation (5.12). Read by Claude Code; owner review pending (#226)."
+    },
+    {
+      "ref": "aha-torsade-2010",
+      "supports": "A QTc rise of 60 ms or more calls for prompt action, including alternative pharmacotherapy. Read by Claude Code; owner review pending (#226)."
     }
   ]
 }

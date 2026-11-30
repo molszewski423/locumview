@@ -47,6 +47,53 @@
   }
  },
  {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "problem-list-item",
+      "display": "Problem List Item",
+      "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+     }
+    ]
+   }
+  ],
+  "clinicalStatus": {
+   "coding": [
+    {
+     "code": "active",
+     "display": "Active",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+    }
+   ]
+  },
+  "code": {
+   "coding": [
+    {
+     "code": "N39.0",
+     "display": "",
+     "system": "http://hl7.org/fhir/sid/icd-10"
+    }
+   ]
+  },
+  "id": "<Condition#2>",
+  "onsetDateTime": "2026-11-14T00:00:00+00:00",
+  "recordedDate": "2026-11-14T00:00:00+00:00",
+  "resourceType": "Condition",
+  "subject": {
+   "reference": "Patient/<Patient#1>"
+  },
+  "verificationStatus": {
+   "coding": [
+    {
+     "code": "unconfirmed",
+     "display": "Unconfirmed",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+    }
+   ]
+  }
+ },
+ {
   "basedOn": [
    {
     "reference": "ServiceRequest/<ServiceRequest#1>",
@@ -85,6 +132,102 @@
    {
     "display": "Creatinine [Mass/volume] in Serum or Plasma",
     "reference": "Observation/<Observation#1>",
+    "type": "Observation"
+   }
+  ],
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "basedOn": [
+   {
+    "reference": "ServiceRequest/<ServiceRequest#2>",
+    "type": "ServiceRequest"
+   }
+  ],
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "LAB",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "UNK",
+     "display": "unknown",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-14T08:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<DiagnosticReport#2>",
+  "issued": "2026-11-14T08:00:00+00:00",
+  "resourceType": "DiagnosticReport",
+  "result": [
+   {
+    "display": "Q-T interval corrected",
+    "reference": "Observation/<Observation#26>",
+    "type": "Observation"
+   }
+  ],
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "basedOn": [
+   {
+    "reference": "ServiceRequest/<ServiceRequest#3>",
+    "type": "ServiceRequest"
+   }
+  ],
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "LAB",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "UNK",
+     "display": "unknown",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-15T11:30:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<DiagnosticReport#3>",
+  "issued": "2026-11-15T11:30:00+00:00",
+  "resourceType": "DiagnosticReport",
+  "result": [
+   {
+    "display": "Q-T interval corrected",
+    "reference": "Observation/<Observation#27>",
     "type": "Observation"
    }
   ],
@@ -275,6 +418,58 @@
     {
      "code": "998740",
      "display": "docusate sodium 50 MG / sennosides, USP 8.6 MG Oral Tablet",
+     "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+    }
+   ]
+  },
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-14T00:00:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "dosageInstruction": [
+   {
+    "route": {
+     "coding": [
+      {
+       "code": "C38288",
+       "display": "Per Oris",
+       "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+     ]
+    }
+   }
+  ],
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<MedicationRequest#4>",
+  "intent": "order",
+  "medicationCodeableConcept": {
+   "coding": [
+    {
+     "code": "309309",
+     "display": "ciprofloxacin 500 MG Oral Tablet",
      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
     }
    ]
@@ -795,12 +990,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#28>",
+    "reference": "Observation/<Observation#30>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#27>",
+    "reference": "Observation/<Observation#29>",
     "type": "Observation"
    },
    {
@@ -830,7 +1025,7 @@
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#33>",
+    "reference": "Observation/<Observation#34>",
     "type": "Observation"
    },
    {
@@ -885,12 +1080,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#29>",
+    "reference": "Observation/<Observation#31>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#26>",
+    "reference": "Observation/<Observation#28>",
     "type": "Observation"
    },
    {
@@ -920,7 +1115,7 @@
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#34>",
+    "reference": "Observation/<Observation#35>",
     "type": "Observation"
    },
    {
@@ -1090,6 +1285,146 @@
    {
     "coding": [
      {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "8636-3",
+     "display": "Q-T interval corrected",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-14T08:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#26>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "N",
+      "display": "No",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "ms",
+     "system": "http://unitsofmeasure.org",
+     "unit": "ms",
+     "value": 460
+    },
+    "low": {
+     "code": "ms",
+     "system": "http://unitsofmeasure.org",
+     "unit": "ms",
+     "value": 350
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "ms",
+   "system": "http://unitsofmeasure.org",
+   "unit": "ms",
+   "value": 425
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "8636-3",
+     "display": "Q-T interval corrected",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-15T11:30:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#27>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "H",
+      "display": "High",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "ms",
+     "system": "http://unitsofmeasure.org",
+     "unit": "ms",
+     "value": 460
+    },
+    "low": {
+     "code": "ms",
+     "system": "http://unitsofmeasure.org",
+     "unit": "ms",
+     "value": 350
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "ms",
+   "system": "http://unitsofmeasure.org",
+   "unit": "ms",
+   "value": 495
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
       "code": "vital-signs",
       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
      }
@@ -1110,7 +1445,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#26>",
+  "id": "<Observation#28>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1149,7 +1484,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#27>",
+  "id": "<Observation#29>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1188,7 +1523,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#28>",
+  "id": "<Observation#30>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1227,7 +1562,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#29>",
+  "id": "<Observation#31>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1301,143 +1636,75 @@
    "end": "2026-11-15T12:30:00+00:00",
    "start": "2026-11-14T07:10:00+00:00"
   },
-  "id": "<Observation#30>",
-  "resourceType": "Observation",
-  "status": "final",
-  "subject": {
-   "reference": "Patient/<Patient#1>",
-   "type": "Patient"
-  }
- },
- {
-  "category": [
-   {
-    "coding": [
-     {
-      "code": "vital-signs",
-      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
-     }
-    ]
-   }
-  ],
-  "code": {
-   "coding": [
-    {
-     "code": "96607-7",
-     "display": "Blood pressure panel mean systolic and mean diastolic",
-     "system": "http://loinc.org"
-    }
-   ]
-  },
-  "component": [
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96608-5",
-       "display": "Systolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 141
-    }
-   },
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96609-3",
-       "display": "Diastolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 85
-    }
-   }
-  ],
-  "effectivePeriod": {
-   "end": "2026-11-15T12:30:00+00:00",
-   "start": "2026-11-14T07:10:00+00:00"
-  },
-  "id": "<Observation#31>",
-  "resourceType": "Observation",
-  "status": "final",
-  "subject": {
-   "reference": "Patient/<Patient#1>",
-   "type": "Patient"
-  }
- },
- {
-  "category": [
-   {
-    "coding": [
-     {
-      "code": "vital-signs",
-      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
-     }
-    ]
-   }
-  ],
-  "code": {
-   "coding": [
-    {
-     "code": "96607-7",
-     "display": "Blood pressure panel mean systolic and mean diastolic",
-     "system": "http://loinc.org"
-    }
-   ]
-  },
-  "component": [
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96608-5",
-       "display": "Systolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 141
-    }
-   },
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96609-3",
-       "display": "Diastolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 85
-    }
-   }
-  ],
-  "effectivePeriod": {
-   "end": "2026-11-15T12:30:00+00:00",
-   "start": "2026-11-14T07:10:00+00:00"
-  },
   "id": "<Observation#32>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "96607-7",
+     "display": "Blood pressure panel mean systolic and mean diastolic",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "component": [
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "96608-5",
+       "display": "Systolic blood pressure mean",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "code": "mm[Hg]",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mm[Hg]",
+     "value": 141
+    }
+   },
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "96609-3",
+       "display": "Diastolic blood pressure mean",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "code": "mm[Hg]",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mm[Hg]",
+     "value": 85
+    }
+   }
+  ],
+  "effectivePeriod": {
+   "end": "2026-11-15T12:30:00+00:00",
+   "start": "2026-11-14T07:10:00+00:00"
+  },
+  "id": "<Observation#33>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1548,6 +1815,80 @@
    "type": "Encounter"
   },
   "id": "<ServiceRequest#1>",
+  "intent": "order",
+  "performerType": {
+   "coding": [
+    {
+     "code": "159001",
+     "display": "Laboratory technician",
+     "system": "http://snomed.info/sct"
+    }
+   ]
+  },
+  "priority": "routine",
+  "resourceType": "ServiceRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-14T07:30:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "108252007",
+      "display": "Laboratory procedure",
+      "system": "http://snomed.info/sct"
+     }
+    ]
+   }
+  ],
+  "code": {},
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<ServiceRequest#2>",
+  "intent": "order",
+  "performerType": {
+   "coding": [
+    {
+     "code": "159001",
+     "display": "Laboratory technician",
+     "system": "http://snomed.info/sct"
+    }
+   ]
+  },
+  "priority": "routine",
+  "resourceType": "ServiceRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-15T11:00:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "108252007",
+      "display": "Laboratory procedure",
+      "system": "http://snomed.info/sct"
+     }
+    ]
+   }
+  ],
+  "code": {},
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<ServiceRequest#3>",
   "intent": "order",
   "performerType": {
    "coding": [

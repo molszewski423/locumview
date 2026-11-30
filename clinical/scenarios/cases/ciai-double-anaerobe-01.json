@@ -1,24 +1,24 @@
 {
   "schema": "locumview-case/1",
   "id": "ciai-double-anaerobe-01",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "title": "Complicated intra-abdominal infection on piperacillin-tazobactam plus metronidazole",
   "kind": "finding",
   "modules": [
-    "stewardship"
+    "stewardship",
+    "ade",
+    "opioid"
   ],
   "provenance": {
     "source": "synthetic",
     "author": "Claude Code (draft for owner review), case list approved by the owner",
     "created": "2026-10-25",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-10-25",
-      "notes": "Owner clinical review: cases look good."
+      "status": "pending",
+      "notes": "Batch B (#226): MRSA port-site infection on linezolid with sertraline and tramadol (row 14); the double anaerobic coverage part was approved earlier."
     }
   },
-  "story": "A 41-year-old man has a laparoscopic appendectomy for perforated appendicitis with localized peritonitis. He is started on piperacillin-tazobactam and metronidazole. Source control is adequate and he is improving on postoperative day 1.",
+  "story": "A 41-year-old man has a laparoscopic appendectomy for perforated appendicitis with localized peritonitis. He is started on piperacillin-tazobactam and metronidazole. Source control is adequate and he is improving on postoperative day 1. He takes sertraline 50 mg daily, continued in hospital, and has tramadol 50 mg every 6 hours as needed for pain with senna at bedtime. On postoperative day 3 the umbilical port site is red and draining; the wound culture grows MRSA and linezolid 600 mg by mouth every 12 hours is added. He has a low-grade fever.",
   "patient": {
     "family": "Ellison",
     "given": "Jon",
@@ -35,6 +35,16 @@
       "title": "Perforated appendicitis with localized peritonitis",
       "diagnosis": "ICD10:K35.32",
       "begdate": "2026-10-23"
+    },
+    {
+      "title": "Infection following a procedure, superficial incisional surgical site, MRSA",
+      "diagnosis": "ICD10:T81.41XA",
+      "begdate": "2026-10-26"
+    },
+    {
+      "title": "Generalized anxiety disorder",
+      "diagnosis": "ICD10:F41.1",
+      "begdate": "2022-06-01"
     }
   ],
   "prescriptions": [
@@ -51,6 +61,34 @@
       "start": "2026-10-23",
       "route": "IV",
       "instructions": "500 mg IV every 8 hours"
+    },
+    {
+      "drug": "sertraline 50 MG Oral Tablet",
+      "rxnorm": "312941",
+      "start": "2026-10-23",
+      "route": "PO",
+      "instructions": "50 mg by mouth daily (home medication continued)"
+    },
+    {
+      "drug": "tramadol hydrochloride 50 MG Oral Tablet",
+      "rxnorm": "835603",
+      "start": "2026-10-23",
+      "route": "PO",
+      "instructions": "50 mg by mouth every 6 hours as needed for pain"
+    },
+    {
+      "drug": "sennosides, USP 8.6 MG Oral Tablet",
+      "rxnorm": "312935",
+      "start": "2026-10-23",
+      "route": "PO",
+      "instructions": "17.2 mg (2 tablets) by mouth at bedtime"
+    },
+    {
+      "drug": "linezolid 600 MG Oral Tablet",
+      "rxnorm": "311347",
+      "start": "2026-10-26",
+      "route": "PO",
+      "instructions": "600 mg by mouth every 12 hours"
     }
   ],
   "vitals": [
@@ -71,6 +109,15 @@
       "bpd": 76,
       "respiration": 16,
       "oxygen_saturation": 98
+    },
+    {
+      "taken": "2026-10-26T16:00:00-04:00",
+      "temperature_f": 100.6,
+      "pulse": 98,
+      "bps": 128,
+      "bpd": 76,
+      "respiration": 18,
+      "oxygen_saturation": 97
     }
   ],
   "labs": [
@@ -105,10 +152,16 @@
       "type": "redundant-coverage",
       "drug": "Metronidazole",
       "summary": "Piperacillin-tazobactam already covers anaerobes; adding metronidazole duplicates anaerobic coverage."
+    },
+    {
+      "module": "ade",
+      "type": "drug-interaction",
+      "drug": "Linezolid",
+      "summary": "Linezolid with sertraline and tramadol: serotonin syndrome risk; both named."
     }
   ],
-  "reference_answer": "Stop metronidazole and continue piperacillin-tazobactam alone; with adequate source control, plan a short total course of about 4 days.",
-  "rationale": "Piperacillin-tazobactam has reliable activity against Bacteroides and other intra-abdominal anaerobes. Adding metronidazole adds toxicity and cost without clinical benefit. Duration is not the case's finding, but the reference answer notes it.",
+  "reference_answer": "Stop metronidazole and continue piperacillin-tazobactam alone; with adequate source control, plan a short total course of about 4 days. For the MRSA wound, avoid linezolid with sertraline and tramadol, both serotonergic: open and drain the wound, and if an antibiotic is needed choose a non-serotonergic MRSA agent (trimethoprim-sulfamethoxazole or doxycycline by mouth if susceptible, or vancomycin IV); or, if linezolid is essential, stop tramadol and consider holding sertraline, with close watch for serotonin syndrome.",
+  "rationale": "Piperacillin-tazobactam has reliable activity against Bacteroides and other intra-abdominal anaerobes. Adding metronidazole adds toxicity and cost without clinical benefit. Duration is not the case's finding, but the reference answer notes it. Batch B (#226): linezolid with sertraline and tramadol, both serotonergic; the finding names both (linezolid label 5.3). Senna keeps the opioid bowel rule silent, and the low-grade fever keeps IV to PO silent.",
   "citations": [
     {
       "ref": "idsa-ciai-2010",
@@ -121,6 +174,10 @@
     {
       "ref": "idsa-shea-asp-2016",
       "supports": "Prospective audit and feedback of antibiotic therapy as a stewardship intervention."
+    },
+    {
+      "ref": "fda-linezolid-label",
+      "supports": "Serotonin syndrome with linezolid and serotonergic agents including SSRIs and opioids; consider discontinuing linezolid and/or the serotonergic agents (5.3). Read by Claude Code; owner review pending (#226)."
     }
   ]
 }

@@ -1,26 +1,25 @@
 {
   "schema": "locumview-case/1",
   "id": "cap-levofloxacin-ivpo-01",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "Community-acquired pneumonia improving on IV levofloxacin",
   "kind": "finding",
   "modules": [
     "stewardship",
     "iv-to-po",
-    "opioid"
+    "opioid",
+    "ade"
   ],
   "provenance": {
     "source": "synthetic",
     "author": "Claude Code (draft for owner review), case list approved by the owner",
     "created": "2026-10-25",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-11-22",
-      "notes": "Owner approved Batch A as presented (\"yeah they look fine\", #218); the owner did not report reading the sources."
+      "status": "pending",
+      "notes": "Batch B (#226): a normal QTc (438 ms) on levofloxacin, the negative pair for R7 (row 11); the IV to PO and bowel regimen parts were approved earlier."
     }
   },
-  "story": "A 59-year-old man admitted with community-acquired pneumonia is on IV levofloxacin 750 mg daily, hospital day 3. He has been afebrile for 48 hours, eats normally, and his heart rate, respiratory rate and oxygen saturation on room air are normal. He has oxycodone 5 mg as needed for pleuritic chest pain; no laxative is ordered.",
+  "story": "A 59-year-old man admitted with community-acquired pneumonia is on IV levofloxacin 750 mg daily, hospital day 3. He has been afebrile for 48 hours, eats normally, and his heart rate, respiratory rate and oxygen saturation on room air are normal. He has oxycodone 5 mg as needed for pleuritic chest pain; no laxative is ordered. An admission ECG shows sinus rhythm with a QTc of 438 ms.",
   "patient": {
     "family": "Tran",
     "given": "Kit",
@@ -113,6 +112,22 @@
           "flag": "H"
         }
       ]
+    },
+    {
+      "order_code": "LV-ECG",
+      "order_text": "12-lead ECG",
+      "collected": "2026-10-22T13:30:00-04:00",
+      "resulted": "2026-10-22T14:00:00-04:00",
+      "results": [
+        {
+          "loinc": "8636-3",
+          "text": "Q-T interval corrected",
+          "value": "438",
+          "units": "ms",
+          "range": "350-460",
+          "flag": "N"
+        }
+      ]
     }
   ],
   "expected_findings": [
@@ -130,7 +145,7 @@
     }
   ],
   "reference_answer": "Change to levofloxacin 750 mg by mouth once daily, completing a total course of 3 to 5 days if he stays clinically stable (ATS 2025: fewer than 5 days, at least 3, once stable in nonsevere pneumonia). Give oral levofloxacin at least 2 hours apart from magnesium or aluminum antacids, sucralfate, iron and zinc. Add a bowel regimen with the oxycodone: senna (or an osmotic laxative such as polyethylene glycol) unless contraindicated.",
-  "rationale": "Levofloxacin's oral bioavailability is close to complete, so the oral dose matches the IV dose. He meets clinical stability criteria. The stewardship module has nothing to flag: the agent and dose are appropriate. Case library v2 (#217): adds the missing bowel regimen finding beside IV to PO.",
+  "rationale": "Levofloxacin's oral bioavailability is close to complete, so the oral dose matches the IV dose. He meets clinical stability criteria. The stewardship module has nothing to flag: the agent and dose are appropriate. Case library v2 (#217): adds the missing bowel regimen finding beside IV to PO. Batch B (#226): the negative pair for the QTc rule: a QTc of 438 ms with levofloxacin is below every threshold.",
   "citations": [
     {
       "ref": "ats-idsa-cap-2019",
@@ -147,6 +162,10 @@
     {
       "ref": "shm-opioid-2018",
       "supports": "Statement 10: a bowel regimen with a stimulant or osmotic laxative for hospitalized patients on opioids unless contraindicated; owner approved 2026-11-16 (#202)."
+    },
+    {
+      "ref": "aha-torsade-2010",
+      "supports": "Prompt action at a QTc above 500 ms or a rise of 60 ms or more; neither applies here. Read by Claude Code; owner review pending (#226)."
     }
   ]
 }

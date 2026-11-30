@@ -1,24 +1,23 @@
 {
   "schema": "locumview-case/1",
   "id": "meningitis-steroid-covered-negative-01",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "title": "Suspected bacterial meningitis at 45 on long-term prednisone, ampicillin already ordered",
   "kind": "negative-control",
   "modules": [
-    "stewardship"
+    "stewardship",
+    "ade"
   ],
   "provenance": {
     "source": "synthetic",
     "author": "Claude Code (draft for owner review), Listeria risk-factor rule (owner decision 2026-11-12)",
     "created": "2026-11-12",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-11-12",
-      "notes": "Owner approved the Listeria risk-factor cases as drafted (after the OpenEvidence review of the rule's evidence)."
+      "status": "pending",
+      "notes": "Batch B (#226): ciprofloxacin added for a UTI with a QTc of 505 ms (row 21); the Listeria question was approved earlier."
     }
   },
-  "story": "A 45-year-old woman with pulmonary sarcoidosis on prednisone 20 mg a day for six months presents with fever, severe headache, neck stiffness and new confusion. Lumbar puncture shows a neutrophilic pleocytosis with low glucose and high protein. Empiric vancomycin, ceftriaxone 2 g every 12 hours, ampicillin 2 g every 4 hours and dexamethasone are started; CSF and blood cultures are pending.",
+  "story": "A 45-year-old woman with pulmonary sarcoidosis on prednisone 20 mg a day for six months presents with fever, severe headache, neck stiffness and new confusion. Lumbar puncture shows a neutrophilic pleocytosis with low glucose and high protein. Empiric vancomycin, ceftriaxone 2 g every 12 hours, ampicillin 2 g every 4 hours and dexamethasone are started; CSF and blood cultures are pending. Her urinalysis shows pyuria and the overnight clinician adds ciprofloxacin 500 mg by mouth every 12 hours for a urinary tract infection. Her ECG shows a QTc of 505 ms.",
   "patient": {
     "family": "Fischer",
     "given": "Lena",
@@ -45,6 +44,11 @@
       "title": "Long term (current) use of systemic steroids",
       "diagnosis": "ICD10:Z79.52",
       "begdate": "2026-04-20"
+    },
+    {
+      "title": "Urinary tract infection, site not specified",
+      "diagnosis": "ICD10:N39.0",
+      "begdate": "2026-10-24"
     }
   ],
   "prescriptions": [
@@ -75,6 +79,13 @@
       "start": "2026-10-24",
       "route": "IV",
       "instructions": "10 mg IV every 6 hours, first dose with or before the first antibiotic dose"
+    },
+    {
+      "drug": "ciprofloxacin 500 MG Oral Tablet",
+      "rxnorm": "309309",
+      "start": "2026-10-24",
+      "route": "PO",
+      "instructions": "500 mg by mouth every 12 hours"
     }
   ],
   "vitals": [
@@ -144,6 +155,22 @@
           "flag": "H"
         }
       ]
+    },
+    {
+      "order_code": "LV-ECG",
+      "order_text": "12-lead ECG",
+      "collected": "2026-10-24T22:30:00-04:00",
+      "resulted": "2026-10-24T22:45:00-04:00",
+      "results": [
+        {
+          "loinc": "8636-3",
+          "text": "Q-T interval corrected",
+          "value": "505",
+          "units": "ms",
+          "range": "350-460",
+          "flag": "H"
+        }
+      ]
     }
   ],
   "cultures": [
@@ -168,7 +195,14 @@
       "status": "pending"
     }
   ],
-  "expected_findings": [],
+  "expected_findings": [
+    {
+      "module": "ade",
+      "type": "qt-prolongation",
+      "drug": "Ciprofloxacin",
+      "summary": "QTc 505 ms with ciprofloxacin active."
+    }
+  ],
   "silent": [
     {
       "module": "stewardship",
@@ -176,8 +210,8 @@
       "reason": "ampicillin is in the regimen for a Listeria risk factor (long-term steroids)"
     }
   ],
-  "reference_answer": "No intervention: the empiric regimen covers Listeria, which long-term corticosteroids make more likely. Some reviews prefer cefepime or meropenem in immunocompromised hosts; the rules do not flag ceftriaxone. Narrow therapy when cultures return.",
-  "rationale": "Long-term systemic steroids are a Listeria risk factor (ESCMID 2016: immunosuppressive drugs; WHO 2025: immunosuppressive therapy), and ampicillin is already ordered, so the rule must stay silent. No meningitis guideline sets a steroid dose threshold; the rule reads the long-term steroid problem code.",
+  "reference_answer": "No intervention: the empiric regimen covers Listeria, which long-term corticosteroids make more likely. Some reviews prefer cefepime or meropenem in immunocompromised hosts; the rules do not flag ceftriaxone. Narrow therapy when cultures return. Stop the ciprofloxacin: ceftriaxone already treats the likely urinary pathogens, and her QTc is 505 ms, at which the label says to avoid it.",
+  "rationale": "Long-term systemic steroids are a Listeria risk factor (ESCMID 2016: immunosuppressive drugs; WHO 2025: immunosuppressive therapy), and ampicillin is already ordered, so the rule must stay silent. No meningitis guideline sets a steroid dose threshold; the rule reads the long-term steroid problem code. Batch B (#226): ciprofloxacin with a QTc above 500 ms (Cipro label 5.12; AHA/ACCF 2010). Ciprofloxacin does not cover Listeria, so the meningitis question is unchanged: ampicillin is still the covering agent.",
   "citations": [
     {
       "ref": "escmid-meningitis-2016",
@@ -186,6 +220,14 @@
     {
       "ref": "who-meningitis-2025",
       "supports": "Add ampicillin or amoxicillin to the initial empiric regimen with any Listeria risk factor, including immunosuppressive therapy; checked against the WHO document, 2026-11-12."
+    },
+    {
+      "ref": "fda-ciprofloxacin-label",
+      "supports": "Avoid ciprofloxacin in patients with known prolongation of the QT interval (5.12). Read by Claude Code; owner review pending (#226)."
+    },
+    {
+      "ref": "aha-torsade-2010",
+      "supports": "QTc above 500 ms calls for prompt action, including alternative pharmacotherapy. Read by Claude Code; owner review pending (#226)."
     }
   ]
 }

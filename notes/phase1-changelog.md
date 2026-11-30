@@ -3973,3 +3973,51 @@ Agent: Claude Code
   save. Check in LocumView Clinical: Thea and Yara show suspected HIT, Quinn the two drug interactions.
 
 Agent: Claude Code
+
+## 226. Batch B: linezolid with serotonergic drugs, warfarin interactions, fluoroquinolone with a long QTc (review pending) (2026-11-30)
+
+- **Deployed first (#225, owner run 2026-11-30):** agent `sha256:7bea528…` and gateway `sha256:9087176…` applied,
+  `load-scenarios.sh`, baseline `openemr-baseline-save-1796063772`. Checked by Claude Code: `/healthz` 0.14.0; Thea's,
+  Yara's and Quinn's recorded read-backs give exactly their expected findings from the live agent.
+- **Rules (knowledge base 0.15.0):**
+  - `linezolid-serotonergic` (ADE, R3, type `drug-interaction`): linezolid with any active serotonergic drug, all
+    named. Serotonergic: the label's classes (SSRIs, SNRIs, tricyclics, buspirone, triptans) and the serotonergic
+    opioids tramadol, fentanyl, methadone and meperidine. Open for the owner: the label says "opioids, including
+    meperidine"; the knowledge base counts only the serotonergic opioids, so oxycodone or hydromorphone with linezolid
+    stays silent. Trazodone and mirtazapine are not counted (the plan left them to the owner).
+  - Warfarin rows in the interaction table (R6): trimethoprim-sulfamethoxazole, fluconazole, metronidazole. Wording
+    is option A (#223): a non-interacting alternative if one would work; if needed, consider an empiric warfarin dose
+    reduction with no percentage; monitor INR closely when it starts and when it stops (warfarin label 7.1, 7.4). The
+    table now reads antimicrobial orders as well as medication-safety drugs. BSH 2011 could not be read (the
+    publisher and Europe PMC refused automated access), so the findings cite the labels only and give no interval
+    in days; the owner can supply the BSH text.
+  - `fluoroquinolone-qtc` (ADE, R7, type `qt-prolongation`): levofloxacin or ciprofloxacin active and the latest QTc
+    (LOINC 8636-3) above 500 ms, or 60 ms or more above an earlier QTc (AHA/ACCF 2010's thresholds; the owner has
+    not stated a threshold; OpenEvidence question 7 is open). Cites the drug's own label.
+- **Sources, read by Claude Code 2026-11-30 (owner review pending):** warfarin (Jantoven, updated 2026-10-28) 7.1,
+  7.2 and Table 2, 7.4; Bactrim (updated 2024-12-30); Diflucan (updated 2026-04-02); Flagyl 375 capsules (updated
+  2026-05-22; the tablet label was not found); Cipro (updated 2026-03-02) 5.12. Zyvox 5.3, levofloxacin 5.11 and
+  AHA/ACCF 2010 as read 2026-11-22 (#219). Eight new citations.
+- **Cases (review pending), from the approved rows:** Sol Navarro (row 13: MRSA abscess drained on day 6, linezolid
+  with escitalopram; day 6 is inside the 7-day duration window, so his stop-date question stands); Jon Ellison (row
+  14: MRSA port-site infection, linezolid with sertraline and tramadol; senna added); Vera Simmons (row 4: fluconazole
+  for candiduria with warfarin); Dov Abrams (row 5: suppressive TMP-SMX with warfarin, mechanical aortic valve); Lia
+  Chen (row 12: TMP-SMX added for possible MRSA with warfarin, mechanical mitral valve; the duration review now names
+  both oral antibiotics); Bea Thornton (row 31: IV metronidazole for C. difficile with warfarin); Nell Morales (row 9:
+  QTc 512 ms); Kit Tran (row 11: QTc 438 ms, the negative pair); Lena Fischer (row 21: ciprofloxacin for a UTI with
+  QTc 505 ms); Cyrus Ibarra (row 27: QTc 425 to 495 ms on ciprofloxacin). Questions for the owner are in each case's
+  review notes: candiduria treatment for Vera, the C. difficile drug choice for Bea (needs a source), the ceftriaxone
+  alternative for Cyrus.
+- **Loader:** checked on a fresh local OpenEMR with main's versions, then these: each case got its new orders,
+  problems, vitals and ECGs; a second run added nothing.
+- **Fixtures:** all 13 changed cases (these 10 and #224's 3) recorded from one fresh load with `--no-chart-details`,
+  as the fixtures on main were; #224's three had been recorded with chart details (extra history problems and the
+  home list), now corrected.
+- **Explanations (pinned gemma4:26b):** all 15 findings of the R3, R6 and R7 cases; 14 shown on the first run, Bea's
+  withheld by the guard, shown on a rerun. Every "why" key kept.
+- **Tests:** unit tests for each rule's boundaries (500 ms exactly and a 59 ms rise are silent; a non-serotonergic
+  opioid is silent; option A's wording has no percentage). Agent tests, case checker, app tests and build pass.
+- **Deploy (owner, after merge):** pin the new agent and gateway images (the app's "QT prolongation" label), then
+  `load-scenarios.sh` and a baseline save.
+
+Agent: Claude Code

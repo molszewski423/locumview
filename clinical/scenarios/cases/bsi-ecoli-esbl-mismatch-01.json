@@ -1,25 +1,24 @@
 {
   "schema": "locumview-case/1",
   "id": "bsi-ecoli-esbl-mismatch-01",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "title": "Ceftriaxone-resistant E. coli bacteremia from pyelonephritis on ceftriaxone",
   "kind": "finding",
   "modules": [
     "stewardship",
-    "iv-to-po"
+    "iv-to-po",
+    "ade"
   ],
   "provenance": {
     "source": "synthetic",
     "author": "Claude Code (draft for owner review)",
     "created": "2026-11-12",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-11-12",
-      "notes": "Owner approved revision 2 of the M6 library-growth draft (with OpenEvidence's review)."
+      "status": "pending",
+      "notes": "Batch B (#226): warfarin with fluconazole for candiduria (row 4). Owner: is treating candiduria in a non-catheterized patient right for this case, or should the story give a reason to treat?"
     }
   },
-  "story": "A 76-year-old woman with urosepsis from pyelonephritis (no urinary catheter) is on IV ceftriaxone. On hospital day 2 blood and urine grow E. coli resistant to ceftriaxone, cefepime, ciprofloxacin and TMP-SMX and susceptible to piperacillin-tazobactam, ertapenem and meropenem. She is still febrile; her creatinine is normal for her.",
+  "story": "A 76-year-old woman with urosepsis from pyelonephritis (no urinary catheter) is on IV ceftriaxone. On hospital day 2 blood and urine grow E. coli resistant to ceftriaxone, cefepime, ciprofloxacin and TMP-SMX and susceptible to piperacillin-tazobactam, ertapenem and meropenem. She is still febrile; her creatinine is normal for her. She takes warfarin 5 mg daily for atrial fibrillation (INR 2.4 on admission), continued in hospital. On day 2 the urine also grows Candida albicans over 100,000 CFU/mL, and fluconazole 200 mg by mouth daily is ordered.",
   "patient": {
     "family": "Simmons",
     "given": "Vera",
@@ -41,6 +40,16 @@
       "title": "Sepsis due to Escherichia coli",
       "diagnosis": "ICD10:A41.51",
       "begdate": "2026-10-21"
+    },
+    {
+      "title": "Permanent atrial fibrillation",
+      "diagnosis": "ICD10:I48.21",
+      "begdate": "2019-05-01"
+    },
+    {
+      "title": "Candiduria",
+      "diagnosis": "ICD10:B37.49",
+      "begdate": "2026-10-22"
     }
   ],
   "prescriptions": [
@@ -50,6 +59,20 @@
       "route": "IV",
       "instructions": "1 g IV every 24 hours",
       "start": "2026-10-21"
+    },
+    {
+      "drug": "warfarin sodium 5 MG Oral Tablet",
+      "rxnorm": "855332",
+      "route": "PO",
+      "start": "2026-10-21",
+      "instructions": "5 mg by mouth daily (home medication continued)"
+    },
+    {
+      "drug": "fluconazole 200 MG Oral Tablet",
+      "rxnorm": "197700",
+      "start": "2026-10-22",
+      "route": "PO",
+      "instructions": "200 mg by mouth daily"
     }
   ],
   "vitals": [
@@ -178,10 +201,16 @@
       "type": "bug-drug-mismatch",
       "drug": "Ceftriaxone",
       "summary": "The blood E. coli is resistant to ceftriaxone, her current therapy, and she remains febrile."
+    },
+    {
+      "module": "ade",
+      "type": "drug-interaction",
+      "drug": "Fluconazole",
+      "summary": "Fluconazole with warfarin: consider an alternative or an empiric warfarin dose reduction; monitor INR closely."
     }
   ],
-  "reference_answer": "Change to a carbapenem: ertapenem 1 g IV every 24 hours (500 mg daily at a creatinine clearance of 30 or below), or meropenem 1 g IV every 8 hours (renally adjusted) if critically ill or hypoalbuminemic (IDSA 2026 Question 1.3). Piperacillin-tazobactam, although susceptible, is not suggested with concomitant bacteremia (Question 1.4). No oral option is active for this isolate; IDSA allows oral non-beta-lactam step-down when one is susceptible. About 7 days from the first effective dose if she improves (IDSA 2025 cUTI with bacteremia).",
-  "rationale": "A bug-drug mismatch on a blood isolate; the library's other mismatch case is urine only.",
+  "reference_answer": "Change to a carbapenem: ertapenem 1 g IV every 24 hours (500 mg daily at a creatinine clearance of 30 or below), or meropenem 1 g IV every 8 hours (renally adjusted) if critically ill or hypoalbuminemic (IDSA 2026 Question 1.3). Piperacillin-tazobactam, although susceptible, is not suggested with concomitant bacteremia (Question 1.4). No oral option is active for this isolate; IDSA allows oral non-beta-lactam step-down when one is susceptible. About 7 days from the first effective dose if she improves (IDSA 2025 cUTI with bacteremia). Separately, fluconazole with warfarin raises the INR: candiduria without a catheter or symptoms often needs no antifungal, so consider stopping fluconazole; if it is continued, consider an empiric warfarin dose reduction and check the INR closely while it is given and after it stops.",
+  "rationale": "A bug-drug mismatch on a blood isolate; the library's other mismatch case is urine only. Batch B (#226): fluconazole, a CYP2C9 inhibitor, with warfarin (warfarin label 7.2, 7.4; fluconazole label: careful prothrombin time monitoring, warfarin dose adjustment may be necessary).",
   "citations": [
     {
       "ref": "idsa-amr-gn-2026",
@@ -198,6 +227,14 @@
     {
       "ref": "idsa-shea-asp-2016",
       "supports": "Prospective audit and feedback of antibiotic therapy as a stewardship intervention."
+    },
+    {
+      "ref": "fda-warfarin-label",
+      "supports": "Closely monitor INR when starting or stopping any antibiotic or antifungal; fluconazole is a CYP2C9 inhibitor (7.2, 7.4). Read by Claude Code; owner review pending (#226)."
+    },
+    {
+      "ref": "fda-fluconazole-label",
+      "supports": "Prothrombin time may be increased with warfarin; bleeding reported; careful monitoring; warfarin dose adjustment may be necessary. Read by Claude Code; owner review pending (#226)."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Batch B: sources and owner questions for rules R2 to R12
 
-Status: In progress (2026-11-22, changelog #219; R2, R4, R5 and R8 built 2026-11-30, #224, review pending). Primary sources read by Claude Code on the dates below; the owner
+Status: In progress (2026-11-22, changelog #219; R2, R4, R5 and R8 built 2026-11-30, #224; R3, R6 and R7 built 2026-11-30, #226; review pending). Primary sources read by Claude Code on the dates below; the owner
 runs the OpenEvidence questions in section 3 himself (its terms bar automated use) and decides the thresholds in
 section 2. No rule is built until the owner has answered. Plan: `case-library-v2.md` (#213, #215).
 

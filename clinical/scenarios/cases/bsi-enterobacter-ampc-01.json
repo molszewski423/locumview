@@ -1,25 +1,24 @@
 {
   "schema": "locumview-case/1",
   "id": "bsi-enterobacter-ampc-01",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "title": "Enterobacter cloacae complex bacteremia on ceftriaxone reported susceptible",
   "kind": "finding",
   "modules": [
     "stewardship",
-    "iv-to-po"
+    "iv-to-po",
+    "ade"
   ],
   "provenance": {
     "source": "synthetic",
     "author": "Claude Code (draft for owner review), scenario requested by the owner",
     "created": "2026-10-25",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-10-25",
-      "notes": "Owner clinical review: cases look good."
+      "status": "pending",
+      "notes": "Batch B (#226): warfarin with suppressive TMP-SMX (row 5); the AmpC part was approved earlier."
     }
   },
-  "story": "A 66-year-old man with an indwelling urinary catheter is admitted with fever and rigors and started on IV ceftriaxone for presumed urosepsis. On hospital day 2 both blood culture sets grow Enterobacter cloacae complex, reported susceptible to ceftriaxone and cefepime. He is still febrile.",
+  "story": "A 66-year-old man with an indwelling urinary catheter is admitted with fever and rigors and started on IV ceftriaxone for presumed urosepsis. On hospital day 2 both blood culture sets grow Enterobacter cloacae complex, reported susceptible to ceftriaxone and cefepime. He is still febrile. He takes warfarin 5 mg daily for a mechanical aortic valve and suppressive trimethoprim-sulfamethoxazole one double-strength tablet daily for recurrent catheter-associated infections, both continued on admission.",
   "patient": {
     "family": "Abrams",
     "given": "Dov",
@@ -41,6 +40,11 @@
       "title": "Neurogenic bladder with indwelling catheter",
       "diagnosis": "ICD10:N31.9",
       "begdate": "2019-04-01"
+    },
+    {
+      "title": "Presence of prosthetic heart valve",
+      "diagnosis": "ICD10:Z95.2",
+      "begdate": "2015-02-01"
     }
   ],
   "prescriptions": [
@@ -50,6 +54,20 @@
       "start": "2026-10-21",
       "route": "IV",
       "instructions": "1 g IV every 24 hours"
+    },
+    {
+      "drug": "warfarin sodium 5 MG Oral Tablet",
+      "rxnorm": "855332",
+      "route": "PO",
+      "start": "2026-10-21",
+      "instructions": "5 mg by mouth daily (home medication continued)"
+    },
+    {
+      "drug": "sulfamethoxazole 800 MG / trimethoprim 160 MG Oral Tablet",
+      "rxnorm": "198335",
+      "route": "PO",
+      "start": "2026-10-21",
+      "instructions": "1 double-strength tablet by mouth daily (suppressive; home medication continued)"
     }
   ],
   "vitals": [
@@ -199,10 +217,16 @@
       "type": "suboptimal-agent",
       "drug": "Ceftriaxone",
       "summary": "Enterobacter cloacae complex bacteremia on ceftriaxone: the organism carries an inducible AmpC, so ceftriaxone is not recommended for this invasive infection even though it tests susceptible; cefepime is susceptible (MIC <=1)."
+    },
+    {
+      "module": "ade",
+      "type": "drug-interaction",
+      "drug": "Trimethoprim-sulfamethoxazole",
+      "summary": "Trimethoprim-sulfamethoxazole with warfarin: monitor INR closely; consider an alternative or an empiric dose reduction."
     }
   ],
-  "reference_answer": "Change ceftriaxone to cefepime, for example 2 g IV every 8 hours, adjusted for renal function. IDSA 2026 suggests cefepime while its MIC is susceptible or susceptible dose-dependent (8 ug/mL or lower); a carbapenem is not needed unless cefepime tests resistant, an ESBL is identified, or therapy fails. Piperacillin-tazobactam is not a preferred alternative for serious AmpC infections. Remove or replace the urinary catheter as a source, and repeat blood cultures if he stays febrile. No IV to PO switch yet; once he improves, an oral agent the isolate is susceptible to (trimethoprim-sulfamethoxazole or a fluoroquinolone) can be considered for step-down.",
-  "rationale": "E. cloacae complex is one of the organisms with a moderate to high risk of clinically significant AmpC production. Third-generation cephalosporins such as ceftriaxone can select derepressed mutants during therapy, so IDSA guidance does not suggest ceftriaxone for invasive infections with these organisms (it may be reasonable for uncomplicated cystitis), and suggests cefepime when the cefepime MIC is 8 ug/mL or lower (IDSA 2026; 2024 said 2 or lower). A susceptibility report alone does not show this: the finding needs the organism, the source and the current drug together. The IV to PO module should not fire on day 2 of bacteremia while febrile.",
+  "reference_answer": "Change ceftriaxone to cefepime, for example 2 g IV every 8 hours, adjusted for renal function. IDSA 2026 suggests cefepime while its MIC is susceptible or susceptible dose-dependent (8 ug/mL or lower); a carbapenem is not needed unless cefepime tests resistant, an ESBL is identified, or therapy fails. Piperacillin-tazobactam is not a preferred alternative for serious AmpC infections. Remove or replace the urinary catheter as a source, and repeat blood cultures if he stays febrile. No IV to PO switch yet; once he improves, an oral agent the isolate is susceptible to (trimethoprim-sulfamethoxazole or a fluoroquinolone) can be considered for step-down. Also stop the suppressive trimethoprim-sulfamethoxazole while he is on treatment for the bacteremia: it adds an INR rise on warfarin to no benefit. If it is resumed after the course, check the INR closely when it starts and when it stops, and consider an empiric warfarin dose reduction.",
+  "rationale": "E. cloacae complex is one of the organisms with a moderate to high risk of clinically significant AmpC production. Third-generation cephalosporins such as ceftriaxone can select derepressed mutants during therapy, so IDSA guidance does not suggest ceftriaxone for invasive infections with these organisms (it may be reasonable for uncomplicated cystitis), and suggests cefepime when the cefepime MIC is 8 ug/mL or lower (IDSA 2026; 2024 said 2 or lower). A susceptibility report alone does not show this: the finding needs the organism, the source and the current drug together. The IV to PO module should not fire on day 2 of bacteremia while febrile. Batch B (#226): trimethoprim-sulfamethoxazole, a CYP2C9 inhibitor, with warfarin (warfarin label 7.2, 7.4; Bactrim label).",
   "citations": [
     {
       "ref": "idsa-amr-gn-2024",
@@ -219,6 +243,14 @@
     {
       "ref": "idsa-shea-asp-2016",
       "supports": "Prospective audit and feedback of antibiotic therapy against culture results as a stewardship intervention."
+    },
+    {
+      "ref": "fda-warfarin-label",
+      "supports": "Closely monitor INR when starting or stopping any antibiotic; cotrimoxazole is a CYP2C9 inhibitor (7.2, 7.4). Read by Claude Code; owner review pending (#226)."
+    },
+    {
+      "ref": "fda-tmp-smx-label",
+      "supports": "May prolong the prothrombin time with warfarin; reassess coagulation time; monitor PT and INR. Read by Claude Code; owner review pending (#226)."
     }
   ]
 }

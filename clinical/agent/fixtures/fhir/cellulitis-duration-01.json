@@ -47,6 +47,53 @@
   }
  },
  {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "problem-list-item",
+      "display": "Problem List Item",
+      "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+     }
+    ]
+   }
+  ],
+  "clinicalStatus": {
+   "coding": [
+    {
+     "code": "active",
+     "display": "Active",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+    }
+   ]
+  },
+  "code": {
+   "coding": [
+    {
+     "code": "Z95.2",
+     "display": "",
+     "system": "http://hl7.org/fhir/sid/icd-10"
+    }
+   ]
+  },
+  "id": "<Condition#2>",
+  "onsetDateTime": "2018-09-01T00:00:00+00:00",
+  "recordedDate": "2018-09-01T00:00:00+00:00",
+  "resourceType": "Condition",
+  "subject": {
+   "reference": "Patient/<Patient#1>"
+  },
+  "verificationStatus": {
+   "coding": [
+    {
+     "code": "unconfirmed",
+     "display": "Unconfirmed",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+    }
+   ]
+  }
+ },
+ {
   "basedOn": [
    {
     "reference": "ServiceRequest/<ServiceRequest#1>",
@@ -227,6 +274,110 @@
     {
      "code": "309114",
      "display": "cephalexin 500 MG Oral Capsule",
+     "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+    }
+   ]
+  },
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-10-14T00:00:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "dosageInstruction": [
+   {
+    "route": {
+     "coding": [
+      {
+       "code": "C38288",
+       "display": "Per Oris",
+       "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+     ]
+    }
+   }
+  ],
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<MedicationRequest#3>",
+  "intent": "order",
+  "medicationCodeableConcept": {
+   "coding": [
+    {
+     "code": "855332",
+     "display": "warfarin sodium 5 MG Oral Tablet",
+     "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+    }
+   ]
+  },
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-10-17T00:00:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "dosageInstruction": [
+   {
+    "route": {
+     "coding": [
+      {
+       "code": "C38288",
+       "display": "Per Oris",
+       "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+     ]
+    }
+   }
+  ],
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<MedicationRequest#4>",
+  "intent": "order",
+  "medicationCodeableConcept": {
+   "coding": [
+    {
+     "code": "198335",
+     "display": "sulfamethoxazole 800 MG / trimethoprim 160 MG Oral Tablet",
      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
     }
    ]
@@ -1441,9 +1592,9 @@
    {
     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
     "valueCoding": {
-     "code": "unknown",
-     "display": "Unknown",
-     "system": "DataAbsentReason"
+     "code": "248153007",
+     "display": "Female",
+     "system": "http://snomed.info/sct"
     }
    },
    {

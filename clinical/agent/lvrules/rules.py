@@ -473,8 +473,11 @@ def daptomycin_pneumonia(s: Snapshot, kb: Knowledge) -> list[Finding]:
 
 def drug_interaction(s: Snapshot, kb: Knowledge) -> list[Finding]:
     """A pair from the knowledge base's interaction table, both active (ADE, Batch B R8 and later rows). One finding per
-    restricted drug, named after it: it is the drug the label tells the prescriber to change."""
-    active = {p.ade_agent: p for p in sorted(s.active_ade(), key=lambda p: p.start)}
+    restricted drug, named after it: it is the drug the label tells the prescriber to change. A row's drugs may be
+    antimicrobials (warfarin with an interacting anti-infective, R6) or medication-safety drugs."""
+    day = s.as_of.date()
+    active = {p.ade_agent or p.agent: p for p in sorted(s.prescriptions, key=lambda p: p.start)
+              if (p.ade_agent or p.agent) and p.active_on(day)}
     out = []
     for row in kb.interactions.values():
         drug, with_ = active.get(row["drug"]), active.get(row["with"])
@@ -487,10 +490,55 @@ def drug_interaction(s: Snapshot, kb: Knowledge) -> list[Finding]:
     return out
 
 
+def linezolid_serotonergic(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """Active linezolid with one or more active serotonergic drugs (ADE, Batch B R3), all named in one finding. The
+    serotonergic drugs are the label's classes (SSRIs, SNRIs, tricyclics, buspirone, triptans) and the serotonergic
+    opioids (tramadol, fentanyl, methadone, meperidine), marked in the knowledge base."""
+    lzd = [p for p in s.active_antimicrobials() if kb.has(p.agent, "serotonergic_interaction")]
+    sero = sorted((p for p in s.active_ade() if kb.ade_agents.get(p.ade_agent, {}).get("serotonergic")),
+                  key=lambda p: kb.display(p.ade_agent))
+    if not lzd or not sero:
+        return []
+    names = " and ".join(dict.fromkeys(kb.display(p.ade_agent).lower() for p in sero))
+    return [_finding(kb, "linezolid-serotonergic", "drug-interaction", lzd[0].agent,
+                     f"Linezolid is active with {names}, serotonergic "
+                     f"{'drugs' if len(sero) > 1 else 'drug'}. The linezolid label reports serotonin syndrome, "
+                     "including fatal cases, with serotonergic agents, and advises considering stopping linezolid or "
+                     "the serotonergic drugs.",
+                     [f"Active: {p.text}, started {p.start}" for p in lzd + sero])]
+
+
+def fluoroquinolone_qtc(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """An active fluoroquinolone with the latest QTc above 500 ms, or 60 ms or more above an earlier QTc (ADE, Batch B
+    R7; AHA/ACCF 2010's thresholds for prompt action)."""
+    fqs = [p for p in s.active_antimicrobials() if kb.agents.get(p.agent, {}).get("qt_label")]
+    qtc = s.lab_series(kb.labs["qtc"])
+    if not fqs or not qtc:
+        return []
+    latest, t = qtc[-1], kb.thresholds
+    rise = latest.value - min(x.value for x in qtc[:-1]) if len(qtc) > 1 else 0
+    if latest.value <= t["qtc_ms"] and rise < t["qtc_rise_ms"]:
+        return []
+    out = []
+    for p in fqs:
+        drug = kb.display(p.agent)
+        criterion = (f"a rise of {rise:g} ms from an earlier {latest.value - rise:g} ms" if rise >= t["qtc_rise_ms"] else "")
+        summary = (f"QTc {latest.value:g} ms on {latest.resulted:%Y-%m-%d}"
+                   + (f", {criterion}," if criterion else "")
+                   + f" with {drug.lower()} active. The {drug.lower()} label says to avoid it in patients with known "
+                   f"prolongation of the QT interval. AHA/ACCF 2010 calls for prompt action, including alternative "
+                   f"therapy, when the QTc exceeds {t['qtc_ms']} ms or rises {t['qtc_rise_ms']} ms or more.")
+        out.append(_finding(kb, "fluoroquinolone-qtc", "qt-prolongation", p.agent, summary,
+                            [f"QTc {x.value:g} ms on {x.resulted:%Y-%m-%d %H:%M}" for x in qtc]
+                            + [f"Active: {p.text}, started {p.start}"],
+                            refs=(kb.agents[p.agent]["qt_label"], "aha-torsade-2010")))
+    return out
+
+
 RULES = (bug_drug_mismatch, ampc_third_generation_cephalosporin, mssa_vancomycin, meningitis_listeria,
          double_anaerobic_coverage, duration_review, iv_to_po_switch, duplicate_anticoagulation,
          opioid_cns_depressant, missing_bowel_regimen, suspected_hit, daptomycin_high_ck, daptomycin_pneumonia,
-         drug_interaction)
+         drug_interaction, linezolid_serotonergic, fluoroquinolone_qtc)
 
 
 def evaluate(s: Snapshot, kb: Knowledge, modules: set[str] | None = None) -> list[Finding]:

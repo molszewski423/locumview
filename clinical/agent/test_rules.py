@@ -73,7 +73,7 @@ class KnowledgeTests(unittest.TestCase):
     def test_every_product_and_test_names_a_known_agent_where_a_rule_needs_it(self):
         self.assertEqual(set(KB.products.values()) - set(KB.agents), set())
         rule_flags = ("anaerobic", "anaerobic_only", "covers_listeria", "third_generation_cephalosporin",
-                      "antistaphylococcal_beta_lactam", "oral_bioequivalent")
+                      "antistaphylococcal_beta_lactam", "oral_bioequivalent", "qt_label", "serotonergic_interaction")
         for name, agent in KB.agents.items():
             self.assertTrue(set(agent) <= {"display", *rule_flags}, name)
 
@@ -306,7 +306,9 @@ class RuleBoundaryTests(unittest.TestCase):
 
     def test_duration_rule_is_silent_with_a_stop_date(self):
         c = case("cellulitis-duration-01")
-        c["prescriptions"][1]["end"] = "2026-10-26"
+        for p in c["prescriptions"]:
+            if p["rxnorm"] in ("309114", "198335"):     # cephalexin, and since Batch B (#226) the added TMP-SMX
+                p["end"] = "2026-10-26"
         self.assertEqual(keys(c), [])
 
     def test_duration_rule_is_silent_before_the_review_point(self):
@@ -676,10 +678,106 @@ class DrugInteractionTests(unittest.TestCase):
     def test_every_row_names_known_drugs_and_cited_labels(self):
         for name, row in KB.interactions.items():
             with self.subTest(row=name):
-                self.assertIn(row["drug"], KB.ade_agents)
-                self.assertIn(row["with"], KB.ade_agents)
+                self.assertIn(row["drug"], {**KB.agents, **KB.ade_agents})
+                self.assertIn(row["with"], {**KB.agents, **KB.ade_agents})
                 self.assertTrue(set(row["refs"]) <= set(KB.rules["drug-interaction"]["refs"]))
                 self.assertTrue(row["text"][0].isupper() and row["text"].endswith("."))
+
+
+class LinezolidSerotonergicTests(unittest.TestCase):
+    """ADE module, Batch B R3 (#226): linezolid with serotonergic drugs, all named in one finding."""
+    TWO = "ciai-double-anaerobe-01"            # sertraline and tramadol
+    ONE = "cellulitis-stop-date-negative-01"   # escitalopram
+
+    def found(self, c):
+        return [f for f in evaluate(from_case(c, KB), KB, {"ade"}) if f.rule == "linezolid-serotonergic"]
+
+    def test_every_serotonergic_drug_is_named_in_one_finding(self):
+        (f,) = self.found(case(self.TWO))
+        self.assertEqual(f.key(), ("ade", "drug-interaction", "Linezolid"))
+        self.assertIn("sertraline and tramadol, serotonergic drugs", f.summary)
+        self.assertEqual(f.refs, ("fda-linezolid-label",))
+
+    def test_one_drug_is_named_in_the_singular(self):
+        (f,) = self.found(case(self.ONE))
+        self.assertIn("escitalopram, serotonergic drug.", f.summary)
+
+    def test_without_a_serotonergic_drug_it_is_silent(self):
+        c = case(self.ONE)
+        c["prescriptions"] = [p for p in c["prescriptions"] if p["rxnorm"] != "349332"]
+        self.assertEqual(self.found(c), [])
+
+    def test_a_non_serotonergic_opioid_does_not_count(self):
+        c = case(self.ONE)
+        for p in c["prescriptions"]:
+            if p["rxnorm"] == "349332":
+                p.update(drug="oxycodone hydrochloride 5 MG Oral Tablet", rxnorm="1049621")
+        self.assertEqual(self.found(c), [])
+
+
+class WarfarinInteractionTests(unittest.TestCase):
+    """ADE module, Batch B R6 (#226): warfarin with an interacting anti-infective, from the interaction table."""
+    CASES = {"bsi-ecoli-esbl-mismatch-01": "Fluconazole", "bsi-enterobacter-ampc-01": "Trimethoprim-sulfamethoxazole",
+             "cellulitis-duration-01": "Trimethoprim-sulfamethoxazole", "pyelo-matched-negative-01": "Metronidazole"}
+
+    def found(self, c):
+        return [f for f in evaluate(from_case(c, KB), KB, {"ade"}) if f.type == "drug-interaction"]
+
+    def test_each_case_names_its_anti_infective_with_option_a_wording(self):
+        for name, drug in self.CASES.items():
+            with self.subTest(case=name):
+                (f,) = self.found(case(name))
+                self.assertEqual(f.drug, drug)
+                self.assertIn("is active with warfarin", f.summary)
+                self.assertIn("consider an empiric warfarin dose reduction", f.summary)
+                self.assertIn("monitor INR closely when it starts and when it stops", f.summary)
+                self.assertNotIn("%", f.summary)    # option A: no percentage (owner decision, #223)
+                self.assertEqual(f.refs[0], "fda-warfarin-label")
+
+    def test_without_warfarin_it_is_silent(self):
+        c = case("bsi-enterobacter-ampc-01")
+        c["prescriptions"] = [p for p in c["prescriptions"] if p["rxnorm"] != "855332"]
+        self.assertEqual(self.found(c), [])
+
+
+class FluoroquinoloneQtcTests(unittest.TestCase):
+    """ADE module, Batch B R7 (#226): a QTc above 500 ms, or 60 ms or more above an earlier QTc."""
+
+    def found(self, c):
+        return [f for f in evaluate(from_case(c, KB), KB, {"ade"}) if f.type == "qt-prolongation"]
+
+    def qtc(self, c, value, index=-1):
+        [x for x in c["labs"] if x["order_code"] == "LV-ECG"][index]["results"][0]["value"] = str(value)
+
+    def test_above_500_fires_and_cites_the_drug_label(self):
+        (f,) = self.found(case("cap-duration-01"))
+        self.assertEqual(f.key(), ("ade", "qt-prolongation", "Levofloxacin"))
+        self.assertEqual(f.refs, ("fda-levofloxacin-label", "aha-torsade-2010"))
+        self.assertIn("QTc 512 ms", f.summary)
+
+    def test_500_exactly_is_silent(self):
+        c = case("cap-duration-01")
+        self.qtc(c, 500)
+        self.assertEqual(self.found(c), [])
+
+    def test_a_rise_of_60_below_500_fires(self):
+        (f,) = self.found(case("opioid-senna-docusate-negative-01"))
+        self.assertEqual(f.drug, "Ciprofloxacin")
+        self.assertIn("a rise of 70 ms from an earlier 425 ms", f.summary)
+        self.assertEqual(f.refs, ("fda-ciprofloxacin-label", "aha-torsade-2010"))
+
+    def test_a_rise_of_59_is_silent(self):
+        c = case("opioid-senna-docusate-negative-01")
+        self.qtc(c, 484)
+        self.assertEqual(self.found(c), [])
+
+    def test_a_normal_qtc_is_silent(self):
+        self.assertEqual(self.found(case("cap-levofloxacin-ivpo-01")), [])
+
+    def test_without_a_fluoroquinolone_it_is_silent(self):
+        c = case("cap-duration-01")
+        c["prescriptions"] = []
+        self.assertEqual(self.found(c), [])
 
 
 class FhirAdapterTests(unittest.TestCase):

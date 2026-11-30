@@ -147,6 +147,54 @@
   }
  },
  {
+  "basedOn": [
+   {
+    "reference": "ServiceRequest/<ServiceRequest#2>",
+    "type": "ServiceRequest"
+   }
+  ],
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "LAB",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "UNK",
+     "display": "unknown",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-10-22T18:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<DiagnosticReport#2>",
+  "issued": "2026-10-22T18:00:00+00:00",
+  "resourceType": "DiagnosticReport",
+  "result": [
+   {
+    "display": "Q-T interval corrected",
+    "reference": "Observation/<Observation#39>",
+    "type": "Observation"
+   }
+  ],
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
   "class": {
    "code": "IMP",
    "display": "inpatient encounter",
@@ -1069,12 +1117,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#42>",
+    "reference": "Observation/<Observation#43>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#40>",
+    "reference": "Observation/<Observation#41>",
     "type": "Observation"
    },
    {
@@ -1104,7 +1152,7 @@
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#47>",
+    "reference": "Observation/<Observation#48>",
     "type": "Observation"
    },
    {
@@ -1159,12 +1207,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#43>",
+    "reference": "Observation/<Observation#44>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#41>",
+    "reference": "Observation/<Observation#42>",
     "type": "Observation"
    },
    {
@@ -1194,7 +1242,7 @@
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#48>",
+    "reference": "Observation/<Observation#49>",
     "type": "Observation"
    },
    {
@@ -1249,12 +1297,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#44>",
+    "reference": "Observation/<Observation#45>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#39>",
+    "reference": "Observation/<Observation#40>",
     "type": "Observation"
    },
    {
@@ -1284,7 +1332,7 @@
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#49>",
+    "reference": "Observation/<Observation#50>",
     "type": "Observation"
    },
    {
@@ -1523,6 +1571,76 @@
    {
     "coding": [
      {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "8636-3",
+     "display": "Q-T interval corrected",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-10-22T18:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#39>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "N",
+      "display": "No",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "ms",
+     "system": "http://unitsofmeasure.org",
+     "unit": "ms",
+     "value": 460
+    },
+    "low": {
+     "code": "ms",
+     "system": "http://unitsofmeasure.org",
+     "unit": "ms",
+     "value": 350
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "ms",
+   "system": "http://unitsofmeasure.org",
+   "unit": "ms",
+   "value": 438
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
       "code": "vital-signs",
       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
      }
@@ -1543,7 +1661,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#39>",
+  "id": "<Observation#40>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1582,7 +1700,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#40>",
+  "id": "<Observation#41>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1621,7 +1739,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#41>",
+  "id": "<Observation#42>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1660,7 +1778,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#42>",
+  "id": "<Observation#43>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1699,7 +1817,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#43>",
+  "id": "<Observation#44>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1738,7 +1856,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#44>",
+  "id": "<Observation#45>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1812,7 +1930,7 @@
    "end": "2026-10-25T12:00:00+00:00",
    "start": "2026-10-22T17:10:00+00:00"
   },
-  "id": "<Observation#45>",
+  "id": "<Observation#46>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1880,7 +1998,7 @@
    "end": "2026-10-25T12:00:00+00:00",
    "start": "2026-10-22T17:10:00+00:00"
   },
-  "id": "<Observation#46>",
+  "id": "<Observation#47>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1991,6 +2109,43 @@
    "type": "Encounter"
   },
   "id": "<ServiceRequest#1>",
+  "intent": "order",
+  "performerType": {
+   "coding": [
+    {
+     "code": "159001",
+     "display": "Laboratory technician",
+     "system": "http://snomed.info/sct"
+    }
+   ]
+  },
+  "priority": "routine",
+  "resourceType": "ServiceRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-10-22T17:30:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "108252007",
+      "display": "Laboratory procedure",
+      "system": "http://snomed.info/sct"
+     }
+    ]
+   }
+  ],
+  "code": {},
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<ServiceRequest#2>",
   "intent": "order",
   "performerType": {
    "coding": [

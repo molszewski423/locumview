@@ -70,13 +70,107 @@
   "code": {
    "coding": [
     {
-     "code": "N10",
+     "code": "B37.49",
      "display": "",
      "system": "http://hl7.org/fhir/sid/icd-10"
     }
    ]
   },
   "id": "<Condition#2>",
+  "onsetDateTime": "2026-10-22T00:00:00+00:00",
+  "recordedDate": "2026-10-22T00:00:00+00:00",
+  "resourceType": "Condition",
+  "subject": {
+   "reference": "Patient/<Patient#1>"
+  },
+  "verificationStatus": {
+   "coding": [
+    {
+     "code": "unconfirmed",
+     "display": "Unconfirmed",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+    }
+   ]
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "problem-list-item",
+      "display": "Problem List Item",
+      "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+     }
+    ]
+   }
+  ],
+  "clinicalStatus": {
+   "coding": [
+    {
+     "code": "active",
+     "display": "Active",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+    }
+   ]
+  },
+  "code": {
+   "coding": [
+    {
+     "code": "I48.21",
+     "display": "",
+     "system": "http://hl7.org/fhir/sid/icd-10"
+    }
+   ]
+  },
+  "id": "<Condition#3>",
+  "onsetDateTime": "2019-05-01T00:00:00+00:00",
+  "recordedDate": "2019-05-01T00:00:00+00:00",
+  "resourceType": "Condition",
+  "subject": {
+   "reference": "Patient/<Patient#1>"
+  },
+  "verificationStatus": {
+   "coding": [
+    {
+     "code": "unconfirmed",
+     "display": "Unconfirmed",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+    }
+   ]
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "problem-list-item",
+      "display": "Problem List Item",
+      "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+     }
+    ]
+   }
+  ],
+  "clinicalStatus": {
+   "coding": [
+    {
+     "code": "active",
+     "display": "Active",
+     "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+    }
+   ]
+  },
+  "code": {
+   "coding": [
+    {
+     "code": "N10",
+     "display": "",
+     "system": "http://hl7.org/fhir/sid/icd-10"
+    }
+   ]
+  },
+  "id": "<Condition#4>",
   "onsetDateTime": "2026-10-21T00:00:00+00:00",
   "recordedDate": "2026-10-21T00:00:00+00:00",
   "resourceType": "Condition",
@@ -305,6 +399,110 @@
     {
      "code": "1665021",
      "display": "ceftriaxone 1000 MG Injection",
+     "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+    }
+   ]
+  },
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-10-21T00:00:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "dosageInstruction": [
+   {
+    "route": {
+     "coding": [
+      {
+       "code": "C38288",
+       "display": "Per Oris",
+       "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+     ]
+    }
+   }
+  ],
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<MedicationRequest#2>",
+  "intent": "order",
+  "medicationCodeableConcept": {
+   "coding": [
+    {
+     "code": "855332",
+     "display": "warfarin sodium 5 MG Oral Tablet",
+     "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+    }
+   ]
+  },
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-10-22T00:00:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "dosageInstruction": [
+   {
+    "route": {
+     "coding": [
+      {
+       "code": "C38288",
+       "display": "Per Oris",
+       "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+     ]
+    }
+   }
+  ],
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<MedicationRequest#3>",
+  "intent": "order",
+  "medicationCodeableConcept": {
+   "coding": [
+    {
+     "code": "197700",
+     "display": "fluconazole 200 MG Oral Tablet",
      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
     }
    ]
@@ -1996,9 +2194,9 @@
    {
     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
     "valueCoding": {
-     "code": "unknown",
-     "display": "Unknown",
-     "system": "DataAbsentReason"
+     "code": "248153007",
+     "display": "Female",
+     "system": "http://snomed.info/sct"
     }
    },
    {
@@ -2122,7 +2320,7 @@
      }
     ]
    },
-   "value": "LV9"
+   "value": "LV3"
   },
   "collection": {
    "collectedDateTime": "2026-10-21T15:30:00+00:00"
@@ -2131,7 +2329,7 @@
   "identifier": [
    {
     "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
-    "value": "LV9-1"
+    "value": "LV3-1"
    }
   ],
   "resourceType": "Specimen",
@@ -2160,7 +2358,7 @@
      }
     ]
    },
-   "value": "LV9"
+   "value": "LV3"
   },
   "collection": {
    "collectedDateTime": "2026-10-21T15:30:00+00:00"
@@ -2169,7 +2367,7 @@
   "identifier": [
    {
     "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
-    "value": "LV9-1"
+    "value": "LV3-1"
    }
   ],
   "resourceType": "Specimen",

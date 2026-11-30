@@ -48,6 +48,7 @@ export const TYPE_LABELS: Record<string, string> = {
   "daptomycin-high-ck": "Daptomycin with a high CK",
   "not-indicated": "Not indicated",
   "drug-interaction": "Drug interaction",
+  "qt-prolongation": "QT prolongation",
 };
 
 export interface Explanation {

@@ -273,12 +273,12 @@
   "result": [
    {
     "display": "Platelets [#/volume] in Blood by Automated count",
-    "reference": "Observation/<Observation#24>",
+    "reference": "Observation/<Observation#22>",
     "type": "Observation"
    },
    {
     "display": "Hemoglobin [Mass/volume] in Blood",
-    "reference": "Observation/<Observation#19>",
+    "reference": "Observation/<Observation#18>",
     "type": "Observation"
    }
   ],
@@ -624,80 +624,6 @@
     }
    ]
   },
-  "reportedBoolean": false,
-  "resourceType": "MedicationRequest",
-  "status": "active",
-  "subject": {
-   "reference": "Patient/<Patient#1>",
-   "type": "Patient"
-  }
- },
- {
-  "authoredOn": "2026-11-30T18:04:04+00:00",
-  "category": [
-   {
-    "coding": [
-     {
-      "code": "community",
-      "display": "Home/Community",
-      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
-     }
-    ]
-   }
-  ],
-  "dispenseRequest": {
-   "numberOfRepeatsAllowed": 0
-  },
-  "id": "<MedicationRequest#6>",
-  "intent": "plan",
-  "medicationCodeableConcept": {},
-  "reasonCode": [
-   {
-    "coding": [
-     {
-      "code": "1364445",
-      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
-     }
-    ]
-   }
-  ],
-  "reportedBoolean": false,
-  "resourceType": "MedicationRequest",
-  "status": "active",
-  "subject": {
-   "reference": "Patient/<Patient#1>",
-   "type": "Patient"
-  }
- },
- {
-  "authoredOn": "2026-11-30T18:04:05+00:00",
-  "category": [
-   {
-    "coding": [
-     {
-      "code": "community",
-      "display": "Home/Community",
-      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
-     }
-    ]
-   }
-  ],
-  "dispenseRequest": {
-   "numberOfRepeatsAllowed": 0
-  },
-  "id": "<MedicationRequest#7>",
-  "intent": "plan",
-  "medicationCodeableConcept": {},
-  "reasonCode": [
-   {
-    "coding": [
-     {
-      "code": "104894",
-      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
-     }
-    ]
-   }
-  ],
   "reportedBoolean": false,
   "resourceType": "MedicationRequest",
   "status": "active",
@@ -1349,37 +1275,6 @@
    {
     "coding": [
      {
-      "code": "social-history",
-      "display": "social-history",
-      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
-     }
-    ]
-   }
-  ],
-  "code": {
-   "coding": [
-    {
-     "code": "401201003",
-     "display": "Cigarette pack-years (observable entity)",
-     "system": "http://snomed.info/sct"
-    }
-   ]
-  },
-  "effectiveDateTime": "2026-11-30T18:04:04+00:00",
-  "id": "<Observation#15>",
-  "issued": "2026-11-30T18:04:04+00:00",
-  "resourceType": "Observation",
-  "status": "final",
-  "subject": {
-   "reference": "Patient/<Patient#1>"
-  },
-  "valueString": "Never smoker|nevertobacco||4|0"
- },
- {
-  "category": [
-   {
-    "coding": [
-     {
       "code": "laboratory",
       "display": "Laboratory",
       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
@@ -1401,7 +1296,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#19>",
+  "id": "<Observation#18>",
   "interpretation": [
    {
     "coding": [
@@ -1450,37 +1345,6 @@
    {
     "coding": [
      {
-      "code": "social-history",
-      "display": "social-history",
-      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
-     }
-    ]
-   }
-  ],
-  "code": {
-   "coding": [
-    {
-     "code": "72166-2",
-     "display": "Tobacco smoking status NHIS",
-     "system": "http://loinc.org"
-    }
-   ]
-  },
-  "effectiveDateTime": "2026-11-30T18:04:04+00:00",
-  "id": "<Observation#20>",
-  "issued": "2026-11-30T18:04:04+00:00",
-  "resourceType": "Observation",
-  "status": "final",
-  "subject": {
-   "reference": "Patient/<Patient#1>"
-  },
-  "valueString": "SNOMED-CT:266919005"
- },
- {
-  "category": [
-   {
-    "coding": [
-     {
       "code": "laboratory",
       "display": "Laboratory",
       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
@@ -1502,7 +1366,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#24>",
+  "id": "<Observation#22>",
   "interpretation": [
    {
     "coding": [
@@ -1571,7 +1435,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#31>",
+  "id": "<Observation#29>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1610,7 +1474,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#32>",
+  "id": "<Observation#30>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1649,7 +1513,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#33>",
+  "id": "<Observation#31>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1691,12 +1555,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#48>",
+    "reference": "Observation/<Observation#46>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#45>",
+    "reference": "Observation/<Observation#43>",
     "type": "Observation"
    },
    {
@@ -1711,22 +1575,22 @@
    },
    {
     "display": "Body Temperature",
-    "reference": "Observation/<Observation#31>",
+    "reference": "Observation/<Observation#29>",
     "type": "Observation"
    },
    {
     "display": "Temperature Location",
-    "reference": "Observation/<Observation#34>",
+    "reference": "Observation/<Observation#32>",
     "type": "Observation"
    },
    {
     "display": "Body height",
-    "reference": "Observation/<Observation#28>",
+    "reference": "Observation/<Observation#26>",
     "type": "Observation"
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#51>",
+    "reference": "Observation/<Observation#49>",
     "type": "Observation"
    },
    {
@@ -1741,11 +1605,11 @@
    },
    {
     "display": "Blood pressure systolic and diastolic",
-    "reference": "Observation/<Observation#40>",
+    "reference": "Observation/<Observation#38>",
     "type": "Observation"
    }
   ],
-  "id": "<Observation#37>",
+  "id": "<Observation#35>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1781,12 +1645,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#46>",
+    "reference": "Observation/<Observation#44>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#44>",
+    "reference": "Observation/<Observation#42>",
     "type": "Observation"
    },
    {
@@ -1801,22 +1665,22 @@
    },
    {
     "display": "Body Temperature",
-    "reference": "Observation/<Observation#33>",
+    "reference": "Observation/<Observation#31>",
     "type": "Observation"
    },
    {
     "display": "Temperature Location",
-    "reference": "Observation/<Observation#35>",
+    "reference": "Observation/<Observation#33>",
     "type": "Observation"
    },
    {
     "display": "Body height",
-    "reference": "Observation/<Observation#29>",
+    "reference": "Observation/<Observation#27>",
     "type": "Observation"
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#52>",
+    "reference": "Observation/<Observation#50>",
     "type": "Observation"
    },
    {
@@ -1831,11 +1695,11 @@
    },
    {
     "display": "Blood pressure systolic and diastolic",
-    "reference": "Observation/<Observation#41>",
+    "reference": "Observation/<Observation#39>",
     "type": "Observation"
    }
   ],
-  "id": "<Observation#38>",
+  "id": "<Observation#36>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1871,12 +1735,12 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#47>",
+    "reference": "Observation/<Observation#45>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#43>",
+    "reference": "Observation/<Observation#41>",
     "type": "Observation"
    },
    {
@@ -1891,22 +1755,22 @@
    },
    {
     "display": "Body Temperature",
-    "reference": "Observation/<Observation#32>",
-    "type": "Observation"
-   },
-   {
-    "display": "Temperature Location",
-    "reference": "Observation/<Observation#36>",
-    "type": "Observation"
-   },
-   {
-    "display": "Body height",
     "reference": "Observation/<Observation#30>",
     "type": "Observation"
    },
    {
+    "display": "Temperature Location",
+    "reference": "Observation/<Observation#34>",
+    "type": "Observation"
+   },
+   {
+    "display": "Body height",
+    "reference": "Observation/<Observation#28>",
+    "type": "Observation"
+   },
+   {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#53>",
+    "reference": "Observation/<Observation#51>",
     "type": "Observation"
    },
    {
@@ -1921,11 +1785,11 @@
    },
    {
     "display": "Blood pressure systolic and diastolic",
-    "reference": "Observation/<Observation#42>",
+    "reference": "Observation/<Observation#40>",
     "type": "Observation"
    }
   ],
-  "id": "<Observation#39>",
+  "id": "<Observation#37>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1994,7 +1858,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#40>",
+  "id": "<Observation#38>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2063,7 +1927,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#41>",
+  "id": "<Observation#39>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2132,7 +1996,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#42>",
+  "id": "<Observation#40>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2165,7 +2029,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#43>",
+  "id": "<Observation#41>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2204,7 +2068,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#44>",
+  "id": "<Observation#42>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2243,7 +2107,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#45>",
+  "id": "<Observation#43>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2282,7 +2146,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#46>",
+  "id": "<Observation#44>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2321,7 +2185,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#47>",
+  "id": "<Observation#45>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2360,7 +2224,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#48>",
+  "id": "<Observation#46>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2434,7 +2298,7 @@
    "end": "2026-11-16T19:00:00+00:00",
    "start": "2026-11-14T16:15:00+00:00"
   },
-  "id": "<Observation#49>",
+  "id": "<Observation#47>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2502,7 +2366,7 @@
    "end": "2026-11-16T19:00:00+00:00",
    "start": "2026-11-14T16:15:00+00:00"
   },
-  "id": "<Observation#50>",
+  "id": "<Observation#48>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -2512,31 +2376,15 @@
  },
  {
   "active": true,
-  "address": [
-   {
-    "city": "Chicopee",
-    "country": "USA",
-    "line": [
-     "9 Mill River Road"
-    ],
-    "period": {
-     "start": "2026-11-30T18:03:58.000+00:00"
-    },
-    "postalCode": "01013",
-    "state": "MA",
-    "type": "both",
-    "use": "home"
-   }
-  ],
   "birthDate": "1958-07-22",
   "communication": [
    {
     "language": {
      "coding": [
       {
-       "code": "en",
-       "display": "English",
-       "system": "urn:ietf:bcp:47"
+       "code": "unknown",
+       "display": "Unknown",
+       "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
       }
      ]
     }
@@ -2553,34 +2401,17 @@
      {
       "url": "ombCategory",
       "valueCoding": {
-       "code": "2106-3",
-       "display": "White",
-       "system": "urn:oid:2.16.840.1.113883.6.238"
+       "code": "UNK",
+       "display": "Unknown",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
       }
      },
      {
       "url": "text",
-      "valueString": "White"
+      "valueString": "Unknown"
      }
     ],
     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
-   },
-   {
-    "extension": [
-     {
-      "url": "ombCategory",
-      "valueCoding": {
-       "code": "2186-5",
-       "display": "Not Hispanic or Latino",
-       "system": "urn:oid:2.16.840.1.113883.6.238"
-      }
-     },
-     {
-      "url": "text",
-      "valueString": "Not Hispanic or Latino"
-     }
-    ],
-    "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
    },
    {
     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
@@ -2625,14 +2456,7 @@
     "use": "official"
    }
   ],
-  "resourceType": "Patient",
-  "telecom": [
-   {
-    "system": "phone",
-    "use": "home",
-    "value": "555-602-1148"
-   }
-  ]
+  "resourceType": "Patient"
  },
  {
   "authoredOn": "2026-11-15T10:30:00+00:00",

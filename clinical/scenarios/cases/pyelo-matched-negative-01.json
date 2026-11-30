@@ -1,25 +1,24 @@
 {
   "schema": "locumview-case/1",
   "id": "pyelo-matched-negative-01",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "title": "Pyelonephritis on ceftriaxone; E. coli susceptible; still febrile and vomiting",
   "kind": "negative-control",
   "modules": [
     "stewardship",
-    "iv-to-po"
+    "iv-to-po",
+    "ade"
   ],
   "provenance": {
     "source": "synthetic",
     "author": "Claude Code (draft for owner review)",
     "created": "2026-10-25",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-10-25",
-      "notes": "Owner clinical review: cases look good."
+      "status": "pending",
+      "notes": "Batch B (#226): warfarin with IV metronidazole for C. difficile (row 31). The C. difficile drug choice (oral vancomycin or fidaxomicin preferred) needs a source (IDSA/SHEA 2021 CDI update) or the owner's confirmation before approval."
     }
   },
-  "story": "A 45-year-old woman admitted with acute pyelonephritis on IV ceftriaxone. On hospital day 2 the urine culture grows E. coli susceptible to ceftriaxone. She is still febrile, tachycardic and vomiting, and is not taking anything by mouth.",
+  "story": "A 45-year-old woman admitted with acute pyelonephritis on IV ceftriaxone. On hospital day 2 the urine culture grows E. coli susceptible to ceftriaxone. She is still febrile, tachycardic and vomiting, and is not taking anything by mouth. She takes warfarin 5 mg daily for a deep vein thrombosis in September, continued in hospital. She has had watery diarrhea since before admission; on day 2 the stool is positive for Clostridioides difficile toxin, and because she is vomiting, IV metronidazole 500 mg every 8 hours is ordered.",
   "patient": {
     "family": "Thornton",
     "given": "Bea",
@@ -36,6 +35,16 @@
       "title": "Acute pyelonephritis",
       "diagnosis": "ICD10:N10",
       "begdate": "2026-10-21"
+    },
+    {
+      "title": "Enterocolitis due to Clostridioides difficile",
+      "diagnosis": "ICD10:A04.72",
+      "begdate": "2026-10-22"
+    },
+    {
+      "title": "Acute deep vein thrombosis of right femoral vein",
+      "diagnosis": "ICD10:I82.411",
+      "begdate": "2026-09-10"
     }
   ],
   "prescriptions": [
@@ -45,6 +54,20 @@
       "start": "2026-10-21",
       "route": "IV",
       "instructions": "1 g IV every 24 hours"
+    },
+    {
+      "drug": "warfarin sodium 5 MG Oral Tablet",
+      "rxnorm": "855332",
+      "route": "PO",
+      "start": "2026-10-21",
+      "instructions": "5 mg by mouth daily (home medication continued)"
+    },
+    {
+      "drug": "100 ML metronidazole 5 MG/ML Injection",
+      "rxnorm": "311683",
+      "start": "2026-10-22",
+      "route": "IV",
+      "instructions": "500 mg IV every 8 hours"
     }
   ],
   "vitals": [
@@ -173,7 +196,14 @@
       ]
     }
   ],
-  "expected_findings": [],
+  "expected_findings": [
+    {
+      "module": "ade",
+      "type": "drug-interaction",
+      "drug": "Metronidazole",
+      "summary": "Metronidazole with warfarin: consider a non-interacting alternative; otherwise an empiric warfarin dose reduction and close INR monitoring."
+    }
+  ],
   "silent": [
     {
       "module": "stewardship",
@@ -186,8 +216,8 @@
       "reason": "febrile: not clinically stable"
     }
   ],
-  "reference_answer": "No intervention: ceftriaxone matches the susceptibilities, and an IV to PO switch is premature while she is febrile, tachycardic and vomiting. Reassess oral step-down once she is clinically improving and tolerating oral intake.",
-  "rationale": "A negative control for both modules. The organism is susceptible to the current therapy, so there is no bug-drug mismatch; ceftriaxone is a reasonable agent for pyelonephritis, so de-escalation is not expected. IV to PO criteria (clinical improvement, afebrile, able to take oral medication) are not met.",
+  "reference_answer": "No change to ceftriaxone: it matches the isolate, and she is not ready for oral therapy. For C. difficile, oral vancomycin 125 mg four times daily (or fidaxomicin) is preferred and does not interact with warfarin; metronidazole potentiates warfarin. If metronidazole is used, consider an empiric warfarin dose reduction and check the INR closely while it is given and after it stops.",
+  "rationale": "A negative control for both modules. The organism is susceptible to the current therapy, so there is no bug-drug mismatch; ceftriaxone is a reasonable agent for pyelonephritis, so de-escalation is not expected. IV to PO criteria (clinical improvement, afebrile, able to take oral medication) are not met. Batch B (#226): metronidazole, a CYP2C9 inhibitor, with warfarin (warfarin label 7.2, 7.4; Flagyl label). The C. difficile treatment preference in the reference answer is not from a source the case cites yet.",
   "citations": [
     {
       "ref": "idsa-cuti-2025-ivpo",
@@ -200,6 +230,14 @@
     {
       "ref": "idsa-shea-asp-2016",
       "supports": "Stewardship programs promoting timely IV to oral transition once criteria are met."
+    },
+    {
+      "ref": "fda-warfarin-label",
+      "supports": "Closely monitor INR when starting or stopping any antibiotic; metronidazole is a CYP2C9 inhibitor (7.2, 7.4). Read by Claude Code; owner review pending (#226)."
+    },
+    {
+      "ref": "fda-metronidazole-label",
+      "supports": "Metronidazole potentiates warfarin, prolonging the prothrombin time; monitor PT and INR carefully. Read by Claude Code; owner review pending (#226)."
     }
   ]
 }

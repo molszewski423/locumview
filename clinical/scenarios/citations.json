@@ -270,6 +270,72 @@
       "metadata_checked": "2026-11-30",
       "content_check": "owner",
       "note": "Read 2026-11-22 and 2026-11-30 in the DailyMed label by Claude Code; owner review pending (#224). 4: lovastatin and simvastatin contraindicated; they can be temporarily discontinued to allow Paxlovid use. 7.3 Table 2: lovastatin, simvastatin: co-administration contraindicated due to potential for myopathy including rhabdomyolysis; if Paxlovid is medically necessary, discontinue them at least 12 hours prior to initiation, during the 5 days of treatment and for 5 days after completing it (the timing is in Table 2 only). Atorvastatin: consider temporary discontinuation during treatment; it does not need to be withheld before or after. Apixaban: dosing depends on the apixaban dose; refer to its label. Rivaroxaban: increased bleeding risk; avoid concomitant use. Cyclosporine, tacrolimus: avoid when close monitoring of immunosuppressant concentrations is not feasible; if co-administered, adjust the dose and monitor concentrations and adverse reactions during and after treatment; obtain expert consultation. No rosuvastatin row in Table 2."
+    },
+    "fda-linezolid-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Zyvox (linezolid) injection, tablets and oral suspension: prescribing information",
+      "source": "DailyMed setid 6e70e63b-bfd5-478d-a8ee-8ba22c9efabd (published 2026-11-09)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-22 in the DailyMed label by Claude Code; owner review pending (#226). 5.3 Serotonin Syndrome: spontaneous reports of serotonin syndrome, including fatal cases, associated with the concomitant use of ZYVOX and serotonergic agents, including serotonin reuptake inhibitors, serotonin-norepinephrine reuptake inhibitors, tricyclic antidepressants, buspirone, serotonin 5-HT1 receptor agonists (triptans), and opioids, including meperidine; highlights: consider discontinuing ZYVOX and/or concomitant serotonergic agents."
+    },
+    "fda-levofloxacin-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Levofloxacin tablets: prescribing information",
+      "source": "DailyMed setid 794d69ae-5e24-49c5-a9ba-096e9128e8ca (version read 2026-11-22)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-22 in the DailyMed label by Claude Code; owner review pending (#226). 5.11 Prolongation of the QT Interval: levofloxacin should be avoided in patients with known prolongation of the QT interval, patients with uncorrected hypokalemia, and patients receiving Class IA or Class III antiarrhythmic agents."
+    },
+    "fda-ciprofloxacin-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Cipro (ciprofloxacin) tablets and oral suspension: prescribing information",
+      "source": "DailyMed setid 888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0 (updated 2026-03-02)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-30 in the DailyMed label by Claude Code; owner review pending (#226). 5.12 Prolongation of the QT Interval: some fluoroquinolones, including CIPRO, have been associated with prolongation of the QT interval and cases of arrhythmia; torsade de pointes reported; avoid CIPRO in patients with known prolongation of the QT interval, risk factors for QT prolongation or torsade de pointes (congenital long QT syndrome, uncorrected hypokalemia or hypomagnesemia, heart failure, myocardial infarction, bradycardia), and patients receiving Class IA or III antiarrhythmics, tricyclic antidepressants, macrolides and antipsychotics; elderly patients may be more susceptible. 7: warfarin, anticoagulant effect enhanced; monitor prothrombin time, INR and bleeding."
+    },
+    "aha-torsade-2010": {
+      "authors": "Drew BJ, Ackerman MJ, Funk M, et al.",
+      "title": "Prevention of torsade de pointes in hospital settings: a scientific statement from the American Heart Association and the American College of Cardiology Foundation",
+      "source": "Circulation. 2010;121(8):1047-1060",
+      "pmid": "20142454",
+      "doi": "10.1161/CIRCULATIONAHA.109.192704",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-22 in the PubMed Central full text (PMC3056123) by Claude Code; owner review pending (#226). If the QTc exceeds 500 ms or there has been an increase of at least 60 ms compared with the predrug baseline value, prompt action is indicated; appropriate actions include alternative pharmacotherapy."
+    },
+    "fda-warfarin-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Jantoven (warfarin sodium) tablets: prescribing information",
+      "source": "DailyMed setid 19a69a72-ac5d-45d5-a94d-a5aaecbe4730 (updated 2026-10-28)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-22 and 2026-11-30 in the DailyMed label by Claude Code; owner review pending (#226). 7.1: more frequent INR monitoring when starting or stopping other drugs, including drugs intended for short-term use (e.g., antibiotics, antifungals, corticosteroids). 7.2: inhibitors of CYP2C9, 1A2 and/or 3A4 can increase the INR; closely monitor INR if a concomitant drug is such an inhibitor or inducer; Table 2 CYP2C9 inhibitors include cotrimoxazole, fluconazole and metronidazole. 7.4 Antibiotics and Antifungals: closely monitor INR when starting or stopping any antibiotic or antifungal in patients taking warfarin. The label gives no fixed dose reduction and no interval in days."
+    },
+    "fda-tmp-smx-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Bactrim (sulfamethoxazole and trimethoprim) tablets: prescribing information",
+      "source": "DailyMed setid f59d0c04-9c66-4d53-a0e1-cb55570deb62 (updated 2024-12-30)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-30 in the DailyMed label by Claude Code; owner review pending (#226). Drug Interactions, Table 1, warfarin: Bactrim may prolong the prothrombin time in patients receiving warfarin (a CYP2C9 substrate); keep in mind when given to patients already on anticoagulant therapy, and reassess the coagulation time; monitor prothrombin time and INR."
+    },
+    "fda-fluconazole-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Diflucan (fluconazole) tablets and oral suspension: prescribing information",
+      "source": "DailyMed setid f694c617-3383-416c-91b6-b94fda371204 (updated 2026-04-02)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-30 in the DailyMed label by Claude Code; owner review pending (#226). Precautions, Drug Interactions, coumarin-type anticoagulants: prothrombin time may be increased; bleeding events (bruising, epistaxis, gastrointestinal bleeding, hematuria, melena) reported with increases in prothrombin time with warfarin; careful monitoring of prothrombin time is recommended; dose adjustment of warfarin may be necessary."
+    },
+    "fda-metronidazole-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Flagyl 375 (metronidazole) capsules: prescribing information",
+      "source": "DailyMed setid a2883ca1-5a9a-4259-9d80-46ab67274384 (updated 2026-05-22)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-30 in the DailyMed label by Claude Code (the Flagyl tablet label was not found on DailyMed's first results page; the capsule label's wording is used); owner review pending (#226). Precautions, warfarin and other oral anticoagulants: metronidazole has been reported to potentiate the anticoagulant effect of warfarin and other oral coumarin anticoagulants, prolonging the prothrombin time; prothrombin time and INR should be carefully monitored."
     }
   }
 }
