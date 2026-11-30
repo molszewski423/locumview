@@ -141,7 +141,12 @@ reductions it gives (about 10 to 20% for TMP-SMX, 25 to 35% for metronidazole, 2
 day or more) are stated as anticoagulation-service practice, "not guidelines or trials". Other points: choose a
 non-interacting drug where one works; recheck INR weekly on the drug and 1 to 2 weeks after stopping it; the
 fluconazole effect peaked around day 7 in one series (Chen et al., Medicine 2020). Not yet read by Claude Code: BSH
-2011, the three labels' interaction sections, Chen 2020. Open: how the finding words the reduction (below).
+2011, the three labels' interaction sections, Chen 2020.
+
+**Warfarin wording (owner, 2026-11-30: option A):** the finding suggests a non-interacting alternative where one works
+and, if the drug is needed, considering an empiric warfarin dose reduction, with no percentage (the percentages have no
+citable primary source), plus INR within 3 to 7 days of starting and 1 to 2 weeks after stopping. It cites the label
+and BSH 2011, read by Claude Code before R6 is drafted.
 
 
 ## 3. OpenEvidence questions for the owner to run
