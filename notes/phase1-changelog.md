@@ -3882,3 +3882,13 @@ Agent: Claude Code
   and Fern Whitcombe in LocumView Clinical: each shows the new finding.
 
 Agent: Claude Code
+
+## 222. ROADMAP.md: Batch A live (2026-11-30)
+
+- **Deployed (owner run, 2026-11-30):** agent `sha256:ff69dccc…` (#221) applied; `kubectl diff` showed the agent
+  image only. `load-scenarios.sh` added Batch A's new orders and problems; baseline saved
+  (`openemr-baseline-save-1796059083`, Complete). Checked by Claude Code: `/healthz` reports knowledge base 0.13.0;
+  Hal Pritchard's and Fern Whitcombe's recorded read-backs give exactly their expected findings from the live agent.
+- **ROADMAP.md:** Batch A is "live since 2026-11-30" instead of "goes live with its image pin".
+
+Agent: Claude Code
