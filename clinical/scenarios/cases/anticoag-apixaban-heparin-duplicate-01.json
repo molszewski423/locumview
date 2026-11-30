@@ -1,8 +1,8 @@
 {
   "schema": "locumview-case/1",
   "id": "anticoag-apixaban-heparin-duplicate-01",
-  "version": "0.1.2",
-  "title": "Apixaban continued and heparin prophylaxis added: two anticoagulants",
+  "version": "0.2.0",
+  "title": "Apixaban continued and heparin prophylaxis added: two anticoagulants, then a platelet fall",
   "kind": "finding",
   "modules": [
     "ade"
@@ -12,13 +12,11 @@
     "author": "Claude Code (draft for owner review)",
     "created": "2026-11-16",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-11-16",
-      "notes": "Owner approved 2026-11-16 the four review points of changelog #187 as presented: the case and its reference answer, the reviewed reason, a 300 unit lock flush as not systemic, and naming the parenteral drug on a same-day start. The basis is the Eliquis label text quoted in #187 (2.5, 5.2, 7.3), read by Claude Code on DailyMed; the owner did not report reading the label."
+      "status": "pending",
+      "notes": "Batch B (#224): platelet fall on heparin day 6 added; the duplicate anticoagulation part was approved 2026-11-16 (#189). 4Ts point values here (platelet fall over 50%: 2; onset days 5 to 10: 2; no thrombosis: 0; no other cause apparent: 2) are standard 4Ts scoring, not in the ASH text read by Claude Code; the owner confirms them on review."
     }
   },
-  "story": "A 74-year-old woman with permanent atrial fibrillation on apixaban 5 mg twice daily is admitted with an exacerbation of heart failure. Her home apixaban is continued, and the admission order set also adds heparin 5,000 units subcutaneously every 8 hours for VTE prophylaxis. Both are active the next morning. Weight 72 kg, creatinine 1.0 mg/dL, platelets and hemoglobin stable.",
+  "story": "A 74-year-old woman with permanent atrial fibrillation on apixaban 5 mg twice daily is admitted with an exacerbation of heart failure. Her home apixaban is continued, and the admission order set also adds heparin 5,000 units subcutaneously every 8 hours for VTE prophylaxis. Both stay active while she diureses slowly. Her platelets are 228 on admission morning and 240 the next day, 196 on hospital day 5 and 108 on day 6, with no bleeding and no new thrombosis. Weight 72 kg, creatinine 1.0 mg/dL.",
   "patient": {
     "family": "Lindqvist",
     "given": "Thea",
@@ -89,6 +87,15 @@
       "bpd": 78,
       "respiration": 18,
       "oxygen_saturation": 95
+    },
+    {
+      "taken": "2026-11-19T08:00:00-05:00",
+      "temperature_f": 98.2,
+      "pulse": 80,
+      "bps": 130,
+      "bpd": 74,
+      "respiration": 18,
+      "oxygen_saturation": 95
     }
   ],
   "labs": [
@@ -131,6 +138,78 @@
           "flag": "N"
         }
       ]
+    },
+    {
+      "order_code": "LV-CBC",
+      "order_text": "Complete blood count",
+      "collected": "2026-11-16T05:30:00-05:00",
+      "resulted": "2026-11-16T06:15:00-05:00",
+      "results": [
+        {
+          "loinc": "777-3",
+          "text": "Platelets [#/volume] in Blood by Automated count",
+          "value": "240",
+          "units": "10*3/uL",
+          "range": "150-400",
+          "flag": "N"
+        },
+        {
+          "loinc": "718-7",
+          "text": "Hemoglobin [Mass/volume] in Blood",
+          "value": "11.9",
+          "units": "g/dL",
+          "range": "12.0-16.0",
+          "flag": "L"
+        }
+      ]
+    },
+    {
+      "order_code": "LV-CBC",
+      "order_text": "Complete blood count",
+      "collected": "2026-11-18T05:30:00-05:00",
+      "resulted": "2026-11-18T06:15:00-05:00",
+      "results": [
+        {
+          "loinc": "777-3",
+          "text": "Platelets [#/volume] in Blood by Automated count",
+          "value": "196",
+          "units": "10*3/uL",
+          "range": "150-400",
+          "flag": "N"
+        },
+        {
+          "loinc": "718-7",
+          "text": "Hemoglobin [Mass/volume] in Blood",
+          "value": "11.8",
+          "units": "g/dL",
+          "range": "12.0-16.0",
+          "flag": "L"
+        }
+      ]
+    },
+    {
+      "order_code": "LV-CBC",
+      "order_text": "Complete blood count",
+      "collected": "2026-11-19T05:30:00-05:00",
+      "resulted": "2026-11-19T06:15:00-05:00",
+      "results": [
+        {
+          "loinc": "777-3",
+          "text": "Platelets [#/volume] in Blood by Automated count",
+          "value": "108",
+          "units": "10*3/uL",
+          "range": "150-400",
+          "flag": "L"
+        },
+        {
+          "loinc": "718-7",
+          "text": "Hemoglobin [Mass/volume] in Blood",
+          "value": "11.6",
+          "units": "g/dL",
+          "range": "12.0-16.0",
+          "flag": "L"
+        }
+      ]
     }
   ],
   "expected_findings": [
@@ -139,14 +218,24 @@
       "type": "duplicate-anticoagulation",
       "drug": "Heparin",
       "summary": "Subcutaneous heparin 5,000 units every 8 hours was added while apixaban 5 mg twice daily continues: two systemic anticoagulants at once."
+    },
+    {
+      "module": "ade",
+      "type": "suspected-hit",
+      "drug": "Heparin",
+      "summary": "Platelets fell 55% (240 to 108), first on heparin day 6, while heparin is active: suspected HIT; calculate the 4Ts score."
     }
   ],
-  "reference_answer": "Stop the subcutaneous heparin. Apixaban 5 mg twice daily already anticoagulates her, so she needs no added pharmacologic VTE prophylaxis, and the combination raises bleeding risk. The dose fits her (age 74, weight 72 kg, creatinine 1.0 mg/dL, so no criteria for 2.5 mg). If apixaban must be held, for a procedure for example, stop it and start the parenteral anticoagulant at the time of the next apixaban dose instead of overlapping them.",
-  "rationale": "The apixaban label lists heparin among the drugs whose concomitant use increases bleeding (5.2, 7.3), and its conversion guidance replaces one anticoagulant with the other at the next dose rather than overlapping them (2.5). The rule needs both products active on the same day and knows the 5,000 unit syringe as a systemic dose; it names heparin, the parenteral order added on the same day as the oral one.",
+  "reference_answer": "Stop the subcutaneous heparin now: it is both the duplicate anticoagulant and the likely cause of the platelet fall. Apixaban 5 mg twice daily already anticoagulates her, so she needs no added pharmacologic VTE prophylaxis, and the dose fits her (age 74, weight 72 kg, creatinine 1.0 mg/dL, so no criteria for 2.5 mg). The platelets fell 55% from 240, first on heparin day 6: a 4Ts score of 6 (fall over 50%, onset on days 5 to 10, no thrombosis, no other cause apparent) is high probability, so send HIT laboratory testing, give no further heparin, and continue apixaban, a non-heparin anticoagulant at therapeutic intensity, unless bleeding risk changes. Recheck platelets until they recover.",
+  "rationale": "The apixaban label lists heparin among the drugs whose concomitant use increases bleeding (5.2, 7.3), and its conversion guidance replaces one anticoagulant with the other at the next dose rather than overlapping them (2.5). The rule needs both products active on the same day and knows the 5,000 unit syringe as a systemic dose; it names heparin, the parenteral order added on the same day as the oral one. Batch B (#224): the same heparin order is behind a platelet fall of half or more from the highest count since heparin started, first seen on heparin day 6. ASH 2018 recommends the 4Ts score, and with an intermediate or high score, stopping heparin and a non-heparin anticoagulant (2.4 to 2.6); its list of non-heparin anticoagulants includes the direct oral anticoagulants.",
   "citations": [
     {
       "ref": "fda-apixaban-label",
       "supports": "Concomitant heparin increases bleeding risk on apixaban (5.2, 7.3); switching stops one anticoagulant and starts the other at the next dose, without overlap (2.5). Content read in the label by Claude Code; owner approved 2026-11-16 (#189)."
+    },
+    {
+      "ref": "ash-hit-2018",
+      "supports": "4Ts score; with an intermediate or high score, stop heparin and use a non-heparin anticoagulant, including a direct oral anticoagulant (2.4 to 2.6, abstract). Read by Claude Code 2026-11-30; owner review pending."
     }
   ]
 }

@@ -185,7 +185,7 @@
       "source": "DailyMed setid e9481622-7cc6-418a-acb6-c5450daae9b0 (published 2026-11-12)",
       "metadata_checked": "2026-11-16",
       "content_check": "owner",
-      "note": "Read 2026-11-16 in the DailyMed label by Claude Code; owner approved the cases' use of it 2026-11-16 on the quoted text (#189). 2.5 Converting from or to ELIQUIS: switching between ELIQUIS and an anticoagulant other than warfarin (oral or parenteral), discontinue one and start the other at the usual time of the next dose. 5.2 Bleeding: concomitant use of drugs affecting hemostasis, including other anticoagulants and heparin, increases the risk of bleeding. 7.3 Anticoagulants and Antiplatelet Agents: coadministration of heparin increases the risk of bleeding."
+      "note": "Read 2026-11-16 in the DailyMed label by Claude Code; owner approved the cases' use of it 2026-11-16 on the quoted text (#189). 2.5 Converting from or to ELIQUIS: switching between ELIQUIS and an anticoagulant other than warfarin (oral or parenteral), discontinue one and start the other at the usual time of the next dose. 5.2 Bleeding: concomitant use of drugs affecting hemostasis, including other anticoagulants and heparin, increases the risk of bleeding. 7.3 Anticoagulants and Antiplatelet Agents: coadministration of heparin increases the risk of bleeding. 2.6 and 7.1 Combined P-gp and Strong CYP3A4 Inhibitors (read 2026-11-30 by Claude Code, label updated 2026-08-17; owner review pending, #224): for ELIQUIS 5 mg or 10 mg twice daily, reduce the dose by 50% when coadministered with combined P-gp and strong CYP3A4 inhibitors (e.g., ketoconazole, itraconazole, ritonavir); at 2.5 mg twice daily, avoid coadministration; concomitant use increases exposure to apixaban, which increases the risk for bleeding."
     },
     "fda-oxycodone-label": {
       "authors": "US Food and Drug Administration (manufacturer labeling)",
@@ -244,6 +244,32 @@
       "metadata_checked": "2026-11-22",
       "content_check": "owner",
       "note": "Read 2026-11-22 in the DailyMed label by Claude Code; owner review pending (#217). 7.4 Anticoagulants and NSAIDs/Aspirin: coadministration of enoxaparin, warfarin, aspirin, clopidogrel and chronic NSAID use may increase the risk of bleeding; avoid concurrent use of XARELTO with other anticoagulants due to increased bleeding risk unless benefit outweighs risk. 2.3 Switching from anticoagulants other than warfarin: start XARELTO 0 to 2 hours prior to the next scheduled dose of the other drug and omit the other anticoagulant."
+    },
+    "ash-hit-2018": {
+      "authors": "Cuker A, Arepally GM, Chong BH, et al.",
+      "title": "American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia",
+      "source": "Blood Adv. 2018;2(22):3360-3392",
+      "pmid": "30482768",
+      "doi": "10.1182/bloodadvances.2018024489",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-30 in the PubMed Central full text (PMC6258919) by Claude Code; owner review pending (#224). Strong recommendations include the 4Ts score rather than a gestalt approach, and avoiding HIT testing and empiric treatment with a low-probability score. 2.4 and 2.5: with an intermediate-probability score, discontinue heparin (strong) and start a non-heparin anticoagulant (conditional; prophylactic intensity at high bleeding risk, otherwise therapeutic). 2.6: with a high-probability score, discontinue heparin and start a non-heparin anticoagulant at therapeutic intensity (strong). 1.1: monitor platelets from day 4 to day 14 or until heparin stops in intermediate- and high-risk patients. The 4Ts point values (platelet fall over 50%, onset on days 5 to 10) are not in the text read; the rule's threshold and window are the owner's decision of 2026-11-30 (#223)."
+    },
+    "fda-daptomycin-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Cubicin RF (daptomycin) for injection: prescribing information",
+      "source": "DailyMed setid 0b1a8885-2198-4a0e-8105-0c76c1cba6c2 (revised 3/2025)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-22 and 2026-11-30 in the DailyMed label by Claude Code; owner review pending (#224). Correction: #219 gave the label date as 2025-06-20; the page reads 'Updated March 17, 2025' and 'Revised: 3/2025'. 1.4: not indicated for the treatment of pneumonia. 6.1: in community-acquired pneumonia trials the death rate and serious cardiorespiratory adverse events were higher, due to lack of therapeutic effectiveness. 5.2: monitor CPK weekly, more frequently with recent or concomitant HMG-CoA reductase inhibitors; discontinue with unexplained signs and symptoms of myopathy and CPK above 1,000 U/L (about 5 times ULN), and without symptoms at CPK above 2,000 U/L (10 times ULN); consider suspending agents associated with rhabdomyolysis, such as HMG-CoA reductase inhibitors."
+    },
+    "fda-paxlovid-label": {
+      "authors": "US Food and Drug Administration (manufacturer labeling)",
+      "title": "Paxlovid (nirmatrelvir tablets; ritonavir tablets), co-packaged: prescribing information",
+      "source": "DailyMed setid 8a99d6d6-fd9e-45bb-b1bf-48c7f761232a (version 12, effective 2026-02-19)",
+      "metadata_checked": "2026-11-30",
+      "content_check": "owner",
+      "note": "Read 2026-11-22 and 2026-11-30 in the DailyMed label by Claude Code; owner review pending (#224). 4: lovastatin and simvastatin contraindicated; they can be temporarily discontinued to allow Paxlovid use. 7.3 Table 2: lovastatin, simvastatin: co-administration contraindicated due to potential for myopathy including rhabdomyolysis; if Paxlovid is medically necessary, discontinue them at least 12 hours prior to initiation, during the 5 days of treatment and for 5 days after completing it (the timing is in Table 2 only). Atorvastatin: consider temporary discontinuation during treatment; it does not need to be withheld before or after. Apixaban: dosing depends on the apixaban dose; refer to its label. Rivaroxaban: increased bleeding risk; avoid concomitant use. Cyclosporine, tacrolimus: avoid when close monitoring of immunosuppressant concentrations is not feasible; if co-administered, adjust the dose and monitor concentrations and adverse reactions during and after treatment; obtain expert consultation. No rosuvastatin row in Table 2."
     }
   }
 }

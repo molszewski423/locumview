@@ -77,12 +77,19 @@ to the finding or the model makes a new one. The memory is lost when the service
 | Rule | Module, finding type | Fires when | References |
 |---|---|---|---|
 | `bug-drug-mismatch` | stewardship, bug-drug-mismatch | An active antimicrobial tests R against a final isolate | clsi-m100, idsa-shea-asp-2016 |
-| `ampc-third-generation-cephalosporin` | stewardship, suboptimal-agent | A third-generation cephalosporin for a blood isolate with an inducible AmpC | idsa-amr-gn-2024 |
+| `ampc-third-generation-cephalosporin` | stewardship, suboptimal-agent | A third-generation cephalosporin for a blood or urine isolate at moderate risk of inducible AmpC (#212) | idsa-amr-gn-2026 |
 | `mssa-vancomycin` | stewardship, de-escalation | Vancomycin for oxacillin-susceptible *S. aureus* in blood, with no anti-staphylococcal beta-lactam active | idsa-crbsi-2009 |
 | `meningitis-listeria` | stewardship, missing-empiric-coverage | Empiric therapy for bacterial meningitis (ICD-10 G00) without a Listeria-active agent, at age 50 or over (IDSA 2004, ESCMID 2016) or with a Listeria risk factor on the problem list (ESCMID 2016) | idsa-meningitis-2004 (age only), escmid-meningitis-2016; who-meningitis-2025 as supporting evidence |
 | `double-anaerobic-coverage` | stewardship, redundant-coverage | An anaerobe-only agent (metronidazole) beside another agent that covers anaerobes | idsa-ciai-2010 |
 | `duration-review` | stewardship, duration-review | An active course with no stop date past the review point for cellulitis or pneumonia | idsa-shea-asp-2016 and the condition's guideline |
 | `iv-to-po-switch` | iv-to-po, iv-to-po-switch | An IV antimicrobial, a stable patient (newest vitals within limits, no fever for 24 hours) and an oral option the data supports | idsa-shea-asp-2016 and the guideline of each charted condition (pneumonia: ats-idsa-cap-2019; pyelonephritis: idsa-cuti-2025) |
+| `duplicate-anticoagulation` | ade, duplicate-anticoagulation | Two different systemic anticoagulants active on the same day (a heparin lock flush does not count); names the one started last | the labels of the drugs involved |
+| `opioid-cns-depressant` | opioid, opioid-benzodiazepine or opioid-gabapentinoid | An active opioid with an active benzodiazepine or gabapentinoid; names the sedative | fda-oxycodone-label and the sedative's label |
+| `missing-bowel-regimen` | opioid, missing-bowel-regimen | An active opioid with no stimulant or osmotic laxative (docusate alone does not count; silent with diarrhea on the problem list) | shm-opioid-2018 |
+| `suspected-hit` | ade, suspected-hit | Heparin or enoxaparin active, and platelets at or below half the highest count since heparin started, first on heparin days 5 to 10 (Batch B R2) | ash-hit-2018 |
+| `daptomycin-high-ck` | ade, daptomycin-high-ck | Daptomycin active and the latest CK above 1,000 U/L; states the label's 2,000 U/L threshold without symptoms and names an active statin (Batch B R4) | fda-daptomycin-label |
+| `daptomycin-pneumonia` | stewardship, not-indicated | Daptomycin active with pneumonia (ICD-10 J12 to J18) on the problem list (Batch B R5) | fda-daptomycin-label, ats-idsa-cap-2019 |
+| `drug-interaction` | ade, drug-interaction | Both drugs of a row in the knowledge base's interaction table are active; names the restricted drug and gives the label's advice. Rows so far: nirmatrelvir-ritonavir with simvastatin, lovastatin, atorvastatin, apixaban, rivaroxaban, tacrolimus, cyclosporine (Batch B R8) | the labels in the row |
 
 An oral option is the same drug when it is bioequivalent by mouth (levofloxacin, ciprofloxacin, metronidazole,
 trimethoprim-sulfamethoxazole); otherwise an oral agent every final isolate tests susceptible to. The cefazolin

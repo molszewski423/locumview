@@ -3892,3 +3892,71 @@ Agent: Claude Code
 - **ROADMAP.md:** Batch A is "live since 2026-11-30" instead of "goes live with its image pin".
 
 Agent: Claude Code
+
+## 223. Batch B: owner answers to decisions 1 to 6 (2026-11-30)
+
+- **What:** the owner's answers recorded in `docs/plans/batch-b-sources.md` section 2: HIT onset on days 5 to 10;
+  daptomycin at CK above 1,000 U/L regardless; warfarin findings suggest an empiric dose reduction (percentages need a
+  source); Quinn's statin becomes simvastatin (timing matches the Paxlovid label); pregnancy bacteriuria at 100,000
+  CFU/mL including GBS, with GBS at any count noted for intrapartum prophylaxis; MRSA nasal PCR rule for pneumonia only.
+  Decision 7 (narrowing): the proposal agreed as explained (ampicillin, cefazolin at the systemic breakpoint,
+  ceftriaxone except moderate-risk AmpC organisms; 48 hours; silent with an anaerobic source, another isolate needing
+  the broad agent, or neutropenia). MRSA screen: pneumonia only, no mention elsewhere. Basis: primary sources such as
+  the IDSA guidelines (owner). Owner's OpenEvidence answer on warfarin recorded: label and BSH 2011 call for INR
+  monitoring; the empiric reduction percentages are practice, not guideline; wording of the reduction open.
+- **Status:** In progress; no rule built yet.
+
+Agent: Claude Code
+
+## 224. Batch B, first four rules: suspected HIT, daptomycin CK and pneumonia, the interaction table (review pending) (2026-11-30)
+
+- **Rules (knowledge base 0.14.0):**
+  - `suspected-hit` (ADE, R2): heparin or enoxaparin active, and platelets at or below half the highest count since
+    heparin started, first seen on heparin days 5 to 10 (owner decision 2026-11-30, #223). Day 1 is the first heparin
+    order's start. The finding asks for the 4Ts score and gives ASH 2018's advice for an intermediate or high score
+    (stop heparin, start a non-heparin anticoagulant) and for a low one. A lock flush is not heparin exposure.
+  - `daptomycin-high-ck` (ADE, R4): daptomycin active and the latest CK above 1,000 U/L regardless of symptoms (owner
+    decision); states the label's 2,000 U/L threshold without symptoms, says "stop even without symptoms" above it, and
+    names an active statin.
+  - `daptomycin-pneumonia` (stewardship, R5, type `not-indicated`): daptomycin active with pneumonia (ICD-10 J12 to J18)
+    on the problem list; vancomycin or linezolid as the ATS/IDSA MRSA options.
+  - `drug-interaction` (ADE, R8): a new `interactions` table in the knowledge base, one row per pair with its label
+    text; the finding names the restricted drug. Rows: nirmatrelvir-ritonavir with simvastatin and lovastatin
+    (contraindicated; stop at least 12 hours before, during the 5 days and for 5 days after), atorvastatin (consider
+    holding during treatment), apixaban (5 or 10 mg twice daily: reduce by 50%; 2.5 mg twice daily: avoid), rivaroxaban
+    (avoid), tacrolimus and cyclosporine (avoid unless levels can be closely monitored). No rosuvastatin row: the label
+    has none.
+- **Lab values:** the snapshot now carries numeric lab results (`labs`), from case files and from FHIR laboratory
+  Observations with a value and no specimen (culture results stay with the cultures). Platelets (777-3, 26515-7) and
+  CK (2157-6) are mapped in the knowledge base.
+- **Sources, read by Claude Code 2026-11-30 (owner review pending):** Paxlovid label (DailyMed, version 12, effective
+  2026-02-19): the statin timing is in Table 2 only, not sections 2, 4 or 5. Eliquis 2.6 and 7.1 (label updated
+  2026-08-17). Cubicin RF 1.4, 5.2, 6.1. **Correction:** #219 dated the Cubicin RF label 2025-06-20; the page reads
+  "Revised: 3/2025". ASH 2018 (PMC6258919) recommendations 1.1, 2.4 to 2.6 and the abstract; the 4Ts point values are
+  not in the text read. ATS/IDSA 2019 CAP: vancomycin or linezolid for MRSA (question 11, Table 4). New citations
+  `ash-hit-2018`, `fda-daptomycin-label`, `fda-paxlovid-label`; `fda-apixaban-label` note extended.
+- **Cases (review pending):**
+  - Thea Lindqvist (`anticoag-apixaban-heparin-duplicate-01`, 0.2.0): platelets 240 to 108 (55%), first on heparin
+    day 6, with the duplicate anticoagulation finding kept.
+  - Yara Coleman (`opioid-lorazepam-postop-01`, 0.3.0): enoxaparin 40 mg daily from surgery; platelets 284 to 114
+    (60%) on day 8 with a new swollen calf; ADE module added.
+  - Quinn Holloway (`anticoag-apixaban-flush-negative-01`, 0.2.0): COVID-19 on day 3, nirmatrelvir-ritonavir with
+    apixaban 5 mg twice daily and simvastatin 40 mg (the owner's choice of statin). Two findings; the lock-flush silent
+    question is unchanged. The Paxlovid order has no end date: OpenEMR marks any order with an end date completed.
+  - The R4 and R5 cases come with the Synthea admissions (SYN-001, 003, 006, 007, 015, 016); until then unit tests
+    cover both rules.
+- **Loader:** an already loaded case now also gets vital-sign sets and lab or culture orders added since it was
+  loaded (matched by time, and by collection time and order code). Checked on a fresh local OpenEMR: main's versions
+  of the three cases loaded, then the new versions added "1 new vital-sign set(s); 3 new lab or culture order(s)" and
+  the rest; a second run added nothing.
+- **App:** labels for the four new finding types.
+- **Explanations (pinned gemma4:26b, local):** all six findings of the three cases explained and shown, every "why"
+  key kept. The model is told not to repeat the rule's summary, which the pharmacist reads just above it, so the
+  simvastatin hold timing and the apixaban 50% reduction appear in the summary, not in the explanation (owner's
+  question, #223). The first simvastatin request timed out while the model loaded; a rerun answered.
+- **Fixtures and tests:** the three cases' fixtures re-recorded from a fresh local OpenEMR. 121 agent tests (rules,
+  service, explain) and the case checker pass; app tests and build pass.
+- **Deploy (owner, after merge):** pin the new agent and gateway images (the app's labels are in the gateway image),
+  then `load-scenarios.sh` and a baseline save.
+
+Agent: Claude Code

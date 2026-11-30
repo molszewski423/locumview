@@ -226,12 +226,171 @@
   "result": [
    {
     "display": "Platelets [#/volume] in Blood by Automated count",
-    "reference": "Observation/<Observation#15>",
+    "reference": "Observation/<Observation#28>",
     "type": "Observation"
    },
    {
     "display": "Hemoglobin [Mass/volume] in Blood",
-    "reference": "Observation/<Observation#12>",
+    "reference": "Observation/<Observation#21>",
+    "type": "Observation"
+   }
+  ],
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "basedOn": [
+   {
+    "reference": "ServiceRequest/<ServiceRequest#3>",
+    "type": "ServiceRequest"
+   }
+  ],
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "LAB",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "UNK",
+     "display": "unknown",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-16T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<DiagnosticReport#3>",
+  "issued": "2026-11-16T11:15:00+00:00",
+  "resourceType": "DiagnosticReport",
+  "result": [
+   {
+    "display": "Platelets [#/volume] in Blood by Automated count",
+    "reference": "Observation/<Observation#29>",
+    "type": "Observation"
+   },
+   {
+    "display": "Hemoglobin [Mass/volume] in Blood",
+    "reference": "Observation/<Observation#20>",
+    "type": "Observation"
+   }
+  ],
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "basedOn": [
+   {
+    "reference": "ServiceRequest/<ServiceRequest#4>",
+    "type": "ServiceRequest"
+   }
+  ],
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "LAB",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "UNK",
+     "display": "unknown",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-18T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<DiagnosticReport#4>",
+  "issued": "2026-11-18T11:15:00+00:00",
+  "resourceType": "DiagnosticReport",
+  "result": [
+   {
+    "display": "Platelets [#/volume] in Blood by Automated count",
+    "reference": "Observation/<Observation#27>",
+    "type": "Observation"
+   },
+   {
+    "display": "Hemoglobin [Mass/volume] in Blood",
+    "reference": "Observation/<Observation#19>",
+    "type": "Observation"
+   }
+  ],
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "basedOn": [
+   {
+    "reference": "ServiceRequest/<ServiceRequest#5>",
+    "type": "ServiceRequest"
+   }
+  ],
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "LAB",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "UNK",
+     "display": "unknown",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-19T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<DiagnosticReport#5>",
+  "issued": "2026-11-19T11:15:00+00:00",
+  "resourceType": "DiagnosticReport",
+  "result": [
+   {
+    "display": "Platelets [#/volume] in Blood by Automated count",
+    "reference": "Observation/<Observation#26>",
+    "type": "Observation"
+   },
+   {
+    "display": "Hemoglobin [Mass/volume] in Blood",
+    "reference": "Observation/<Observation#18>",
     "type": "Observation"
    }
   ],
@@ -433,6 +592,154 @@
   }
  },
  {
+  "authoredOn": "2026-11-30T18:03:48+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "id": "<MedicationRequest#4>",
+  "intent": "plan",
+  "medicationCodeableConcept": {},
+  "reasonCode": [
+   {
+    "coding": [
+     {
+      "code": "1364445",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ]
+   }
+  ],
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-30T18:03:48+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "id": "<MedicationRequest#5>",
+  "intent": "plan",
+  "medicationCodeableConcept": {},
+  "reasonCode": [
+   {
+    "coding": [
+     {
+      "code": "866436",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ]
+   }
+  ],
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-30T18:03:48+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "id": "<MedicationRequest#6>",
+  "intent": "plan",
+  "medicationCodeableConcept": {},
+  "reasonCode": [
+   {
+    "coding": [
+     {
+      "code": "313988",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ]
+   }
+  ],
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-30T18:03:49+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "community",
+      "display": "Home/Community",
+      "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+     }
+    ]
+   }
+  ],
+  "dispenseRequest": {
+   "numberOfRepeatsAllowed": 0
+  },
+  "id": "<MedicationRequest#7>",
+  "intent": "plan",
+  "medicationCodeableConcept": {},
+  "reasonCode": [
+   {
+    "coding": [
+     {
+      "code": "314076",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ]
+   }
+  ],
+  "reportedBoolean": false,
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
   "category": [
    {
     "coding": [
@@ -569,7 +876,7 @@
     }
    }
   ],
-  "effectiveDateTime": "2026-11-15T13:00:00+00:00",
+  "effectiveDateTime": "2026-11-19T13:00:00+00:00",
   "encounter": {
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
@@ -649,7 +956,7 @@
     }
    }
   ],
-  "effectiveDateTime": "2026-11-14T20:20:00+00:00",
+  "effectiveDateTime": "2026-11-15T13:00:00+00:00",
   "encounter": {
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
@@ -740,6 +1047,86 @@
   "subject": {
    "reference": "Patient/<Patient#1>",
    "type": "Patient"
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "2708-6",
+     "display": "Oxygen saturation in Arterial blood",
+     "system": "http://loinc.org"
+    },
+    {
+     "code": "59408-5",
+     "display": "Oxygen saturation in Arterial blood by Pulse oximetry",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "component": [
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "3151-8",
+       "display": "Inhaled oxygen flow rate",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "dataAbsentReason": {
+     "coding": [
+      {
+       "code": "unknown",
+       "display": "Unknown",
+       "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+      }
+     ]
+    }
+   },
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "3150-0",
+       "display": "Inhaled oxygen concentration",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "dataAbsentReason": {
+     "coding": [
+      {
+       "code": "unknown",
+       "display": "Unknown",
+       "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+      }
+     ]
+    }
+   }
+  ],
+  "effectiveDateTime": "2026-11-14T20:20:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#5>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
   },
   "valueQuantity": {
    "code": "%",
@@ -815,12 +1202,12 @@
     }
    }
   ],
-  "effectiveDateTime": "2026-11-15T13:00:00+00:00",
+  "effectiveDateTime": "2026-11-19T13:00:00+00:00",
   "encounter": {
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#5>",
+  "id": "<Observation#6>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -832,6 +1219,333 @@
    "system": "http://unitsofmeasure.org",
    "unit": "%",
    "value": 95
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "2708-6",
+     "display": "Oxygen saturation in Arterial blood",
+     "system": "http://loinc.org"
+    },
+    {
+     "code": "59408-5",
+     "display": "Oxygen saturation in Arterial blood by Pulse oximetry",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "component": [
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "3151-8",
+       "display": "Inhaled oxygen flow rate",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "dataAbsentReason": {
+     "coding": [
+      {
+       "code": "unknown",
+       "display": "Unknown",
+       "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+      }
+     ]
+    }
+   },
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "3150-0",
+       "display": "Inhaled oxygen concentration",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "dataAbsentReason": {
+     "coding": [
+      {
+       "code": "unknown",
+       "display": "Unknown",
+       "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+      }
+     ]
+    }
+   }
+  ],
+  "effectiveDateTime": "2026-11-15T13:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#7>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "%",
+   "system": "http://unitsofmeasure.org",
+   "unit": "%",
+   "value": 95
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "social-history",
+      "display": "social-history",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "401201003",
+     "display": "Cigarette pack-years (observable entity)",
+     "system": "http://snomed.info/sct"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-30T18:03:47+00:00",
+  "id": "<Observation#14>",
+  "issued": "2026-11-30T18:03:47+00:00",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>"
+  },
+  "valueString": "Quit 1995|quittobacco||3|0"
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "718-7",
+     "display": "Hemoglobin [Mass/volume] in Blood",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-19T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#18>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "L",
+      "display": "Low",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "g/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "g/dL",
+     "value": 16
+    },
+    "low": {
+     "code": "g/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "g/dL",
+     "value": 12
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "g/dL",
+   "system": "http://unitsofmeasure.org",
+   "unit": "g/dL",
+   "value": 11.6
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "718-7",
+     "display": "Hemoglobin [Mass/volume] in Blood",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-18T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#19>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "L",
+      "display": "Low",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "g/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "g/dL",
+     "value": 16
+    },
+    "low": {
+     "code": "g/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "g/dL",
+     "value": 12
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "g/dL",
+   "system": "http://unitsofmeasure.org",
+   "unit": "g/dL",
+   "value": 11.8
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "718-7",
+     "display": "Hemoglobin [Mass/volume] in Blood",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-16T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#20>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "L",
+      "display": "Low",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "g/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "g/dL",
+     "value": 16
+    },
+    "low": {
+     "code": "g/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "g/dL",
+     "value": 12
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "g/dL",
+   "system": "http://unitsofmeasure.org",
+   "unit": "g/dL",
+   "value": 11.9
   }
  },
  {
@@ -860,7 +1574,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#12>",
+  "id": "<Observation#21>",
   "interpretation": [
    {
     "coding": [
@@ -909,6 +1623,177 @@
    {
     "coding": [
      {
+      "code": "social-history",
+      "display": "social-history",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "72166-2",
+     "display": "Tobacco smoking status NHIS",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-30T18:03:47+00:00",
+  "id": "<Observation#22>",
+  "issued": "2026-11-30T18:03:47+00:00",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>"
+  },
+  "valueString": "SNOMED-CT:8517006"
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "777-3",
+     "display": "Platelets [#/volume] in Blood by Automated count",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-19T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#26>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "L",
+      "display": "Low",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "10*3/uL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "10*3/uL",
+     "value": 400
+    },
+    "low": {
+     "code": "10*3/uL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "10*3/uL",
+     "value": 150
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "10*3/uL",
+   "system": "http://unitsofmeasure.org",
+   "unit": "10*3/uL",
+   "value": 108
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "777-3",
+     "display": "Platelets [#/volume] in Blood by Automated count",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-18T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#27>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "N",
+      "display": "No",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "10*3/uL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "10*3/uL",
+     "value": 400
+    },
+    "low": {
+     "code": "10*3/uL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "10*3/uL",
+     "value": 150
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "10*3/uL",
+   "system": "http://unitsofmeasure.org",
+   "unit": "10*3/uL",
+   "value": 196
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
       "code": "laboratory",
       "display": "Laboratory",
       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
@@ -930,7 +1815,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#15>",
+  "id": "<Observation#28>",
   "interpretation": [
    {
     "coding": [
@@ -979,6 +1864,76 @@
    {
     "coding": [
      {
+      "code": "laboratory",
+      "display": "Laboratory",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "777-3",
+     "display": "Platelets [#/volume] in Blood by Automated count",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-16T11:15:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#29>",
+  "interpretation": [
+   {
+    "coding": [
+     {
+      "code": "N",
+      "display": "No",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {}
+  ],
+  "referenceRange": [
+   {
+    "high": {
+     "code": "10*3/uL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "10*3/uL",
+     "value": 400
+    },
+    "low": {
+     "code": "10*3/uL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "10*3/uL",
+     "value": 150
+    }
+   }
+  ],
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "10*3/uL",
+   "system": "http://unitsofmeasure.org",
+   "unit": "10*3/uL",
+   "value": 240
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
       "code": "vital-signs",
       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
      }
@@ -999,7 +1954,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#20>",
+  "id": "<Observation#36>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1033,12 +1988,51 @@
     }
    ]
   },
+  "effectiveDateTime": "2026-11-19T13:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#37>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "[degF]",
+   "system": "http://unitsofmeasure.org",
+   "unit": "degF",
+   "value": 98.2
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "8310-5",
+     "display": "Body Temperature",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
   "effectiveDateTime": "2026-11-14T20:20:00+00:00",
   "encounter": {
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#21>",
+  "id": "<Observation#38>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1072,7 +2066,7 @@
     }
    ]
   },
-  "effectiveDateTime": "2026-11-15T13:00:00+00:00",
+  "effectiveDateTime": "2026-11-19T13:00:00+00:00",
   "encounter": {
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
@@ -1080,17 +2074,17 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#30>",
+    "reference": "Observation/<Observation#51>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#28>",
+    "reference": "Observation/<Observation#48>",
     "type": "Observation"
    },
    {
     "display": "Oxygen saturation in Arterial blood",
-    "reference": "Observation/<Observation#5>",
+    "reference": "Observation/<Observation#6>",
     "type": "Observation"
    },
    {
@@ -1100,41 +2094,131 @@
    },
    {
     "display": "Body Temperature",
-    "reference": "Observation/<Observation#20>",
+    "reference": "Observation/<Observation#37>",
     "type": "Observation"
    },
    {
     "display": "Temperature Location",
-    "reference": "Observation/<Observation#22>",
+    "reference": "Observation/<Observation#39>",
     "type": "Observation"
    },
    {
     "display": "Body height",
-    "reference": "Observation/<Observation#18>",
+    "reference": "Observation/<Observation#33>",
     "type": "Observation"
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#35>",
+    "reference": "Observation/<Observation#55>",
     "type": "Observation"
    },
    {
     "display": "Body weight",
-    "reference": "Observation/<Observation#6>",
-    "type": "Observation"
-   },
-   {
-    "display": "Body mass index (BMI) [Ratio]",
     "reference": "Observation/<Observation#8>",
     "type": "Observation"
    },
    {
+    "display": "Body mass index (BMI) [Ratio]",
+    "reference": "Observation/<Observation#11>",
+    "type": "Observation"
+   },
+   {
     "display": "Blood pressure systolic and diastolic",
-    "reference": "Observation/<Observation#26>",
+    "reference": "Observation/<Observation#45>",
     "type": "Observation"
    }
   ],
-  "id": "<Observation#24>",
+  "id": "<Observation#42>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "85353-1",
+     "display": "Vital signs, weight, height, head circumference, oxygen saturation and BMI panel",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "effectiveDateTime": "2026-11-15T13:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "hasMember": [
+   {
+    "display": "Respiratory Rate",
+    "reference": "Observation/<Observation#52>",
+    "type": "Observation"
+   },
+   {
+    "display": "Heart rate",
+    "reference": "Observation/<Observation#49>",
+    "type": "Observation"
+   },
+   {
+    "display": "Oxygen saturation in Arterial blood",
+    "reference": "Observation/<Observation#7>",
+    "type": "Observation"
+   },
+   {
+    "display": "Oxygen saturation in Arterial blood by Pulse oximetry",
+    "reference": "Observation/<Observation#3>",
+    "type": "Observation"
+   },
+   {
+    "display": "Body Temperature",
+    "reference": "Observation/<Observation#36>",
+    "type": "Observation"
+   },
+   {
+    "display": "Temperature Location",
+    "reference": "Observation/<Observation#40>",
+    "type": "Observation"
+   },
+   {
+    "display": "Body height",
+    "reference": "Observation/<Observation#34>",
+    "type": "Observation"
+   },
+   {
+    "display": "Head Occipital-frontal circumference",
+    "reference": "Observation/<Observation#56>",
+    "type": "Observation"
+   },
+   {
+    "display": "Body weight",
+    "reference": "Observation/<Observation#9>",
+    "type": "Observation"
+   },
+   {
+    "display": "Body mass index (BMI) [Ratio]",
+    "reference": "Observation/<Observation#12>",
+    "type": "Observation"
+   },
+   {
+    "display": "Blood pressure systolic and diastolic",
+    "reference": "Observation/<Observation#46>",
+    "type": "Observation"
+   }
+  ],
+  "id": "<Observation#43>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1170,61 +2254,130 @@
   "hasMember": [
    {
     "display": "Respiratory Rate",
-    "reference": "Observation/<Observation#31>",
+    "reference": "Observation/<Observation#53>",
     "type": "Observation"
    },
    {
     "display": "Heart rate",
-    "reference": "Observation/<Observation#29>",
+    "reference": "Observation/<Observation#50>",
     "type": "Observation"
    },
    {
     "display": "Oxygen saturation in Arterial blood",
-    "reference": "Observation/<Observation#4>",
+    "reference": "Observation/<Observation#5>",
     "type": "Observation"
    },
    {
     "display": "Oxygen saturation in Arterial blood by Pulse oximetry",
-    "reference": "Observation/<Observation#3>",
+    "reference": "Observation/<Observation#4>",
     "type": "Observation"
    },
    {
     "display": "Body Temperature",
-    "reference": "Observation/<Observation#21>",
+    "reference": "Observation/<Observation#38>",
     "type": "Observation"
    },
    {
     "display": "Temperature Location",
-    "reference": "Observation/<Observation#23>",
+    "reference": "Observation/<Observation#41>",
     "type": "Observation"
    },
    {
     "display": "Body height",
-    "reference": "Observation/<Observation#19>",
+    "reference": "Observation/<Observation#35>",
     "type": "Observation"
    },
    {
     "display": "Head Occipital-frontal circumference",
-    "reference": "Observation/<Observation#36>",
+    "reference": "Observation/<Observation#57>",
     "type": "Observation"
    },
    {
     "display": "Body weight",
-    "reference": "Observation/<Observation#7>",
+    "reference": "Observation/<Observation#10>",
     "type": "Observation"
    },
    {
     "display": "Body mass index (BMI) [Ratio]",
-    "reference": "Observation/<Observation#9>",
+    "reference": "Observation/<Observation#13>",
     "type": "Observation"
    },
    {
     "display": "Blood pressure systolic and diastolic",
-    "reference": "Observation/<Observation#27>",
+    "reference": "Observation/<Observation#47>",
     "type": "Observation"
    }
   ],
-  "id": "<Observation#25>",
+  "id": "<Observation#44>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "85354-9",
+     "display": "Blood pressure systolic and diastolic",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
+  "component": [
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "8480-6",
+       "display": "Systolic blood pressure",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "code": "mm[Hg]",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mm[Hg]",
+     "value": 130
+    }
+   },
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "8462-4",
+       "display": "Diastolic blood pressure",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "code": "mm[Hg]",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mm[Hg]",
+     "value": 74
+    }
+   }
+  ],
+  "effectiveDateTime": "2026-11-19T13:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#45>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1293,7 +2446,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#26>",
+  "id": "<Observation#46>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1362,7 +2515,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#27>",
+  "id": "<Observation#47>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1390,12 +2543,51 @@
     }
    ]
   },
+  "effectiveDateTime": "2026-11-19T13:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#48>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "/min",
+   "system": "http://unitsofmeasure.org",
+   "unit": "/min",
+   "value": 80
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "8867-4",
+     "display": "Heart rate",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
   "effectiveDateTime": "2026-11-15T13:00:00+00:00",
   "encounter": {
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#28>",
+  "id": "<Observation#49>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1434,7 +2626,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#29>",
+  "id": "<Observation#50>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1468,12 +2660,51 @@
     }
    ]
   },
+  "effectiveDateTime": "2026-11-19T13:00:00+00:00",
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<Observation#51>",
+  "resourceType": "Observation",
+  "status": "final",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  },
+  "valueQuantity": {
+   "code": "/min",
+   "system": "http://unitsofmeasure.org",
+   "unit": "/min",
+   "value": 18
+  }
+ },
+ {
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "vital-signs",
+      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+     }
+    ]
+   }
+  ],
+  "code": {
+   "coding": [
+    {
+     "code": "9279-1",
+     "display": "Respiratory Rate",
+     "system": "http://loinc.org"
+    }
+   ]
+  },
   "effectiveDateTime": "2026-11-15T13:00:00+00:00",
   "encounter": {
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#30>",
+  "id": "<Observation#52>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1512,7 +2743,7 @@
    "reference": "Encounter/<Encounter#1>",
    "type": "Encounter"
   },
-  "id": "<Observation#31>",
+  "id": "<Observation#53>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1561,7 +2792,7 @@
      "code": "mm[Hg]",
      "system": "http://unitsofmeasure.org",
      "unit": "mm[Hg]",
-     "value": 142
+     "value": 138
     }
    },
    {
@@ -1578,151 +2809,15 @@
      "code": "mm[Hg]",
      "system": "http://unitsofmeasure.org",
      "unit": "mm[Hg]",
-     "value": 81
+     "value": 78.7
     }
    }
   ],
   "effectivePeriod": {
-   "end": "2026-11-15T13:00:00+00:00",
+   "end": "2026-11-19T13:00:00+00:00",
    "start": "2026-11-14T20:20:00+00:00"
   },
-  "id": "<Observation#32>",
-  "resourceType": "Observation",
-  "status": "final",
-  "subject": {
-   "reference": "Patient/<Patient#1>",
-   "type": "Patient"
-  }
- },
- {
-  "category": [
-   {
-    "coding": [
-     {
-      "code": "vital-signs",
-      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
-     }
-    ]
-   }
-  ],
-  "code": {
-   "coding": [
-    {
-     "code": "96607-7",
-     "display": "Blood pressure panel mean systolic and mean diastolic",
-     "system": "http://loinc.org"
-    }
-   ]
-  },
-  "component": [
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96608-5",
-       "display": "Systolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 142
-    }
-   },
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96609-3",
-       "display": "Diastolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 81
-    }
-   }
-  ],
-  "effectivePeriod": {
-   "end": "2026-11-15T13:00:00+00:00",
-   "start": "2026-11-14T20:20:00+00:00"
-  },
-  "id": "<Observation#33>",
-  "resourceType": "Observation",
-  "status": "final",
-  "subject": {
-   "reference": "Patient/<Patient#1>",
-   "type": "Patient"
-  }
- },
- {
-  "category": [
-   {
-    "coding": [
-     {
-      "code": "vital-signs",
-      "system": "http://terminology.hl7.org/CodeSystem/observation-category"
-     }
-    ]
-   }
-  ],
-  "code": {
-   "coding": [
-    {
-     "code": "96607-7",
-     "display": "Blood pressure panel mean systolic and mean diastolic",
-     "system": "http://loinc.org"
-    }
-   ]
-  },
-  "component": [
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96608-5",
-       "display": "Systolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 142
-    }
-   },
-   {
-    "code": {
-     "coding": [
-      {
-       "code": "96609-3",
-       "display": "Diastolic blood pressure mean",
-       "system": "http://loinc.org"
-      }
-     ]
-    },
-    "valueQuantity": {
-     "code": "mm[Hg]",
-     "system": "http://unitsofmeasure.org",
-     "unit": "mm[Hg]",
-     "value": 81
-    }
-   }
-  ],
-  "effectivePeriod": {
-   "end": "2026-11-15T13:00:00+00:00",
-   "start": "2026-11-14T20:20:00+00:00"
-  },
-  "id": "<Observation#34>",
+  "id": "<Observation#54>",
   "resourceType": "Observation",
   "status": "final",
   "subject": {
@@ -1732,15 +2827,31 @@
  },
  {
   "active": true,
+  "address": [
+   {
+    "city": "Northampton",
+    "country": "USA",
+    "line": [
+     "41 Orchard Lane"
+    ],
+    "period": {
+     "start": "2026-11-30T18:03:42.000+00:00"
+    },
+    "postalCode": "01060",
+    "state": "MA",
+    "type": "both",
+    "use": "home"
+   }
+  ],
   "birthDate": "1952-03-09",
   "communication": [
    {
     "language": {
      "coding": [
       {
-       "code": "unknown",
-       "display": "Unknown",
-       "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+       "code": "en",
+       "display": "English",
+       "system": "urn:ietf:bcp:47"
       }
      ]
     }
@@ -1757,17 +2868,34 @@
      {
       "url": "ombCategory",
       "valueCoding": {
-       "code": "UNK",
-       "display": "Unknown",
-       "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
+       "code": "2106-3",
+       "display": "White",
+       "system": "urn:oid:2.16.840.1.113883.6.238"
       }
      },
      {
       "url": "text",
-      "valueString": "Unknown"
+      "valueString": "White"
      }
     ],
     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+   },
+   {
+    "extension": [
+     {
+      "url": "ombCategory",
+      "valueCoding": {
+       "code": "2186-5",
+       "display": "Not Hispanic or Latino",
+       "system": "urn:oid:2.16.840.1.113883.6.238"
+      }
+     },
+     {
+      "url": "text",
+      "valueString": "Not Hispanic or Latino"
+     }
+    ],
+    "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
    },
    {
     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
@@ -1812,7 +2940,14 @@
     "use": "official"
    }
   ],
-  "resourceType": "Patient"
+  "resourceType": "Patient",
+  "telecom": [
+   {
+    "system": "phone",
+    "use": "home",
+    "value": "555-418-2291"
+   }
+  ]
  },
  {
   "authoredOn": "2026-11-15T10:30:00+00:00",
@@ -1870,6 +3005,117 @@
    "type": "Encounter"
   },
   "id": "<ServiceRequest#2>",
+  "intent": "order",
+  "performerType": {
+   "coding": [
+    {
+     "code": "159001",
+     "display": "Laboratory technician",
+     "system": "http://snomed.info/sct"
+    }
+   ]
+  },
+  "priority": "routine",
+  "resourceType": "ServiceRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-16T10:30:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "108252007",
+      "display": "Laboratory procedure",
+      "system": "http://snomed.info/sct"
+     }
+    ]
+   }
+  ],
+  "code": {},
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<ServiceRequest#3>",
+  "intent": "order",
+  "performerType": {
+   "coding": [
+    {
+     "code": "159001",
+     "display": "Laboratory technician",
+     "system": "http://snomed.info/sct"
+    }
+   ]
+  },
+  "priority": "routine",
+  "resourceType": "ServiceRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-18T10:30:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "108252007",
+      "display": "Laboratory procedure",
+      "system": "http://snomed.info/sct"
+     }
+    ]
+   }
+  ],
+  "code": {},
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<ServiceRequest#4>",
+  "intent": "order",
+  "performerType": {
+   "coding": [
+    {
+     "code": "159001",
+     "display": "Laboratory technician",
+     "system": "http://snomed.info/sct"
+    }
+   ]
+  },
+  "priority": "routine",
+  "resourceType": "ServiceRequest",
+  "status": "active",
+  "subject": {
+   "reference": "Patient/<Patient#1>",
+   "type": "Patient"
+  }
+ },
+ {
+  "authoredOn": "2026-11-19T10:30:00+00:00",
+  "category": [
+   {
+    "coding": [
+     {
+      "code": "108252007",
+      "display": "Laboratory procedure",
+      "system": "http://snomed.info/sct"
+     }
+    ]
+   }
+  ],
+  "code": {},
+  "encounter": {
+   "reference": "Encounter/<Encounter#1>",
+   "type": "Encounter"
+  },
+  "id": "<ServiceRequest#5>",
   "intent": "order",
   "performerType": {
    "coding": [

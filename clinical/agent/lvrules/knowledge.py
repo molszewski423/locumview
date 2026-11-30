@@ -23,6 +23,8 @@ class Knowledge:
         self.listeria_risk_factors = {k: v for k, v in data["listeria_risk_factors"].items() if not k.startswith("_")}
         self.rules = data["rules"]
         self.why = {k: v for k, v in data.get("why", {}).items() if not k.startswith("_")}
+        self.labs = {k: v for k, v in data.get("labs", {}).items() if not k.startswith("_")}
+        self.interactions = {k: v for k, v in data.get("interactions", {}).items() if not k.startswith("_")}
 
     @classmethod
     def load(cls, path: Path = DEFAULT) -> "Knowledge":
@@ -40,6 +42,10 @@ class Knowledge:
     def ade_label(self, ade_agent: str | None) -> str | None:
         """The drug's own label among the citations, for rules that cite the labels of the drugs involved."""
         return self.ade_agents.get(ade_agent or "", {}).get("label")
+
+    def is_heparin(self, ade_agent: str | None) -> bool:
+        """Heparin or a low-molecular-weight heparin given as a dose (not a lock flush): the exposure behind HIT."""
+        return bool(self.ade_agents.get(ade_agent or "", {}).get("heparin"))
 
     def systemic_anticoagulant(self, ade_agent: str | None) -> bool:
         return bool(self.ade_agents.get(ade_agent or "", {}).get("systemic_anticoagulant"))

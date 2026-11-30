@@ -58,10 +58,10 @@ class ServiceTests(unittest.TestCase):
         (f,) = reply.json()["findings"]
         self.assertEqual((f["module"], f["type"], f["drug"]), ("opioid", "opioid-benzodiazepine", "Lorazepam"))
 
-    def test_ade_module_returns_the_duplicate_anticoagulation_finding(self):
+    def test_ade_module_returns_the_duplicate_anticoagulation_and_suspected_hit_findings(self):
         reply = self.post({"resources": fixture("anticoag-apixaban-heparin-duplicate-01"), "modules": ["ade"]})
-        (f,) = reply.json()["findings"]
-        self.assertEqual((f["module"], f["type"], f["drug"]), ("ade", "duplicate-anticoagulation", "Heparin"))
+        self.assertEqual(sorted((f["module"], f["type"], f["drug"]) for f in reply.json()["findings"]),
+                         [("ade", "duplicate-anticoagulation", "Heparin"), ("ade", "suspected-hit", "Heparin")])
 
     def test_more_than_one_patient_is_refused(self):
         resources = fixture("cap-levofloxacin-ivpo-01")
@@ -90,7 +90,7 @@ class ServiceTests(unittest.TestCase):
             create_app(Knowledge.load(), CITATIONS, "Mars/Olympus_Mons")
 
     def test_health_reports_the_knowledge_version(self):
-        self.assertEqual(self.client.get("/healthz").json(), {"status": "ok", "knowledge_version": "0.13.0"})
+        self.assertEqual(self.client.get("/healthz").json(), {"status": "ok", "knowledge_version": "0.14.0"})
 
     def test_no_api_documentation_is_served(self):
         for path in ("/docs", "/redoc", "/openapi.json"):

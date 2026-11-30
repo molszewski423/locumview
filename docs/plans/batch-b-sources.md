@@ -1,6 +1,6 @@
 # Batch B: sources and owner questions for rules R2 to R12
 
-Status: In progress (2026-11-22, changelog #219). Primary sources read by Claude Code on the dates below; the owner
+Status: In progress (2026-11-22, changelog #219; R2, R4, R5 and R8 built 2026-11-30, #224, review pending). Primary sources read by Claude Code on the dates below; the owner
 runs the OpenEvidence questions in section 3 himself (its terms bar automated use) and decides the thresholds in
 section 2. No rule is built until the owner has answered. Plan: `case-library-v2.md` (#213, #215).
 
@@ -100,6 +100,54 @@ final and none growing MRSA (or any gram-positive organism needing it). Same ste
    count should count (it changes intrapartum prophylaxis, not antibiotic treatment now).
 6. MRSA nasal PCR: pneumonia only (the CAP guideline's use), or also for other sites (evidence is weaker).
 7. Narrowing: which narrower agents count (ampicillin, cefazolin, ceftriaxone), and the 48-hour wait.
+
+### Owner answers (2026-11-30)
+
+Recorded as the owner stated them. Basis (owner, 2026-11-30): primary sources such as the IDSA guidelines.
+
+1. **HIT:** onset on heparin days 5 to 10. The 50% fall as proposed was not changed.
+2. **Daptomycin:** fire at CK above 1,000 U/L regardless of symptoms; the finding says the label's threshold depends on
+   symptoms (1,000 U/L with myopathy symptoms, 2,000 U/L without).
+3. **Warfarin:** the finding suggests an empiric dose reduction as well as closer INR monitoring. The percentage for
+   each interacting drug needs a source before it is written (OpenEvidence question 3, or a primary reference).
+4. **Paxlovid:** Quinn's statin becomes simvastatin. Owner: "stop simvastatin for at least 12 hours before the
+   Paxlovid dose and hold simvastatin for the 5 days of Paxlovid treatment and for 5 days after the last dose", which
+   matches the Paxlovid label as read on 2026-11-22. The owner also wants to see whether the local model brings up
+   this timing in its explanation. Note: the explainer works from the finding alone, behind a guard that withholds
+   anything the finding does not contain. So the timing reaches the explanation only if the finding (or its cited
+   label text) carries it. Whether the model knows it unaided would be a separate evaluation question, outside the
+   product path.
+5. **Pregnancy:** treat asymptomatic bacteriuria at 100,000 CFU/mL or more of a single uropathogen; GBS follows the
+   same threshold. GBS at any count needs no antepartum antibiotics if asymptomatic, but GBS bacteriuria at any count
+   mandates intrapartum prophylaxis. Proposed build: the rule fires at the threshold (GBS included); GBS below it gives
+   an informational note for intrapartum prophylaxis, not a treat-now finding.
+6. **MRSA nasal PCR:** pneumonia is the only use with strong guideline support. For other sites the observational NPV
+   is high, so a negative swab can support de-escalation in selected low-risk patients. This use is off-label (the
+   tests are cleared to detect colonization, not to guide treatment). R10 fires for pneumonia only; other sites get no
+   mention in Batch B (owner agreed 2026-11-30).
+7. **Narrowing (owner agreed 2026-11-30 to the proposal as explained):** R11 fires when cefepime,
+   piperacillin-tazobactam or a carbapenem is still active 48 hours after a final isolate susceptible to a narrower
+   agent: ampicillin; cefazolin at the systemic (non-urinary) breakpoint; ceftriaxone, except moderate-risk AmpC
+   organisms (E. cloacae complex, K. aerogenes, C. freundii; the AmpC rule covers them). Silent when a source needing
+   anaerobic coverage is on the problem list (intra-abdominal infection, aspiration or abscess, diabetic foot), when
+   another isolate in the episode needs the broad agent, or with neutropenia. The finding names the narrowest active
+   agent; the IV to PO module still handles an oral switch.
+
+**OpenEvidence answer on warfarin (owner, 2026-11-30, question 3):** the warfarin label calls for close INR monitoring
+when an antibiotic or antifungal is started or stopped, not a fixed dose reduction; BSH 2011 (Keeling et al., Br J
+Haematol 2011;154:311-324) says a dose change is not essential for short courses and, for courses over 7 days, an INR
+3 to 7 days after starting; ACCP 2012 (Ageno et al., Chest 2012;141:e44S) is cited for the mechanism. The empiric
+reductions it gives (about 10 to 20% for TMP-SMX, 25 to 35% for metronidazole, 25 to 50% for fluconazole at 200 mg a
+day or more) are stated as anticoagulation-service practice, "not guidelines or trials". Other points: choose a
+non-interacting drug where one works; recheck INR weekly on the drug and 1 to 2 weeks after stopping it; the
+fluconazole effect peaked around day 7 in one series (Chen et al., Medicine 2020). Not yet read by Claude Code: BSH
+2011, the three labels' interaction sections, Chen 2020.
+
+**Warfarin wording (owner, 2026-11-30: option A):** the finding suggests a non-interacting alternative where one works
+and, if the drug is needed, considering an empiric warfarin dose reduction, with no percentage (the percentages have no
+citable primary source), plus INR within 3 to 7 days of starting and 1 to 2 weeks after stopping. It cites the label
+and BSH 2011, read by Claude Code before R6 is drafted.
+
 
 ## 3. OpenEvidence questions for the owner to run
 
