@@ -3899,7 +3899,11 @@ Agent: Claude Code
   daptomycin at CK above 1,000 U/L regardless; warfarin findings suggest an empiric dose reduction (percentages need a
   source); Quinn's statin becomes simvastatin (timing matches the Paxlovid label); pregnancy bacteriuria at 100,000
   CFU/mL including GBS, with GBS at any count noted for intrapartum prophylaxis; MRSA nasal PCR rule for pneumonia only.
-  Decision 7 (narrowing) explained to the owner; answer pending. Basis of the answers asked.
+  Decision 7 (narrowing): the proposal agreed as explained (ampicillin, cefazolin at the systemic breakpoint,
+  ceftriaxone except moderate-risk AmpC organisms; 48 hours; silent with an anaerobic source, another isolate needing
+  the broad agent, or neutropenia). MRSA screen: pneumonia only, no mention elsewhere. Basis: primary sources such as
+  the IDSA guidelines (owner). Owner's OpenEvidence answer on warfarin recorded: label and BSH 2011 call for INR
+  monitoring; the empiric reduction percentages are practice, not guideline; wording of the reduction open.
 - **Status:** In progress; no rule built yet.
 
 Agent: Claude Code

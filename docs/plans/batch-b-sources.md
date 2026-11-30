@@ -103,7 +103,7 @@ final and none growing MRSA (or any gram-positive organism needing it). Same ste
 
 ### Owner answers (2026-11-30)
 
-Recorded as the owner stated them. Basis not yet stated (primary source or summary); asked on 2026-11-30.
+Recorded as the owner stated them. Basis (owner, 2026-11-30): primary sources such as the IDSA guidelines.
 
 1. **HIT:** onset on heparin days 5 to 10. The 50% fall as proposed was not changed.
 2. **Daptomycin:** fire at CK above 1,000 U/L regardless of symptoms; the finding says the label's threshold depends on
@@ -123,9 +123,26 @@ Recorded as the owner stated them. Basis not yet stated (primary source or summa
    an informational note for intrapartum prophylaxis, not a treat-now finding.
 6. **MRSA nasal PCR:** pneumonia is the only use with strong guideline support. For other sites the observational NPV
    is high, so a negative swab can support de-escalation in selected low-risk patients. This use is off-label (the
-   tests are cleared to detect colonization, not to guide treatment). Proposed build: R10 fires for pneumonia only;
-   other sites are not flagged in Batch B (open: an informational mention).
-7. **Narrowing:** the owner asked for more detail; explained 2026-11-30, answer pending.
+   tests are cleared to detect colonization, not to guide treatment). R10 fires for pneumonia only; other sites get no
+   mention in Batch B (owner agreed 2026-11-30).
+7. **Narrowing (owner agreed 2026-11-30 to the proposal as explained):** R11 fires when cefepime,
+   piperacillin-tazobactam or a carbapenem is still active 48 hours after a final isolate susceptible to a narrower
+   agent: ampicillin; cefazolin at the systemic (non-urinary) breakpoint; ceftriaxone, except moderate-risk AmpC
+   organisms (E. cloacae complex, K. aerogenes, C. freundii; the AmpC rule covers them). Silent when a source needing
+   anaerobic coverage is on the problem list (intra-abdominal infection, aspiration or abscess, diabetic foot), when
+   another isolate in the episode needs the broad agent, or with neutropenia. The finding names the narrowest active
+   agent; the IV to PO module still handles an oral switch.
+
+**OpenEvidence answer on warfarin (owner, 2026-11-30, question 3):** the warfarin label calls for close INR monitoring
+when an antibiotic or antifungal is started or stopped, not a fixed dose reduction; BSH 2011 (Keeling et al., Br J
+Haematol 2011;154:311-324) says a dose change is not essential for short courses and, for courses over 7 days, an INR
+3 to 7 days after starting; ACCP 2012 (Ageno et al., Chest 2012;141:e44S) is cited for the mechanism. The empiric
+reductions it gives (about 10 to 20% for TMP-SMX, 25 to 35% for metronidazole, 25 to 50% for fluconazole at 200 mg a
+day or more) are stated as anticoagulation-service practice, "not guidelines or trials". Other points: choose a
+non-interacting drug where one works; recheck INR weekly on the drug and 1 to 2 weeks after stopping it; the
+fluconazole effect peaked around day 7 in one series (Chen et al., Medicine 2020). Not yet read by Claude Code: BSH
+2011, the three labels' interaction sections, Chen 2020. Open: how the finding words the reduction (below).
+
 
 ## 3. OpenEvidence questions for the owner to run
 
