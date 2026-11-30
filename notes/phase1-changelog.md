@@ -3789,3 +3789,70 @@ Agent: Claude Code
   LocumView Clinical: each shows the AmpC finding.
 
 Agent: Claude Code
+
+## 217. Case library v2, Batch A: eleven patients gain a finding from the built rules (review pending) (2026-11-22)
+
+- **Owner decision (2026-11-22):** "the rows look fine" for `docs/plans/case-library-v2.md` (#215). Batch A is the
+  rows that use rules already built.
+- **Cases (minor version up, review pending):** Hal Pritchard (hydromorphone with lorazepam; a diarrhea problem from
+  his short bowel keeps the bowel rule silent), Iris Nakamura (oxycodone with home gabapentin for diabetic
+  neuropathy), Kit Tran (oxycodone without a bowel regimen), Rue Hartley (the same after appendectomy; the reference
+  answer leaves timing to the surgeons, since SHM statement 10 is written for medical patients), Fern Whitcombe
+  (heparin on top of enoxaparin), Ned Kowalski (lorazepam for alcohol withdrawal with hydromorphone; the answer says
+  the opioid, not the indicated benzodiazepine, is the one to reconsider), Wren Jefferson (hydromorphone without a
+  bowel regimen), Rosa Castillo (hydromorphone with home pregabalin while confused), Bram Vandermeer (enoxaparin and
+  rivaroxaban both after knee replacement), Cora Callahan (oxycodone without a bowel regimen) and Mira Sato
+  (gabapentin added: opioid with a gabapentinoid; renal dosing follows in Batch C). New problems and drug codes were
+  checked against NLM's ICD-10-CM table and RxNav.
+- **Departure from the approved row:** Fern's row said enoxaparin on top of continued apixaban; she takes nothing by
+  mouth with an ileus, so an oral anticoagulant would not be running. Changed to heparin from the medicine order set on
+  top of enoxaparin from the orthopedic orders, the common two-order-set duplicate.
+- **Negative controls keep their question:** new case field `silent` (module, type, reason): the finding a negative
+  control must not produce. All 12 negative controls now name it; the checker refuses an expected finding of that
+  type, and the library test still requires exactly the expected findings, so a silent rule that fires fails CI.
+- **Knowledge base 0.13.0:** enoxaparin (RxNorm 854235) and rivaroxaban (1114198) as systemic anticoagulants; the
+  duplicate anticoagulation finding now cites the labels of the drugs involved. New citations, read by Claude Code in
+  DailyMed 2026-11-22, owner review pending: Lovenox section 7 ("agents which may enhance the risk of hemorrhage
+  should be discontinued prior to initiation of Lovenox therapy... If coadministration is essential, conduct close
+  clinical and laboratory monitoring") and Xarelto 7.4 ("Avoid concurrent use of XARELTO with other anticoagulants due
+  to increased bleeding risk unless benefit outweighs risk").
+- **Loader:** a problem added to a case since it was loaded is now posted on the next run, as prescriptions already
+  were (#201). Checked on a fresh local OpenEMR: with Iris's new problem deleted, a load added it back ("1 new
+  problem"), and the next load added nothing.
+- **Fixtures and tests:** the 11 changed cases re-recorded from that instance (FHIR read-back). Rule tests read the
+  module each case was built for; the library and fixture tests read every module. 102 agent tests pass; the case
+  checker passes.
+- **Deploy (owner, after merge and the agent image pin):** `scripts/clinical/load-scenarios.sh` adds the new orders
+  and problems to the loaded patients; then a baseline save.
+
+Agent: Claude Code
+
+## 218. Batch A approved (2026-11-22)
+
+- **Owner decision (2026-11-22):** "yeah they look fine" for the eleven Batch A cases in #217 as presented; recorded as
+  approved by the owner on 2026-11-22. The owner did not report reading the sources (the Lovenox and Xarelto labels
+  were read by Claude Code; their `citations.json` notes keep "owner review pending" until the owner says otherwise).
+- **Fern Whitcombe** (`cystitis-enterobacter-negative-01`) was pending from #212 as well; her approval here covers the
+  case as it now stands, AmpC finding included, since the Batch A table showed it.
+- **Still pending from #212:** `pyelo-enterobacter-ambiguous-01` (Mae Robinson) and `pyelo-kaerogenes-ivpo-01` (Pia
+  Kim), the AmpC finding for pyelonephritis.
+
+Agent: Claude Code
+
+## 219. Batch B: sources read and owner questions for R2 to R12 (2026-11-22)
+
+- **What:** `docs/plans/batch-b-sources.md`: for each new rule (HIT, linezolid with serotonergic drugs, daptomycin
+  CK, daptomycin for pneumonia, warfarin interactions, fluoroquinolone with a prolonged QTc, nirmatrelvir-ritonavir
+  interactions, pregnancy bacteriuria, and three de-escalations) the proposed trigger and the source text Claude Code
+  read on 2026-11-22 (current DailyMed labels for Zyvox, Cubicin RF, warfarin, levofloxacin, Paxlovid and Eliquis;
+  ASH 2018 HIT abstract, ATS/IDSA 2019 CAP and the AHA/ACCF 2010 torsade statement in PubMed Central; PubMed metadata
+  for all five guideline references), seven threshold decisions for the owner, and seven OpenEvidence questions for
+  the owner to run.
+- **Found:** the current Paxlovid label gives no recommendation for rosuvastatin (its study shows Cmax 212% and AUC 131%
+  of control); atorvastatin is "consider temporary discontinuation" and lovastatin and simvastatin are contraindicated.
+  The owner's example (Paxlovid with rosuvastatin) needs a decision: question 4.
+- **Not read:** the IDSA 2019 bacteriuria guideline and the MRSA nasal screen meta-analysis are not in PubMed Central;
+  OpenEvidence questions 5 and 6 cover them.
+- **Status:** In progress; no rule built until the owner answers.
+
+Agent: Claude Code
