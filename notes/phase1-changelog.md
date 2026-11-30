@@ -3868,3 +3868,17 @@ Agent: Claude Code
 - **Base:** `claude/batch-b-sources` (#217 to #219), so it merges after that branch.
 
 Agent: Claude Code
+
+## 221. The agent image with Batch A pinned (2026-11-30)
+
+- **Image:** clinical-images run 581 for the merge of #217 to #219 (commit cf10aff); its build job passed.
+  Agent `sha256:ff69dccc…` (pulled: knowledge base 0.13.0). `scripts/clinical/verify-images.sh` verifies the
+  signature and SBOM attestation of all four pinned images. The gateway is unchanged and stays pinned.
+- **Also on this branch:** #220 (ROADMAP.md up to #219), which merged into `claude/batch-b-sources` after that branch
+  had already reached main, so it reaches main here.
+- **Deploy (owner run, operator-laptop):** `scripts/clinical/verify-images.sh`; `kubectl diff -k k8s/clinical` (the
+  agent's image only); `kubectl apply -k k8s/clinical`; rollout status for the agent; then
+  `scripts/clinical/load-scenarios.sh` (Batch A's new orders and problems) and a baseline save. Check Hal Pritchard
+  and Fern Whitcombe in LocumView Clinical: each shows the new finding.
+
+Agent: Claude Code
