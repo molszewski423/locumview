@@ -3960,3 +3960,16 @@ Agent: Claude Code
   then `load-scenarios.sh` and a baseline save.
 
 Agent: Claude Code
+
+## 225. The agent and gateway images with Batch B's first rules pinned (2026-11-30)
+
+- **Images:** clinical-images run 592 for the merge of #223 and #224 (commit 65d909a); every CI job passed. Agent
+  `sha256:7bea528…` (pulled: knowledge base 0.14.0); gateway `sha256:9087176…` (pulled: the app bundle carries the new
+  finding labels). `scripts/clinical/verify-images.sh` verifies the signature and SBOM attestation of all four pinned
+  images. OpenEMR is unchanged and stays pinned.
+- **Deploy (owner run, operator-laptop):** `scripts/clinical/verify-images.sh`; `kubectl diff -k k8s/clinical` (the
+  agent and gateway images only); `kubectl apply -k k8s/clinical`; rollout status for both; then
+  `scripts/clinical/load-scenarios.sh` (new vitals, labs, orders and problems for Thea, Yara and Quinn) and a baseline
+  save. Check in LocumView Clinical: Thea and Yara show suspected HIT, Quinn the two drug interactions.
+
+Agent: Claude Code
