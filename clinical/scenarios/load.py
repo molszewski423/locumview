@@ -457,6 +457,56 @@ def add_prescriptions(case, pid, encounter, only_missing=False):
     return added
 
 
+def add_vitals(case, pid, encounter, only_missing=False):
+    """Chart each vital-sign set; with only_missing, only those whose time the patient has no set for yet, so vitals
+    added to an already loaded case reach OpenEMR (Batch B, #224). Returns how many were added."""
+    have = {str(r[0]) for r in sql(f"SELECT date FROM form_vitals WHERE pid = {int(pid)};")} if only_missing else set()
+    added = 0
+    for v in case.get("vitals", []):
+        if utc(v["taken"]) in have:
+            continue
+        vital = {"date": utc(v["taken"]), **{("temperature" if k == "temperature_f" else k): str(val)
+                                            for k, val in v.items() if k != "taken"}}
+        ok("vital signs", *target.api("POST", f"api/patient/{pid}/encounter/{encounter}/vital", vital))
+        added += 1
+    return added
+
+
+def add_orders(case, pid, encounter, only_missing=False):
+    """Order and result each lab panel and culture; with only_missing, only those the patient has no order for yet
+    (same collection time and order code), so results added to an already loaded case reach OpenEMR (Batch B, #224).
+    Returns the orders placed."""
+    have = set()
+    if only_missing:
+        have = {(str(r[0]), r[1]) for r in sql(
+            "SELECT po.date_ordered, poc.procedure_code FROM procedure_order po JOIN procedure_order_code poc "
+            f"ON poc.procedure_order_id = po.procedure_order_id WHERE po.patient_id = {int(pid)};")}
+    lab_id, orders = lab_provider(), []
+    for lab in case.get("labs", []):
+        if (utc(lab["collected"]), lab["order_code"]) in have:
+            continue
+        oid = place_order(pid, encounter, lab_id, utc(lab["collected"]), [(lab["order_code"], lab["order_text"])])
+        orders.append({"id": oid, "kind": "lab", "data": lab, "resulted": lab["resulted"]})
+    for cult in case.get("cultures", []):
+        if (utc(cult["collected"]), cult["order_code"]) in have:
+            continue
+        # Culture and susceptibilities ordered together, so every result is linked to the specimen (M1 finding).
+        tests = [(cult["order_code"], cult["order_text"])] + ([PANEL] if cult.get("susceptibilities") else [])
+        oid = place_order(pid, encounter, lab_id, utc(cult["collected"]), tests,
+                          {**cult["specimen"], "collected": utc(cult["collected"])})
+        orders.append({"id": oid, "kind": "culture", "data": cult, "resulted": cult.get("resulted")})
+    if any(o["resulted"] for o in orders):
+        done = target.php(target.install("import.php", IMPORT_PHP), str(lab_id),
+                          stdin=message(case, pid, encounter, orders))
+        lines = done.stdout.strip().splitlines()
+        report = json.loads(lines[-1]) if lines else {}
+        if done.returncode or not lines or report["result"].get("mssgs") or report["result"].get("needmatch"):
+            raise SystemExit(f"{case['id']}: HL7 import problems: {done.stdout[-400:]} {done.stderr[-400:]}")
+        if done.stderr.strip():
+            print(f"{case['id']}: importer warnings: {done.stderr.strip()[-300:]}")
+    return orders
+
+
 def load(case):
     number = f"LV-{case['id']}"
     if existing := sql(f"SELECT pid FROM patient_data WHERE pubpid = {quote(number)};"):
@@ -477,9 +527,13 @@ def load(case):
         # loaded before the start-date fix (changelog #112) its dates, and is a no-op otherwise.
         enc = sql(f"SELECT encounter FROM form_encounter WHERE pid = {int(existing[0][0])} ORDER BY date, id LIMIT 1;")
         added = add_prescriptions(case, existing[0][0], enc[0][0], only_missing=True) if enc else 0
+        vitals = add_vitals(case, pid0, enc[0][0], only_missing=True) if enc else 0
+        orders = len(add_orders(case, pid0, enc[0][0], only_missing=True)) if enc else 0
         print(f"{case['id']}: already loaded; chart details and photograph brought up to date"
               + (f"; {added} new prescription(s)" if added else "")
-              + (f"; {new_problems} new problem(s)" if new_problems else ""))
+              + (f"; {new_problems} new problem(s)" if new_problems else "")
+              + (f"; {vitals} new vital-sign set(s)" if vitals else "")
+              + (f"; {orders} new lab or culture order(s)" if orders else ""))
         return
     p, e = case["patient"], case["encounter"]
     status, body = target.api("POST", "fhir/Patient", {
@@ -500,30 +554,8 @@ def load(case):
     for x in case.get("allergies", []):
         ok("allergy", *target.api("POST", f"api/patient/{puuid}/allergy", allergy_body(x)))
     add_prescriptions(case, pid, encounter)
-    for v in case.get("vitals", []):
-        vital = {"date": utc(v["taken"]), **{("temperature" if k == "temperature_f" else k): str(val)
-                                            for k, val in v.items() if k != "taken"}}
-        ok("vital signs", *target.api("POST", f"api/patient/{pid}/encounter/{encounter}/vital", vital))
-
-    lab_id, orders = lab_provider(), []
-    for lab in case.get("labs", []):
-        oid = place_order(pid, encounter, lab_id, utc(lab["collected"]), [(lab["order_code"], lab["order_text"])])
-        orders.append({"id": oid, "kind": "lab", "data": lab, "resulted": lab["resulted"]})
-    for cult in case.get("cultures", []):
-        # Culture and susceptibilities ordered together, so every result is linked to the specimen (M1 finding).
-        tests = [(cult["order_code"], cult["order_text"])] + ([PANEL] if cult.get("susceptibilities") else [])
-        oid = place_order(pid, encounter, lab_id, utc(cult["collected"]), tests,
-                          {**cult["specimen"], "collected": utc(cult["collected"])})
-        orders.append({"id": oid, "kind": "culture", "data": cult, "resulted": cult.get("resulted")})
-    if any(o["resulted"] for o in orders):
-        done = target.php(target.install("import.php", IMPORT_PHP), str(lab_id),
-                          stdin=message(case, pid, encounter, orders))
-        lines = done.stdout.strip().splitlines()
-        report = json.loads(lines[-1]) if lines else {}
-        if done.returncode or not lines or report["result"].get("mssgs") or report["result"].get("needmatch"):
-            raise SystemExit(f"{case['id']}: HL7 import problems: {done.stdout[-400:]} {done.stderr[-400:]}")
-        if done.stderr.strip():
-            print(f"{case['id']}: importer warnings: {done.stderr.strip()[-300:]}")
+    add_vitals(case, pid, encounter)
+    orders = add_orders(case, pid, encounter)
     chart_extras(pid, number, CHARTS.get(case["id"], {}))
     print(f"{case['id']}: loaded (patient {number}, {len(orders)} orders)")
 

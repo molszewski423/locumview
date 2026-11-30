@@ -398,9 +398,99 @@ def missing_bowel_regimen(s: Snapshot, kb: Knowledge) -> list[Finding]:
     return [_finding(kb, "missing-bowel-regimen", "missing-bowel-regimen", opioids[0].ade_agent, summary, evidence)]
 
 
+def suspected_hit(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """A platelet fall of half or more from the highest count since heparin started, first seen on heparin days 5 to
+    10, while heparin or enoxaparin is still active (ADE, Batch B R2; owner decision 2026-11-30). Day 1 is the first
+    heparin order's start date. The fall is dated by the first result at or below the threshold, which stands in for
+    the onset the 4Ts timing score uses. The finding asks for the 4Ts score; it does not diagnose HIT."""
+    heparins = [p for p in s.prescriptions if kb.is_heparin(p.ade_agent)]
+    active = [p for p in s.active_ade() if kb.is_heparin(p.ade_agent)]
+    if not heparins or not active:
+        return []
+    start = min(p.start for p in heparins)
+    counts = [x for x in s.lab_series(kb.labs["platelets"]) if x.resulted.date() >= start]
+    fraction = kb.thresholds["hit_fall_fraction"]
+    first_day, last_day = kb.thresholds["hit_onset_days"]
+    peak = None
+    for x in counts:
+        if peak is None or x.value > peak.value:
+            peak = x
+            continue
+        if x.value <= peak.value * (1 - fraction):
+            onset = (x.resulted.date() - start).days + 1
+            latest = counts[-1]
+            if not first_day <= onset <= last_day or latest.value > peak.value * (1 - fraction):
+                return []
+            drug = active[0]
+            fall = round(100 * (peak.value - latest.value) / peak.value)
+            return [_finding(kb, "suspected-hit", "suspected-hit", drug.ade_agent,
+                             f"Platelets fell {fall}% (from {peak.value:g} on {peak.resulted:%Y-%m-%d} to "
+                             f"{latest.value:g} on {latest.resulted:%Y-%m-%d}), first on day {onset} of heparin, while "
+                             f"{kb.display(drug.ade_agent).lower()} is active: suspected heparin-induced "
+                             "thrombocytopenia. Calculate the 4Ts score. If it is intermediate or high, ASH 2018 "
+                             "recommends stopping heparin and starting a non-heparin anticoagulant; with a low score, "
+                             "it recommends against HIT testing and empiric treatment.",
+                             [f"Platelets {x.value:g} x10^3/uL on {x.resulted:%Y-%m-%d %H:%M}" for x in counts]
+                             + [f"Active: {p.text}, started {p.start}" for p in active])]
+    return []
+
+
+def daptomycin_high_ck(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """Active daptomycin with the latest CK above 1,000 U/L (ADE, Batch B R4). Myopathy symptoms are not charted in a
+    structured form, so the rule fires at the lower, symptomatic threshold and states both (owner decision 2026-11-30);
+    an active statin is named, since the label suggests considering suspending it."""
+    dapto = [p for p in s.active_antimicrobials() if p.agent == "daptomycin"]
+    ck = s.lab_series(kb.labs["creatine-kinase"])
+    if not dapto or not ck or ck[-1].value <= kb.thresholds["daptomycin_ck"]:
+        return []
+    latest, high = ck[-1], kb.thresholds["daptomycin_ck_without_symptoms"]
+    statins = [p for p in s.active_ade() if kb.drug_class(p.ade_agent) == "statin"]
+    summary = (f"CK {latest.value:g} U/L on {latest.resulted:%Y-%m-%d} with daptomycin active. The label says to stop "
+               f"daptomycin at CK above {kb.thresholds['daptomycin_ck']:,} U/L (about 5 times the upper limit) with "
+               f"unexplained signs or symptoms of myopathy, and above {high:,} U/L (10 times) without symptoms. ")
+    summary += ("This level is above both, so the label calls for stopping daptomycin even without symptoms."
+                if latest.value > high else "Symptoms are not charted: check for muscle pain or weakness.")
+    if statins:
+        names = " and ".join(sorted({kb.display(p.ade_agent).lower() for p in statins}))
+        summary += f" {names[0].upper() + names[1:]} is also active: the label suggests considering holding it."
+    return [_finding(kb, "daptomycin-high-ck", "daptomycin-high-ck", "daptomycin", summary,
+                     [f"CK {x.value:g} U/L on {x.resulted:%Y-%m-%d %H:%M}" for x in ck]
+                     + [f"Active: {p.text}, started {p.start}" for p in dapto + statins])]
+
+
+def daptomycin_pneumonia(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """Active daptomycin with pneumonia on the problem list (stewardship, Batch B R5): not indicated for pneumonia."""
+    dapto = [p for p in s.active_antimicrobials() if p.agent == "daptomycin"]
+    problem = next((x for x in s.problems if kb.has_ade_condition(x.icd10, "pneumonia")), None)
+    if not dapto or not problem:
+        return []
+    return [_finding(kb, "daptomycin-pneumonia", "not-indicated", "daptomycin",
+                     f"Daptomycin is active with {problem.title.lower()} on the problem list: the label says daptomycin "
+                     "is not indicated for the treatment of pneumonia. If MRSA pneumonia is being treated, the "
+                     "ATS/IDSA options are vancomycin or linezolid.",
+                     [f"Problem: {problem.title}", f"Active: {dapto[0].text}, started {dapto[0].start}"])]
+
+
+def drug_interaction(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """A pair from the knowledge base's interaction table, both active (ADE, Batch B R8 and later rows). One finding per
+    restricted drug, named after it: it is the drug the label tells the prescriber to change."""
+    active = {p.ade_agent: p for p in sorted(s.active_ade(), key=lambda p: p.start)}
+    out = []
+    for row in kb.interactions.values():
+        drug, with_ = active.get(row["drug"]), active.get(row["with"])
+        if not drug or not with_:
+            continue
+        out.append(_finding(kb, "drug-interaction", "drug-interaction", row["drug"],
+                            f"{kb.display(row['drug'])} is active with {kb.display(row['with']).lower()}. {row['text']}",
+                            [f"Active: {drug.text}, started {drug.start}", f"Active: {with_.text}, started {with_.start}"],
+                            refs=tuple(row["refs"])))
+    return out
+
+
 RULES = (bug_drug_mismatch, ampc_third_generation_cephalosporin, mssa_vancomycin, meningitis_listeria,
          double_anaerobic_coverage, duration_review, iv_to_po_switch, duplicate_anticoagulation,
-         opioid_cns_depressant, missing_bowel_regimen)
+         opioid_cns_depressant, missing_bowel_regimen, suspected_hit, daptomycin_high_ck, daptomycin_pneumonia,
+         drug_interaction)
 
 
 def evaluate(s: Snapshot, kb: Knowledge, modules: set[str] | None = None) -> list[Finding]:

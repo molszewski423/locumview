@@ -1,8 +1,8 @@
 {
   "schema": "locumview-case/1",
   "id": "anticoag-apixaban-flush-negative-01",
-  "version": "0.1.3",
-  "title": "Apixaban with a heparin lock flush for a port: not a duplicate",
+  "version": "0.2.0",
+  "title": "Heparin lock flush with apixaban (not a duplicate); then nirmatrelvir-ritonavir with apixaban and simvastatin",
   "kind": "negative-control",
   "modules": [
     "ade"
@@ -12,13 +12,11 @@
     "author": "Claude Code (draft for owner review)",
     "created": "2026-11-16",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-11-16",
-      "notes": "Owner approved 2026-11-16 the four review points of changelog #187 as presented: the case and its reference answer, the reviewed reason, a 300 unit lock flush as not systemic, and naming the parenteral drug on a same-day start. The basis is the Eliquis label text quoted in #187 (2.5, 5.2, 7.3), read by Claude Code on DailyMed; the owner did not report reading the label."
+      "status": "pending",
+      "notes": "Batch B (#224): COVID-19, nirmatrelvir-ritonavir and simvastatin added (owner's choice of statin, 2026-11-30, #223); the lock-flush question was approved 2026-11-16 (#189)."
     }
   },
-  "story": "A 68-year-old man with sigmoid colon cancer on chemotherapy through an implanted port, and on apixaban 5 mg twice daily for a left femoral vein thrombosis diagnosed in September, is admitted with dehydration after poor oral intake. Apixaban is continued. Nursing flushes the port with heparin 100 units/mL, 3 mL (300 units), after each access, per the port protocol. Weight 80 kg, creatinine 0.9 mg/dL.",
+  "story": "A 68-year-old man with sigmoid colon cancer on chemotherapy through an implanted port, and on apixaban 5 mg twice daily for a left femoral vein thrombosis diagnosed in September, is admitted with dehydration after poor oral intake. Apixaban is continued. Nursing flushes the port with heparin 100 units/mL, 3 mL (300 units), after each access, per the port protocol. Weight 80 kg, creatinine 0.9 mg/dL. He also takes simvastatin 40 mg at bedtime, continued in hospital. On hospital day 3 he develops a cough and fever and tests positive for SARS-CoV-2; nirmatrelvir 300 mg with ritonavir 100 mg twice daily for 5 days is started for his risk of progression (active cancer on chemotherapy). Creatinine 0.9 mg/dL.",
   "patient": {
     "family": "Holloway",
     "given": "Quinn",
@@ -45,6 +43,11 @@
       "title": "Acute thrombosis of left femoral vein",
       "diagnosis": "ICD10:I82.412",
       "begdate": "2026-09-18"
+    },
+    {
+      "title": "COVID-19",
+      "diagnosis": "ICD10:U07.1",
+      "begdate": "2026-11-16"
     }
   ],
   "allergies": [],
@@ -69,6 +72,20 @@
       "start": "2026-11-14",
       "route": "PO",
       "instructions": "4 mg by mouth every 8 hours as needed for nausea"
+    },
+    {
+      "drug": "simvastatin 40 MG Oral Tablet",
+      "rxnorm": "198211",
+      "start": "2026-11-14",
+      "route": "PO",
+      "instructions": "40 mg by mouth at bedtime (home medication continued)"
+    },
+    {
+      "drug": "nirmatrelvir 150 MG / ritonavir 100 MG Oral Tablet Pack",
+      "rxnorm": "2587898",
+      "start": "2026-11-16",
+      "route": "PO",
+      "instructions": "nirmatrelvir 300 mg (2 tablets) with ritonavir 100 mg (1 tablet) by mouth twice daily for 5 days"
     }
   ],
   "vitals": [
@@ -89,6 +106,15 @@
       "bpd": 72,
       "respiration": 16,
       "oxygen_saturation": 98
+    },
+    {
+      "taken": "2026-11-16T14:00:00-05:00",
+      "temperature_f": 100.9,
+      "pulse": 98,
+      "bps": 124,
+      "bpd": 72,
+      "respiration": 20,
+      "oxygen_saturation": 95
     }
   ],
   "labs": [
@@ -131,9 +157,38 @@
           "flag": "L"
         }
       ]
+    },
+    {
+      "order_code": "LV-BMP",
+      "order_text": "Basic labs",
+      "collected": "2026-11-16T15:00:00-05:00",
+      "resulted": "2026-11-16T16:00:00-05:00",
+      "results": [
+        {
+          "loinc": "2160-0",
+          "text": "Creatinine [Mass/volume] in Serum or Plasma",
+          "value": "0.9",
+          "units": "mg/dL",
+          "range": "0.7-1.3",
+          "flag": "N"
+        }
+      ]
     }
   ],
-  "expected_findings": [],
+  "expected_findings": [
+    {
+      "module": "ade",
+      "type": "drug-interaction",
+      "drug": "Simvastatin",
+      "summary": "Simvastatin is contraindicated with nirmatrelvir-ritonavir: stop it at least 12 hours before, during the 5 days and for 5 days after."
+    },
+    {
+      "module": "ade",
+      "type": "drug-interaction",
+      "drug": "Apixaban",
+      "summary": "Apixaban with nirmatrelvir-ritonavir: at 5 mg or 10 mg twice daily reduce by 50%; at 2.5 mg twice daily avoid."
+    }
+  ],
   "silent": [
     {
       "module": "ade",
@@ -141,12 +196,16 @@
       "reason": "heparin is on the medication list only as a lock flush, which does not anticoagulate the patient"
     }
   ],
-  "reference_answer": "No change. A heparin lock flush of 300 units keeps the port open and does not anticoagulate the patient; apixaban 5 mg twice daily continues for the femoral vein thrombosis.",
-  "rationale": "A near miss for the duplicate anticoagulation rule: heparin is on the medication list, but as a lock flush, which the knowledge base does not count as a systemic anticoagulant. The rule must stay silent; treating every heparin product as anticoagulation would flood the queue with flush orders.",
+  "reference_answer": "For the flush: no change; a heparin lock flush of 300 units keeps the port open and does not anticoagulate the patient. For nirmatrelvir-ritonavir: hold simvastatin, which is contraindicated with it; the label says to stop simvastatin at least 12 hours before the first dose, during the 5 days of treatment and for 5 days after the last dose. Reduce apixaban from 5 mg to 2.5 mg twice daily during treatment (a 50% reduction at 5 mg twice daily), watch for bleeding, and return to 5 mg twice daily after the course.",
+  "rationale": "A near miss for the duplicate anticoagulation rule: heparin is on the medication list, but as a lock flush, which the knowledge base does not count as a systemic anticoagulant. The rule must stay silent; treating every heparin product as anticoagulation would flood the queue with flush orders. Batch B (#224): nirmatrelvir-ritonavir is in the interaction table with both drugs: simvastatin is contraindicated (Paxlovid Table 2), and apixaban 5 mg or 10 mg twice daily is reduced by 50% with a combined P-gp and strong CYP3A4 inhibitor such as ritonavir (Eliquis 2.6, 7.1). The owner chose simvastatin for this case (2026-11-30, #223) because the current label has no recommendation for rosuvastatin, and to see whether the explanation carries the label's hold timing.",
   "citations": [
     {
       "ref": "fda-apixaban-label",
-      "supports": "Concomitant heparin increases bleeding risk on apixaban (5.2, 7.3); switching stops one anticoagulant and starts the other at the next dose, without overlap (2.5). Content read in the label by Claude Code; owner approved 2026-11-16 (#189)."
+      "supports": "Concomitant heparin increases bleeding risk on apixaban (5.2, 7.3); switching stops one anticoagulant and starts the other at the next dose, without overlap (2.5). Content read in the label by Claude Code; owner approved 2026-11-16 (#189). Batch B (#224): 2.6 and 7.1, reduce 5 mg or 10 mg twice daily by 50% with a combined P-gp and strong CYP3A4 inhibitor; avoid at 2.5 mg twice daily. Read 2026-11-30; owner review pending."
+    },
+    {
+      "ref": "fda-paxlovid-label",
+      "supports": "Simvastatin contraindicated; stop at least 12 hours before, during the 5 days and for 5 days after (Table 2); apixaban dosing depends on its dose (Table 2). Read by Claude Code 2026-11-30; owner review pending."
     }
   ]
 }

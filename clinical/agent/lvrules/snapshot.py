@@ -54,6 +54,13 @@ class Vital:
 
 
 @dataclass(frozen=True)
+class Lab:
+    loinc: str
+    value: float
+    resulted: datetime         # when the result was reported (FHIR effectiveDateTime as OpenEMR returns it)
+
+
+@dataclass(frozen=True)
 class Problem:
     title: str
     icd10: str | None
@@ -67,7 +74,8 @@ class Snapshot:
     prescriptions: list[Prescription] = field(default_factory=list)
     vitals: list[Vital] = field(default_factory=list)
     cultures: list[Culture] = field(default_factory=list)
-    as_of: datetime | None = None   # the newest charted time; rules judge "now" by it, never by the wall clock
+    as_of: datetime | None = None
+    labs: list[Lab] = field(default_factory=list)   # the newest charted time; rules judge "now" by it, never by the wall clock
 
     def age_on(self, day: date) -> int:
         b = self.birth_date
@@ -80,6 +88,10 @@ class Snapshot:
     def active_ade(self) -> list[Prescription]:
         day = self.as_of.date()
         return [p for p in self.prescriptions if p.ade_agent and p.active_on(day)]
+
+    def lab_series(self, loincs: list[str]) -> list[Lab]:
+        """Numeric results for any of the codes, oldest first."""
+        return sorted((x for x in self.labs if x.loinc in loincs), key=lambda x: x.resulted)
 
     def final_isolates(self) -> list[Culture]:
         return [c for c in self.cultures if c.final and c.organism_code]
@@ -105,8 +117,14 @@ def from_case(case: dict, kb: Knowledge) -> Snapshot:
         vitals.append(Vital(_time(v["taken"]), v.get("temperature_f"), v.get("pulse"), v.get("respiration"),
                             v.get("oxygen_saturation"), v.get("bps")))
         times.append(_time(v["taken"]))
+    labs = []
     for lab in case.get("labs", []):
         times += [_time(lab[k]) for k in ("collected", "resulted") if k in lab]
+        for r in lab.get("results", []):
+            try:
+                labs.append(Lab(r["loinc"], float(r["value"]), _time(lab.get("resulted") or lab["collected"])))
+            except ValueError:
+                pass    # a text result; the rules read numbers only
     cultures = []
     for c in case.get("cultures", []):
         times += [_time(c[k]) for k in ("collected", "resulted") if k in c]
@@ -117,4 +135,4 @@ def from_case(case: dict, kb: Knowledge) -> Snapshot:
             tuple(Susceptibility(s["loinc"], kb.susceptibility_agent(s["loinc"]), s["interpretation"])
                   for s in c.get("susceptibilities", []))))
     return Snapshot(date.fromisoformat(case["patient"]["birth_date"]), _time(case["encounter"]["start"]),
-                    problems, prescriptions, vitals, cultures, max(times))
+                    problems, prescriptions, vitals, cultures, max(times), labs)

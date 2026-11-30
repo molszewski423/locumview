@@ -379,10 +379,14 @@ class DuplicateAnticoagulationTests(unittest.TestCase):
         (p,) = [p for p in c["prescriptions"] if p["rxnorm"] == rxnorm]
         return p
 
+    # Since Batch B (#224) the case's heparin is also behind a suspected HIT finding; these tests read the duplicate only.
+    def dup(self, c):
+        return [k for k in keys(c) if k[1] == "duplicate-anticoagulation"]
+
     def test_a_switch_without_overlap_is_silent(self):
         c = case(self.POSITIVE)
         self.rx(c, "1364445")["end"] = "2026-11-14"    # apixaban stopped the day heparin starts
-        self.assertEqual(keys(c), [])
+        self.assertEqual(self.dup(c), [])
 
     def test_one_anticoagulant_alone_is_silent(self):
         c = case(self.POSITIVE)
@@ -392,15 +396,16 @@ class DuplicateAnticoagulationTests(unittest.TestCase):
     def test_the_drug_started_last_is_named(self):
         c = case(self.POSITIVE)
         self.rx(c, "1798389")["start"] = "2026-11-13"   # heparin first, apixaban added a day later
-        self.assertEqual(keys(c), [("ade", "duplicate-anticoagulation", "Apixaban")])
+        self.assertEqual(self.dup(c), [("ade", "duplicate-anticoagulation", "Apixaban")])
 
     def test_a_stopped_heparin_order_is_silent(self):
         c = case(self.POSITIVE)
-        self.rx(c, "1798389")["end"] = "2026-11-15"     # discontinued on the newest charted day
+        self.rx(c, "1798389")["end"] = "2026-11-19"     # discontinued on the newest charted day
         self.assertEqual(keys(c), [])
 
     def test_finding_cites_the_label_and_carries_the_reviewed_reason(self):
-        (f,) = evaluate(from_case(case(self.POSITIVE), KB), KB, {"ade"})
+        (f,) = [f for f in evaluate(from_case(case(self.POSITIVE), KB), KB, {"ade"})
+                if f.type == "duplicate-anticoagulation"]
         self.assertEqual(f.key(), self.FINDING)
         self.assertEqual(f.refs, ("fda-apixaban-label",))
         self.assertTrue(any(e.startswith("Why it matters:") and "bleeding" in e for e in f.evidence))
@@ -518,6 +523,165 @@ class MissingBowelRegimenTests(unittest.TestCase):
         self.assertEqual(keys(c), [("opioid", "missing-bowel-regimen", "Oxycodone")])
 
 
+class SuspectedHitTests(unittest.TestCase):
+    """ADE module, Batch B R2 (#224): a platelet fall of half or more, first seen on heparin days 5 to 10."""
+    HEPARIN = "anticoag-apixaban-heparin-duplicate-01"      # heparin from 2026-11-14; 240 on 11-16, 108 on 11-19
+    ENOXAPARIN = "opioid-lorazepam-postop-01"               # enoxaparin from 2026-11-13; 284 on 11-17, 114 on 11-20
+
+    def hit(self, c):
+        return [f for f in evaluate(from_case(c, KB), KB, {"ade"}) if f.type == "suspected-hit"]
+
+    def platelets(self, c, day, value):
+        (lab,) = [x for x in c["labs"] if x["collected"].startswith(f"2026-11-{day}") and x["order_code"] == "LV-CBC"]
+        lab["results"][0]["value"] = str(value)
+
+    def test_the_fall_names_the_heparin_its_size_and_its_day(self):
+        (f,) = self.hit(case(self.HEPARIN))
+        self.assertEqual(f.key(), ("ade", "suspected-hit", "Heparin"))
+        self.assertIn("fell 55% (from 240 on 2026-11-16 to 108 on 2026-11-19), first on day 6 of heparin", f.summary)
+        self.assertIn("4Ts", f.summary)
+        self.assertEqual(f.refs, ("ash-hit-2018",))
+
+    def test_enoxaparin_counts_as_heparin(self):
+        (f,) = self.hit(case(self.ENOXAPARIN))
+        self.assertEqual(f.drug, "Enoxaparin")
+        self.assertIn("first on day 8", f.summary)
+
+    def test_a_fall_of_less_than_half_is_silent(self):
+        c = case(self.HEPARIN)
+        self.platelets(c, 19, 130)      # 46% below 240
+        self.assertEqual(self.hit(c), [])
+
+    def test_a_fall_before_day_5_is_silent(self):
+        c = case(self.HEPARIN)
+        for p in c["prescriptions"]:
+            if p["rxnorm"] == "1798389":
+                p["start"] = "2026-11-16"   # day 4 on 11-19
+        self.assertEqual(self.hit(c), [])
+
+    def test_a_fall_after_day_10_is_silent(self):
+        c = case(self.HEPARIN)
+        for p in c["prescriptions"]:
+            if p["rxnorm"] == "1798389":
+                p["start"] = "2026-11-09"   # day 11 on 11-19
+        self.assertEqual(self.hit(c), [])
+
+    def test_counts_before_heparin_do_not_set_the_peak(self):
+        c = case(self.HEPARIN)
+        self.platelets(c, 15, 400)      # drawn on day 2 of heparin: counts
+        self.assertEqual(len(self.hit(c)), 1)
+        for p in c["prescriptions"]:
+            if p["rxnorm"] == "1798389":
+                p["start"] = "2026-11-16"   # now 11-15 is before heparin and does not count; day 4 on 11-19
+        self.assertEqual(self.hit(c), [])
+
+    def test_heparin_stopped_is_silent(self):
+        c = case(self.ENOXAPARIN)
+        for p in c["prescriptions"]:
+            if p["rxnorm"] == "854235":
+                p["end"] = "2026-11-20"
+        self.assertEqual(self.hit(c), [])
+
+    def test_a_lock_flush_is_not_heparin_exposure(self):
+        self.assertFalse(KB.is_heparin("heparin-flush"))
+        self.assertTrue(KB.is_heparin("heparin") and KB.is_heparin("enoxaparin"))
+
+
+class DaptomycinTests(unittest.TestCase):
+    """Batch B R4 (ADE: CK above 1,000 U/L) and R5 (stewardship: not indicated for pneumonia), #224. The cases built
+    for them come with the Synthea admissions; these tests start from an MSSA bacteremia case moved to daptomycin."""
+    BASE = "bsi-mssa-vancomycin-01"
+
+    def dapto(self, ck=None, statin=False, problem=None, stopped=False):
+        c = case(self.BASE)
+        start = c["encounter"]["start"][:10]
+        c["prescriptions"] = [{"drug": "daptomycin 500 MG Injection", "rxnorm": "403920", "start": start, "route": "IV",
+                               "instructions": "6 mg/kg IV every 24 hours", **({"end": start} if stopped else {})}]
+        if statin:
+            c["prescriptions"].append({"drug": "atorvastatin 40 MG Oral Tablet", "rxnorm": "617311", "start": start,
+                                       "route": "PO", "instructions": "40 mg by mouth daily"})
+        if ck is not None:
+            last = max(x["resulted"] for x in c["labs"])
+            c["labs"].append({"order_code": "LV-CK", "order_text": "Creatine kinase", "collected": last, "resulted": last,
+                              "results": [{"loinc": "2157-6", "text": "Creatine kinase", "value": str(ck), "units": "U/L"}]})
+        if problem:
+            c["problems"].append(problem)
+        return c
+
+    def found(self, c, module):
+        return [f for f in evaluate(from_case(c, KB), KB, {module}) if f.drug == "Daptomycin"]
+
+    def test_ck_above_1000_asks_about_symptoms(self):
+        (f,) = self.found(self.dapto(ck=1200), "ade")
+        self.assertEqual(f.key(), ("ade", "daptomycin-high-ck", "Daptomycin"))
+        self.assertIn("CK 1200 U/L", f.summary)
+        self.assertIn("check for muscle pain or weakness", f.summary)
+        self.assertEqual(f.refs, ("fda-daptomycin-label",))
+
+    def test_ck_above_2000_says_stop_without_symptoms(self):
+        (f,) = self.found(self.dapto(ck=2500), "ade")
+        self.assertIn("even without symptoms", f.summary)
+
+    def test_ck_at_or_below_1000_is_silent(self):
+        self.assertEqual(self.found(self.dapto(ck=1000), "ade"), [])
+        self.assertEqual(self.found(self.dapto(), "ade"), [])
+
+    def test_an_active_statin_is_named(self):
+        (f,) = self.found(self.dapto(ck=1200, statin=True), "ade")
+        self.assertIn("Atorvastatin is also active", f.summary)
+
+    def test_stopped_daptomycin_is_silent(self):
+        self.assertEqual(self.found(self.dapto(ck=2500, stopped=True), "ade"), [])
+
+    def test_pneumonia_on_the_problem_list_is_not_indicated(self):
+        c = self.dapto(problem={"title": "Pneumonia due to methicillin resistant Staphylococcus aureus",
+                                "diagnosis": "ICD10:J15.212", "begdate": "2026-10-20"})
+        (f,) = self.found(c, "stewardship")
+        self.assertEqual(f.key(), ("stewardship", "not-indicated", "Daptomycin"))
+        self.assertIn("vancomycin or linezolid", f.summary)
+
+    def test_bacteremia_without_pneumonia_is_indicated(self):
+        self.assertEqual(self.found(self.dapto(), "stewardship"), [])
+
+
+class DrugInteractionTests(unittest.TestCase):
+    """ADE module, Batch B R8 (#224): the interaction table; nirmatrelvir-ritonavir with simvastatin and apixaban."""
+    POSITIVE = "anticoag-apixaban-flush-negative-01"
+
+    def found(self, c):
+        return sorted((f for f in evaluate(from_case(c, KB), KB, {"ade"}) if f.type == "drug-interaction"),
+                      key=lambda f: f.drug)
+
+    def test_one_finding_per_restricted_drug(self):
+        apixaban, simvastatin = self.found(case(self.POSITIVE))
+        self.assertEqual(apixaban.drug, "Apixaban")
+        self.assertEqual(apixaban.refs, ("fda-paxlovid-label", "fda-apixaban-label"))
+        self.assertIn("reduce the dose by 50%", apixaban.summary)
+        self.assertEqual(simvastatin.refs, ("fda-paxlovid-label",))
+        self.assertIn("at least 12 hours before starting it", simvastatin.summary)
+        self.assertIn("for 5 days after completing it", simvastatin.summary)
+
+    def test_rosuvastatin_has_no_row(self):
+        c = case(self.POSITIVE)
+        for p in c["prescriptions"]:
+            if p["rxnorm"] == "198211":
+                p.update(drug="rosuvastatin 20 MG Oral Tablet", rxnorm="859751")
+        self.assertEqual([f.drug for f in self.found(c)], ["Apixaban"])
+
+    def test_without_nirmatrelvir_ritonavir_it_is_silent(self):
+        c = case(self.POSITIVE)
+        c["prescriptions"] = [p for p in c["prescriptions"] if p["rxnorm"] != "2587898"]
+        self.assertEqual(self.found(c), [])
+
+    def test_every_row_names_known_drugs_and_cited_labels(self):
+        for name, row in KB.interactions.items():
+            with self.subTest(row=name):
+                self.assertIn(row["drug"], KB.ade_agents)
+                self.assertIn(row["with"], KB.ade_agents)
+                self.assertTrue(set(row["refs"]) <= set(KB.rules["drug-interaction"]["refs"]))
+                self.assertTrue(row["text"][0].isupper() and row["text"].endswith("."))
+
+
 class FhirAdapterTests(unittest.TestCase):
     """The same rules over OpenEMR's FHIR read-back of each case (fixtures/fhir, recorded with patches 0001 and 0002
     and the loader's start dates) give the same snapshot and the same findings as over the case file."""
@@ -543,6 +707,9 @@ class FhirAdapterTests(unittest.TestCase):
             return [(v.taken, v.temperature_f, v.pulse, v.respiration, v.oxygen_saturation, v.systolic)
                     for v in s.vitals]
 
+        def labs(s):
+            return sorted((x.loinc, x.value, x.resulted) for x in s.labs)
+
         for path in sorted(CASES.glob("*.json")):
             c = json.loads(path.read_text())
             a, b = from_case(c, KB), from_fhir(fixture(c["id"]), KB, SITE_TZ)
@@ -552,6 +719,7 @@ class FhirAdapterTests(unittest.TestCase):
                 self.assertEqual(sorted(p.icd10 for p in a.problems), sorted(p.icd10 for p in b.problems))
                 self.assertEqual(cultures(a), cultures(b))
                 self.assertEqual(vitals(a), vitals(b))
+                self.assertEqual(labs(a), labs(b))
 
     def test_dates_are_judged_in_the_site_time_zone(self):
         # The newest charted time is 23:35 in New York, 03:35 the next day in UTC.

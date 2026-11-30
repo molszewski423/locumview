@@ -23,7 +23,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from .knowledge import Knowledge
-from .snapshot import Culture, Prescription, Problem, Snapshot, Susceptibility, Vital
+from .snapshot import Culture, Lab, Prescription, Problem, Snapshot, Susceptibility, Vital
 
 ICD10 = "http://hl7.org/fhir/sid/icd-10"
 RXNORM = "http://www.nlm.nih.gov/research/umls/rxnorm"
@@ -95,10 +95,15 @@ def from_fhir(resources: list[dict], kb: Knowledge, local_tz: str) -> Snapshot:
             ended=m.get("status") in ENDED and not bounds.get("end"), ade_agent=kb.ade_products.get(rx or "")))
 
     vitals: dict[datetime, dict] = {}
+    labs = []
     for o in by_type.get("Observation", []):
         category = _code((o.get("category") or [{}])[0])
         if "effectiveDateTime" in o and category in CHARTED:
             times.append(when(o["effectiveDateTime"]))
+        # Plain lab results only: culture results (organism, colony count, MICs) carry a specimen and are read below.
+        if (category == "laboratory" and "effectiveDateTime" in o and "value" in (o.get("valueQuantity") or {})
+                and not o.get("specimen")):
+            labs.append(Lab(_code(o.get("code")) or "", float(o["valueQuantity"]["value"]), when(o["effectiveDateTime"])))
         if category != "vital-signs" or "effectiveDateTime" not in o:
             continue
         code, taken = _code(o.get("code")), when(o["effectiveDateTime"])
@@ -150,4 +155,4 @@ def from_fhir(resources: list[dict], kb: Knowledge, local_tz: str) -> Snapshot:
                                 key in organisms, organism_code, organism, tuple(tests.get(key, ()))))
 
     return Snapshot(date.fromisoformat(patient["birthDate"]), encounter_start, problems, prescriptions, vital_rows,
-                    cultures, max(times))
+                    cultures, max(times), labs)
