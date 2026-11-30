@@ -101,6 +101,32 @@ final and none growing MRSA (or any gram-positive organism needing it). Same ste
 6. MRSA nasal PCR: pneumonia only (the CAP guideline's use), or also for other sites (evidence is weaker).
 7. Narrowing: which narrower agents count (ampicillin, cefazolin, ceftriaxone), and the 48-hour wait.
 
+### Owner answers (2026-11-30)
+
+Recorded as the owner stated them. Basis not yet stated (primary source or summary); asked on 2026-11-30.
+
+1. **HIT:** onset on heparin days 5 to 10. The 50% fall as proposed was not changed.
+2. **Daptomycin:** fire at CK above 1,000 U/L regardless of symptoms; the finding says the label's threshold depends on
+   symptoms (1,000 U/L with myopathy symptoms, 2,000 U/L without).
+3. **Warfarin:** the finding suggests an empiric dose reduction as well as closer INR monitoring. The percentage for
+   each interacting drug needs a source before it is written (OpenEvidence question 3, or a primary reference).
+4. **Paxlovid:** Quinn's statin becomes simvastatin. Owner: "stop simvastatin for at least 12 hours before the
+   Paxlovid dose and hold simvastatin for the 5 days of Paxlovid treatment and for 5 days after the last dose", which
+   matches the Paxlovid label as read on 2026-11-22. The owner also wants to see whether the local model brings up
+   this timing in its explanation. Note: the explainer works from the finding alone, behind a guard that withholds
+   anything the finding does not contain. So the timing reaches the explanation only if the finding (or its cited
+   label text) carries it. Whether the model knows it unaided would be a separate evaluation question, outside the
+   product path.
+5. **Pregnancy:** treat asymptomatic bacteriuria at 100,000 CFU/mL or more of a single uropathogen; GBS follows the
+   same threshold. GBS at any count needs no antepartum antibiotics if asymptomatic, but GBS bacteriuria at any count
+   mandates intrapartum prophylaxis. Proposed build: the rule fires at the threshold (GBS included); GBS below it gives
+   an informational note for intrapartum prophylaxis, not a treat-now finding.
+6. **MRSA nasal PCR:** pneumonia is the only use with strong guideline support. For other sites the observational NPV
+   is high, so a negative swab can support de-escalation in selected low-risk patients. This use is off-label (the
+   tests are cleared to detect colonization, not to guide treatment). Proposed build: R10 fires for pneumonia only;
+   other sites are not flagged in Batch B (open: an informational mention).
+7. **Narrowing:** the owner asked for more detail; explained 2026-11-30, answer pending.
+
 ## 3. OpenEvidence questions for the owner to run
 
 Paste each; bring back the answer (as with the AmpC case).

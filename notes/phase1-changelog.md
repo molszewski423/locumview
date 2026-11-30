@@ -3892,3 +3892,14 @@ Agent: Claude Code
 - **ROADMAP.md:** Batch A is "live since 2026-11-30" instead of "goes live with its image pin".
 
 Agent: Claude Code
+
+## 223. Batch B: owner answers to decisions 1 to 6 (2026-11-30)
+
+- **What:** the owner's answers recorded in `docs/plans/batch-b-sources.md` section 2: HIT onset on days 5 to 10;
+  daptomycin at CK above 1,000 U/L regardless; warfarin findings suggest an empiric dose reduction (percentages need a
+  source); Quinn's statin becomes simvastatin (timing matches the Paxlovid label); pregnancy bacteriuria at 100,000
+  CFU/mL including GBS, with GBS at any count noted for intrapartum prophylaxis; MRSA nasal PCR rule for pneumonia only.
+  Decision 7 (narrowing) explained to the owner; answer pending. Basis of the answers asked.
+- **Status:** In progress; no rule built yet.
+
+Agent: Claude Code
