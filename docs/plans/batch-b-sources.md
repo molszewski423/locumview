@@ -1,6 +1,6 @@
 # Batch B: sources and owner questions for rules R2 to R12
 
-Status: In progress (2026-11-22, changelog #219; R2, R4, R5 and R8 built 2026-11-30, #224; R3, R6 and R7 built 2026-11-30, #226; review pending). Primary sources read by Claude Code on the dates below; the owner
+Status: In progress (2026-11-22, changelog #219; R2, R4, R5 and R8 built 2026-11-30, #224; R3, R6 and R7 built 2026-11-30, #226; R9 to R12 built 2026-12-03, #227; review pending). Primary sources read by Claude Code on the dates below; the owner
 runs the OpenEvidence questions in section 3 himself (its terms bar automated use) and decides the thresholds in
 section 2. No rule is built until the owner has answered. Plan: `case-library-v2.md` (#213, #215).
 
@@ -69,7 +69,11 @@ serious reactions. **Rosuvastatin has no recommendation in the current label**; 
 Z33.1, O09.x) and a final urine culture at or above 100,000 CFU/mL with no active antibiotic the isolate is
 susceptible to. Source: IDSA 2019 asymptomatic bacteriuria guideline (Nicolle et al., Clin Infect Dis
 2019;68:e83-e110, PMID 30895288; not in PMC, so not read by Claude Code): recommends screening for and treating
-bacteriuria in pregnancy. Question 5.
+bacteriuria in pregnancy. Question 5. Read by Claude Code before #227: the pregnancy recommendation is strong
+(moderate-quality evidence), treatment 4 to 7 days; the guideline's definition for women needs two consecutive
+specimens, while the rule fires on one (owner's threshold). Group B streptococcus: CDC 2010 (MMWR RR-59(10)), which
+makes GBS bacteriuria at any count an indication for intrapartum prophylaxis; ACOG 797 (2020), which superseded it,
+is paywalled and not read.
 
 **R10 Vancomycin after a negative MRSA nasal PCR in pneumonia (stewardship).** Proposed trigger: active vancomycin
 (or linezolid) for pneumonia, a negative MRSA nasal PCR, and no MRSA in any final culture, 24 hours or more after the

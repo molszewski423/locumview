@@ -13,6 +13,10 @@ docs/upstream/openemr-8.4.1.md; the parts this adapter depends on:
 - A culture's organism is valueString "<SNOMED CT code> (<name>)" (item 5). Susceptibilities are not linked to the
   organism (item 7); with one organism per culture they are joined through the specimen's accession number, since
   OpenEMR makes one Specimen per ordered test with a shared accession (M1).
+- A culture's result time is its organism (or no growth) Observation's effectiveDateTime; a urine colony count is
+  valueString "> 100000" on its own Observation (LOINC 19090-0) with the same specimen.
+- A coded lab result with no specimen (an MRSA nasal PCR, sent as CWE) comes back as valueString
+  "<SNOMED CT code> (<text>)", like an organism.
 - Problem codes need clinical/spike/patches/0002 (item 9); without it a problem has no ICD-10 code and the rules that
   match conditions stay silent.
 """
@@ -23,7 +27,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from .knowledge import Knowledge
-from .snapshot import Culture, Lab, Prescription, Problem, Snapshot, Susceptibility, Vital
+from .snapshot import Culture, Lab, Prescription, Problem, Snapshot, Susceptibility, TextResult, Vital, colony_count
 
 ICD10 = "http://hl7.org/fhir/sid/icd-10"
 RXNORM = "http://www.nlm.nih.gov/research/umls/rxnorm"
@@ -31,6 +35,7 @@ ROUTES = {"C38276": "IV", "C38288": "PO", "C28161": "IM", "C38299": "SC"}
 ENDED = {"completed", "stopped", "cancelled", "entered-in-error"}
 CULTURES = {"600-7", "630-4", "606-4"}          # bacteria identified in blood, urine, CSF by culture
 NO_GROWTH = "264868006"
+COLONY_COUNT = "19090-0"
 ORGANISM = re.compile(r"^\s*(\d+)\s*\((.*)\)\s*$")
 VITALS = {"8310-5": "temperature", "8867-4": "pulse", "9279-1": "respiration", "2708-6": "oxygen_saturation",
           "59408-5": "oxygen_saturation"}
@@ -95,7 +100,7 @@ def from_fhir(resources: list[dict], kb: Knowledge, local_tz: str) -> Snapshot:
             ended=m.get("status") in ENDED and not bounds.get("end"), ade_agent=kb.ade_products.get(rx or "")))
 
     vitals: dict[datetime, dict] = {}
-    labs = []
+    labs, text_results = [], []
     for o in by_type.get("Observation", []):
         category = _code((o.get("category") or [{}])[0])
         if "effectiveDateTime" in o and category in CHARTED:
@@ -104,6 +109,10 @@ def from_fhir(resources: list[dict], kb: Knowledge, local_tz: str) -> Snapshot:
         if (category == "laboratory" and "effectiveDateTime" in o and "value" in (o.get("valueQuantity") or {})
                 and not o.get("specimen")):
             labs.append(Lab(_code(o.get("code")) or "", float(o["valueQuantity"]["value"]), when(o["effectiveDateTime"])))
+        elif (category == "laboratory" and "effectiveDateTime" in o and "valueString" in o and not o.get("specimen")):
+            m = ORGANISM.match(o["valueString"])
+            text_results.append(TextResult(_code(o.get("code")) or "", m.group(1) if m else None,
+                                           m.group(2) if m else o["valueString"], when(o["effectiveDateTime"])))
         if category != "vital-signs" or "effectiveDateTime" not in o:
             continue
         code, taken = _code(o.get("code")), when(o["effectiveDateTime"])
@@ -128,6 +137,8 @@ def from_fhir(resources: list[dict], kb: Knowledge, local_tz: str) -> Snapshot:
             times.append(when(sr["authoredOn"]))
 
     organisms: dict[str, tuple[str | None, str | None]] = {}
+    resulted: dict[str, datetime] = {}
+    counts: dict[str, float | None] = {}
     tests: dict[str, list[Susceptibility]] = {}
     for o in by_type.get("Observation", []):
         sid = _ref_id(o.get("specimen"))
@@ -138,6 +149,10 @@ def from_fhir(resources: list[dict], kb: Knowledge, local_tz: str) -> Snapshot:
             m = ORGANISM.match(o["valueString"])
             snomed, name = (m.group(1), m.group(2)) if m else (None, o["valueString"])
             organisms[key] = (None, None) if snomed == NO_GROWTH else (snomed, name)
+            if "effectiveDateTime" in o:
+                resulted[key] = when(o["effectiveDateTime"])
+        elif code == COLONY_COUNT and "valueString" in o:
+            counts[key] = colony_count(o["valueString"])
         elif code in kb.tests:
             interp = (o.get("interpretation") or [{}])[0]
             tests.setdefault(key, []).append(Susceptibility(code, kb.susceptibility_agent(code),
@@ -152,7 +167,8 @@ def from_fhir(resources: list[dict], kb: Knowledge, local_tz: str) -> Snapshot:
         collected = (s.get("collection") or {}).get("collectedDateTime")
         organism_code, organism = organisms.get(key, (None, None))
         cultures.append(Culture(kb.specimens.get(_code(s.get("type")) or ""), when(collected) if collected else None,
-                                key in organisms, organism_code, organism, tuple(tests.get(key, ()))))
+                                key in organisms, organism_code, organism, tuple(tests.get(key, ())),
+                                resulted.get(key), counts.get(key)))
 
     return Snapshot(date.fromisoformat(patient["birthDate"]), encounter_start, problems, prescriptions, vital_rows,
-                    cultures, max(times), labs)
+                    cultures, max(times), labs, text_results)

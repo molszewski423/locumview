@@ -41,6 +41,8 @@ class Culture:
     organism_code: str | None
     organism: str | None
     susceptibilities: tuple[Susceptibility, ...] = ()
+    resulted: datetime | None = None   # when the culture was reported (FHIR effectiveDateTime of the organism result)
+    colony_count: float | None = None  # CFU/mL, a comparator dropped (">100000" reads 100000)
 
 
 @dataclass(frozen=True)
@@ -61,6 +63,15 @@ class Lab:
 
 
 @dataclass(frozen=True)
+class TextResult:
+    """A coded, non-numeric lab result such as an MRSA nasal PCR: SNOMED CT code and text."""
+    loinc: str
+    code: str | None
+    text: str
+    resulted: datetime
+
+
+@dataclass(frozen=True)
 class Problem:
     title: str
     icd10: str | None
@@ -76,6 +87,7 @@ class Snapshot:
     cultures: list[Culture] = field(default_factory=list)
     as_of: datetime | None = None
     labs: list[Lab] = field(default_factory=list)   # the newest charted time; rules judge "now" by it, never by the wall clock
+    text_results: list[TextResult] = field(default_factory=list)
 
     def age_on(self, day: date) -> int:
         b = self.birth_date
@@ -93,12 +105,24 @@ class Snapshot:
         """Numeric results for any of the codes, oldest first."""
         return sorted((x for x in self.labs if x.loinc in loincs), key=lambda x: x.resulted)
 
+    def text_series(self, loincs: list[str]) -> list[TextResult]:
+        """Coded results for any of the codes, oldest first."""
+        return sorted((x for x in self.text_results if x.loinc in loincs), key=lambda x: x.resulted)
+
     def final_isolates(self) -> list[Culture]:
         return [c for c in self.cultures if c.final and c.organism_code]
 
 
 def _time(value: str) -> datetime:
     return datetime.fromisoformat(value)
+
+
+def colony_count(value: str | None) -> float | None:
+    """A colony count as charted (">100000", "> 100000", "10,000") in CFU/mL; None when it is not a number."""
+    try:
+        return float((value or "").lstrip("<>= ").replace(",", ""))
+    except ValueError:
+        return None
 
 
 def from_case(case: dict, kb: Knowledge) -> Snapshot:
@@ -117,14 +141,18 @@ def from_case(case: dict, kb: Knowledge) -> Snapshot:
         vitals.append(Vital(_time(v["taken"]), v.get("temperature_f"), v.get("pulse"), v.get("respiration"),
                             v.get("oxygen_saturation"), v.get("bps")))
         times.append(_time(v["taken"]))
-    labs = []
+    labs, text_results = [], []
     for lab in case.get("labs", []):
         times += [_time(lab[k]) for k in ("collected", "resulted") if k in lab]
+        resulted = _time(lab.get("resulted") or lab["collected"])
         for r in lab.get("results", []):
+            if "snomed" in r:   # a coded result (the loader sends it as CWE)
+                text_results.append(TextResult(r["loinc"], r["snomed"], r["value"], resulted))
+                continue
             try:
-                labs.append(Lab(r["loinc"], float(r["value"]), _time(lab.get("resulted") or lab["collected"])))
+                labs.append(Lab(r["loinc"], float(r["value"]), resulted))
             except ValueError:
-                pass    # a text result; the rules read numbers only
+                pass    # free text; the rules read numbers and coded results only
     cultures = []
     for c in case.get("cultures", []):
         times += [_time(c[k]) for k in ("collected", "resulted") if k in c]
@@ -133,6 +161,8 @@ def from_case(case: dict, kb: Knowledge) -> Snapshot:
             kb.specimens.get(c["specimen"]["snomed"]), _time(c["collected"]),
             c.get("status", "final") == "final", organism.get("snomed"), organism.get("text"),
             tuple(Susceptibility(s["loinc"], kb.susceptibility_agent(s["loinc"]), s["interpretation"])
-                  for s in c.get("susceptibilities", []))))
+                  for s in c.get("susceptibilities", [])),
+            _time(c["resulted"]) if c.get("resulted") else None,
+            colony_count((c.get("colony_count") or {}).get("value"))))
     return Snapshot(date.fromisoformat(case["patient"]["birth_date"]), _time(case["encounter"]["start"]),
-                    problems, prescriptions, vitals, cultures, max(times), labs)
+                    problems, prescriptions, vitals, cultures, max(times), labs, text_results)

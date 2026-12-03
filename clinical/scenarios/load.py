@@ -404,6 +404,10 @@ def message(case, pid, encounter, orders):
             segments.append(f"OBR|{n}|{o['id']}|{acc}-1|{lab['order_code']}^{lab['order_text']}^L|||{hl7(lab['collected'])}"
                             f"|||||||||||||||{hl7(lab['resulted'])}|||F")
             for i, r in enumerate(lab["results"], 1):
+                if "snomed" in r:   # a coded result (an MRSA nasal PCR): CWE, as for an organism
+                    segments.append(f"OBX|{i}|CWE|{r['loinc']}^{r['text']}^LN||{r['snomed']}^{r['value']}^SCT|"
+                                    f"{r['units']}|{r.get('range', '')}|{r.get('flag', '')}|||F")
+                    continue
                 segments.append(f"OBX|{i}|NM|{r['loinc']}^{r['text']}^LN||{r['value']}|{r['units']}|{r.get('range', '')}|"
                                 f"{r.get('flag', '')}|||F")
             continue
@@ -443,6 +447,9 @@ def add_prescriptions(case, pid, encounter, only_missing=False):
     added = 0
     for x in case.get("prescriptions", []):
         if x["rxnorm"] in have:
+            if "end" in x:   # an end date added to the case since it was loaded (Batch B, #227)
+                sql(f"UPDATE prescriptions SET end_date = {quote(x['end'])} WHERE patient_id = {int(pid)} "
+                    f"AND rxnorm_drugcode = {quote(x['rxnorm'])} AND end_date IS NULL;")
             continue
         rx = {"drug": x["drug"], "rxnorm_drugcode": x["rxnorm"], "start_date": x["start"], "route": ROUTES[x["route"]],
               "drug_dosage_instructions": x["instructions"], "patient_id": pid, "encounter": encounter}
@@ -475,12 +482,17 @@ def add_vitals(case, pid, encounter, only_missing=False):
 def add_orders(case, pid, encounter, only_missing=False):
     """Order and result each lab panel and culture; with only_missing, only those the patient has no order for yet
     (same collection time and order code), so results added to an already loaded case reach OpenEMR (Batch B, #224).
-    Returns the orders placed."""
-    have = set()
+    A culture loaded as pending that the case now results is resulted on its existing order (Batch B, #227).
+    Returns the orders placed or resulted."""
+    have, unresulted = set(), {}
     if only_missing:
-        have = {(str(r[0]), r[1]) for r in sql(
-            "SELECT po.date_ordered, poc.procedure_code FROM procedure_order po JOIN procedure_order_code poc "
-            f"ON poc.procedure_order_id = po.procedure_order_id WHERE po.patient_id = {int(pid)};")}
+        for r in sql("SELECT po.date_ordered, poc.procedure_code, po.procedure_order_id, "
+                     "(SELECT COUNT(*) FROM procedure_report pr WHERE pr.procedure_order_id = po.procedure_order_id) "
+                     "FROM procedure_order po JOIN procedure_order_code poc "
+                     f"ON poc.procedure_order_id = po.procedure_order_id WHERE po.patient_id = {int(pid)};"):
+            have.add((str(r[0]), r[1]))
+            if str(r[3]) == "0":
+                unresulted[(str(r[0]), r[1])] = r[2]
     lab_id, orders = lab_provider(), []
     for lab in case.get("labs", []):
         if (utc(lab["collected"]), lab["order_code"]) in have:
@@ -488,7 +500,14 @@ def add_orders(case, pid, encounter, only_missing=False):
         oid = place_order(pid, encounter, lab_id, utc(lab["collected"]), [(lab["order_code"], lab["order_text"])])
         orders.append({"id": oid, "kind": "lab", "data": lab, "resulted": lab["resulted"]})
     for cult in case.get("cultures", []):
-        if (utc(cult["collected"]), cult["order_code"]) in have:
+        key = (utc(cult["collected"]), cult["order_code"])
+        if key in unresulted and cult.get("resulted"):
+            if cult.get("susceptibilities"):
+                raise SystemExit(f"{case['id']}: a pending culture cannot gain susceptibilities on its existing order "
+                                 "(the panel was not ordered with it); reload the case with --reset on the spike")
+            orders.append({"id": unresulted[key], "kind": "culture", "data": cult, "resulted": cult["resulted"]})
+            continue
+        if key in have:
             continue
         # Culture and susceptibilities ordered together, so every result is linked to the specimen (M1 finding).
         tests = [(cult["order_code"], cult["order_text"])] + ([PANEL] if cult.get("susceptibilities") else [])

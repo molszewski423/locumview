@@ -151,6 +151,25 @@
       "content_check": "owner",
       "note": "Metadata checked; the text is not yet read. Its abstract confirms recommendations on duration. Per a secondary summary, its new 4-day recommendations cover specific groups (percutaneous source control, sepsis, higher-risk patients) and 8 days for the critically ill; confirm that it carries forward the general 4-day course after adequate source control (STOP-IT) before a case relies on it."
     },
+    "idsa-asb-2019": {
+      "authors": "Nicolle LE, Gupta K, Bradley SF, et al.",
+      "title": "Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by the Infectious Diseases Society of America",
+      "source": "Clin Infect Dis. 2019;68(10):e83-e110",
+      "pmid": "30895288",
+      "doi": "10.1093/cid/ciy1121",
+      "metadata_checked": "2026-12-03",
+      "content_check": "owner",
+      "note": "Read by Claude Code (owner review pending, #227): 'In pregnant women, we recommend screening for and treating ASB (strong recommendation, moderate-quality evidence)'; treatment for 4 to 7 days (weak recommendation, low-quality evidence). ASB in women is defined as 10^5 CFU/mL or more of the same organism in 2 consecutive voided specimens; the rule fires on one culture (owner decision 2026-11-30: a single uropathogen at 100,000 CFU/mL or more). Group B streptococcus was not found in the parts read."
+    },
+    "cdc-gbs-2010": {
+      "authors": "Verani JR, McGee L, Schrag SJ",
+      "title": "Prevention of perinatal group B streptococcal disease: revised guidelines from CDC, 2010",
+      "source": "MMWR Recomm Rep. 2010;59(RR-10):1-36",
+      "pmid": "21088663",
+      "metadata_checked": "2026-12-03",
+      "content_check": "owner",
+      "note": "Read by Claude Code (owner review pending, #227): 'maternal GBS bacteriuria at any point during pregnancy is a recognized risk factor ... included as an indication for intrapartum antibiotic prophylaxis since 1996'. Superseded for obstetric practice by ACOG Committee Opinion 797 (2020), which could not be read (paywalled); the owner's statement (2026-11-30) that GBS bacteriuria at any count mandates intrapartum prophylaxis matches the CDC text."
+    },
     "ats-idsa-cap-2019": {
       "authors": "Metlay JP, Waterer GW, Long AC, et al.",
       "title": "Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America",

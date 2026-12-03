@@ -4021,3 +4021,78 @@ Agent: Claude Code
   `load-scenarios.sh` and a baseline save.
 
 Agent: Claude Code
+
+## 227. Batch B: pregnancy bacteriuria, MRSA nasal PCR, narrowing to the culture, vancomycin without MRSA (review pending) (2026-12-03)
+
+- **Rules (knowledge base 0.16.0), from the owner's answers of 2026-11-30 (#223):**
+  - `pregnancy-bacteriuria` (stewardship, R9, type `untreated-bacteriuria`): pregnancy on the problem list (ICD-10
+    Z33.1, Z34, Z3A, O09, O21, O23) and a final urine isolate at 100,000 CFU/mL or more that no active agent covers.
+    Covered means the isolate tests susceptible to an active agent; group B streptococcus, usually reported without
+    susceptibilities, counts as covered by penicillin G, ampicillin, amoxicillin, cefazolin or cephalexin (presumed
+    active: owner to confirm). The finding names the organism, not a drug. Group B streptococcus at the threshold
+    also names intrapartum prophylaxis; below it, a note (type `gbs-bacteriuria`): no antibiotic now if
+    asymptomatic, intrapartum prophylaxis needed. Silent without a colony count.
+  - `mrsa-pcr-negative` (stewardship, R10, type `de-escalation`): vancomycin or linezolid with pneumonia (J12 to
+    J18), the latest MRSA nasal PCR (LOINC 90001-9) not detected 24 hours or more before, and no *S. aureus* in any
+    culture. Pneumonia only (owner decision 6).
+  - `narrow-to-culture` (stewardship, R11, type `de-escalation`): cefepime, piperacillin-tazobactam, meropenem or
+    ertapenem still active 48 hours after the last final isolate, when every isolate tests susceptible to a narrower
+    agent: ampicillin, then cefazolin at the systemic breakpoint (76-0; not the urinary surrogate), then ceftriaxone
+    (not for moderate-risk AmpC organisms). Silent with a source needing anaerobic coverage (intra-abdominal
+    infection, aspiration, lung or brain abscess, diabetic foot ulcer), neutropenia or meningitis on the problem list,
+    or when any isolate is not susceptible to the narrower agent (owner decision 7). Ertapenem counts as broad, as
+    "a carbapenem" in the decision; owner to confirm.
+  - `vancomycin-no-mrsa` (stewardship, R12, type `de-escalation`): vancomycin on day 4 or later (orders carry a date,
+    not a time) with at least one culture, every culture final, and every isolate gram-negative or no growth. Silent
+    with a pending culture, a gram-positive or unknown organism (MSSA keeps its own rule), a detected MRSA PCR, or
+    when R10 applies. The plan left R12's details to the stewardship source; the owner has not answered them.
+- **Snapshot:** cultures carry their result time and colony count; coded lab results (a SNOMED CT answer) are kept
+  apart from numeric labs. Checked on the local spike: OpenEMR returns a coded result sent as HL7 CWE as valueString
+  "260415000 (Not detected)" with no specimen, like an organism; the culture result time is the organism
+  Observation's effectiveDateTime; the colony count is valueString "> 100000". The fixture test now also compares
+  result times, colony counts and coded results, and the 29 unchanged fixtures pass it.
+- **Sources (owner review pending):** IDSA 2019 asymptomatic bacteriuria (Nicolle et al.): screening for and treating
+  bacteriuria in pregnancy is a strong recommendation, 4 to 7 days of treatment. Its definition for women needs two
+  consecutive specimens; the rule fires on one (owner's threshold). CDC 2010 perinatal GBS (Verani et al.): GBS
+  bacteriuria at any count is an indication for intrapartum prophylaxis. ACOG 797 (2020), which superseded CDC 2010,
+  is paywalled and was not read. Two new citations, `idsa-asb-2019` and `cdc-gbs-2010` (PubMed metadata checked
+  2026-12-03).
+- **Cases (review pending), from the approved rows:**
+  - Rue Hartley (row 15, 0.3.0): pregnant at 14 weeks; urine E. coli above 100,000 CFU/mL, susceptible to the
+    piperacillin-tazobactam she is on. Silent for R9 (a new silent question). Ampicillin, ciprofloxacin and TMP-SMX
+    are resistant, so IV to PO stays silent.
+  - Gil Barrett (row 23, 0.2.0): CSF culture final with no growth at 72 hours, blood cultures at 5 days, vancomycin
+    on day 6: R12. The Listeria question is unchanged. Owner question: stopping vancomycin in culture-negative
+    meningitis.
+  - Ada Wong (row 32, 0.2.0): empiric vancomycin from admission, MRSA nasal PCR not detected, day 4: R12 beside her
+    ESBL mismatch. R10 stays silent: pyelonephritis is not pneumonia.
+  - R9's positive, R10 and R11 cases come with the Synthea admissions (SYN-011 to 014, 017, 019); until then, unit
+    tests cover them.
+- **Loader:**
+  - A culture loaded as pending and now resulted in the case is resulted on its existing order (before, the loader
+    matched the order and skipped it, so Gil's results would never have reached the live chart).
+  - An end date added to an existing prescription is written.
+  - Coded results are sent as CWE.
+  - Checked on a fresh spike: the three cases loaded as on the branch base, then the new versions added "1 new
+    vital-sign set(s); 2 new lab or culture order(s)" (Gil) and the prescription, vitals and PCR (Ada). A second run
+    added nothing. The updated read-backs give the case files' snapshot and findings.
+- **Fixtures:** the three cases recorded from one fresh load with `--no-chart-details`.
+- **Tests:** unit tests for each rule's boundaries:
+  - R9: covered or not, no pregnancy, below the threshold or no count, group B streptococcus three ways.
+  - R10: not pneumonia, a detected PCR, under 24 hours, linezolid, *S. aureus*.
+  - R11: 47 hours, ampicillin and cefazolin first, the urinary surrogate, AmpC, anaerobic source, neutropenia,
+    diabetic foot, a second isolate.
+  - R12: day 3, a pending culture, gram-positive and unknown organisms, no culture, a detected PCR.
+  - 165 agent tests (service, explain, rules), the case checker and its tests, and the app tests and build pass.
+- **App:** labels for `untreated-bacteriuria` and `gbs-bacteriuria`.
+- **Explanations (pinned gemma4:26b, local):** the two R12 findings of the library and five findings from the unit
+  tests' variants (R9 E. coli, R9 GBS at and below the threshold, R10, R11): all 7 shown.
+  - The first run showed that the evidence line wrote "20,000 CFU/mL or more" for an exact count. "Or more" is now
+    kept only at 100,000 CFU/mL, the top of the reporting scale.
+  - R11's key term was changed from "narrow" to "resistance pressure": the explanation was correct but said
+    "de-escalated".
+  - Rerun: 7 shown, every key term kept. In R10's explanation the model credits both cited guidelines with the
+    nasal PCR advice, which is only ATS/IDSA 2019's.
+- **Deploy (owner, after merge):** pin the new agent and gateway images, then `load-scenarios.sh` and a baseline save.
+
+Agent: Claude Code

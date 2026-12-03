@@ -20,7 +20,7 @@ FINDING_TYPES = {"bug-drug-mismatch", "suboptimal-agent", "missing-empiric-cover
                  "iv-to-po-switch", "redundant-coverage", "duration-review", "duplicate-anticoagulation",
                  "opioid-benzodiazepine", "opioid-gabapentinoid",
                  "missing-bowel-regimen", "suspected-hit", "daptomycin-high-ck", "not-indicated",
-                 "drug-interaction", "qt-prolongation"}
+                 "drug-interaction", "qt-prolongation", "untreated-bacteriuria", "gbs-bacteriuria"}
 INTERPRETATIONS = {"S", "I", "R", "SDD", "NS"}
 TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -151,8 +151,10 @@ def check(path, citations, require_approved=False):
             c.match(f"{where}.{key}", x.get(key), TIME, "a time with an offset")
         c.order(where, x.get("collected"), x.get("resulted"))
         for j, y in enumerate(c.items(f"{where}.results", x.get("results"), 1)):
-            y = c.fields(f"{where}.results[{j}]", y, ["loinc", "text", "value", "units"], ["range", "flag"])
+            y = c.fields(f"{where}.results[{j}]", y, ["loinc", "text", "value", "units"], ["range", "flag", "snomed"])
             c.match(f"{where}.results[{j}].loinc", y.get("loinc"), LOINC, "a LOINC code")
+            if "snomed" in y:   # a coded result: the value is the concept's text
+                c.match(f"{where}.results[{j}].snomed", y.get("snomed"), DIGITS, "a SNOMED CT code")
     for i, x in enumerate(c.items("cultures", d.get("cultures", []))):
         where = f"cultures[{i}]"
         x = c.fields(where, x, ["order_code", "order_text", "specimen", "collected"],

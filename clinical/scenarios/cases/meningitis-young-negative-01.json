@@ -1,7 +1,7 @@
 {
   "schema": "locumview-case/1",
   "id": "meningitis-young-negative-01",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "title": "Suspected bacterial meningitis at 35, immunocompetent, on vancomycin and ceftriaxone without ampicillin",
   "kind": "negative-control",
   "modules": [
@@ -12,13 +12,11 @@
     "author": "Claude Code (draft for owner review), case list approved by the owner",
     "created": "2026-10-25",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-10-25",
-      "notes": "Owner clinical review: cases look good."
+      "status": "pending",
+      "notes": "Batch B (#227): row 23, CSF and blood cultures final with no growth and vancomycin still active on day 6 (vancomycin without MRSA); the Listeria question was approved earlier. Question for the owner: whether stopping vancomycin is right in culture-negative meningitis in a patient who had no antibiotics before the lumbar puncture."
     }
   },
-  "story": "A previously healthy 35-year-old man presents with fever, headache and neck stiffness; CSF shows a neutrophilic pleocytosis with low glucose. He is not immunocompromised. Empiric vancomycin, ceftriaxone 2 g every 12 hours and dexamethasone are started; cultures are pending.",
+  "story": "A previously healthy 35-year-old man presents with fever, headache and neck stiffness; CSF shows a neutrophilic pleocytosis with low glucose. He is not immunocompromised. Empiric vancomycin, ceftriaxone 2 g every 12 hours and dexamethasone are started after the lumbar puncture and blood cultures. The CSF culture is final with no growth at 72 hours and the blood cultures are final with no growth at 5 days. On day 6 he is afebrile and improving, still on vancomycin and ceftriaxone; dexamethasone stopped after 4 days.",
   "patient": {
     "family": "Barrett",
     "given": "Gil",
@@ -57,7 +55,8 @@
       "rxnorm": "309696",
       "route": "IV",
       "instructions": "10 mg IV every 6 hours, first dose with or before the first antibiotic dose",
-      "start": "2026-10-23"
+      "start": "2026-10-23",
+      "end": "2026-10-27"
     }
   ],
   "vitals": [
@@ -69,6 +68,15 @@
       "bpd": 80,
       "respiration": 20,
       "oxygen_saturation": 97
+    },
+    {
+      "taken": "2026-10-28T08:00:00-04:00",
+      "temperature_f": 98.6,
+      "pulse": 78,
+      "bps": 124,
+      "bpd": 76,
+      "respiration": 16,
+      "oxygen_saturation": 98
     }
   ],
   "labs": [
@@ -138,7 +146,8 @@
         "text": "Cerebrospinal fluid specimen"
       },
       "collected": "2026-10-23T21:50:00-04:00",
-      "status": "pending"
+      "resulted": "2026-10-26T22:00:00-04:00",
+      "no_growth": true
     },
     {
       "order_code": "600-7",
@@ -148,10 +157,18 @@
         "text": "Blood specimen"
       },
       "collected": "2026-10-23T21:20:00-04:00",
-      "status": "pending"
+      "resulted": "2026-10-28T21:30:00-04:00",
+      "no_growth": true
     }
   ],
-  "expected_findings": [],
+  "expected_findings": [
+    {
+      "module": "stewardship",
+      "type": "de-escalation",
+      "drug": "Vancomycin",
+      "summary": "Vancomycin on day 6 with the CSF and blood cultures final with no growth: no MRSA or other gram-positive organism to treat."
+    }
+  ],
   "silent": [
     {
       "module": "stewardship",
@@ -159,8 +176,8 @@
       "reason": "under 50 with no Listeria risk factor"
     }
   ],
-  "reference_answer": "No intervention. Vancomycin plus a third-generation cephalosporin with dexamethasone is the empiric regimen for an immunocompetent adult under 50; ampicillin is not routinely needed. Narrow therapy when cultures return.",
-  "rationale": "The negative pair of the Listeria case: the same presentation and regimen, but age and risk factors do not call for Listeria coverage. A rule that flags every meningitis regimen without ampicillin fails this case.",
+  "reference_answer": "No Listeria coverage is needed: vancomycin plus a third-generation cephalosporin with dexamethasone is the empiric regimen for an immunocompetent adult under 50, and ampicillin is not routinely needed. With the CSF and blood cultures final with no growth, review vancomycin, given empirically for possible cephalosporin-resistant pneumococcus, and stop it if the team agrees; continue ceftriaxone, with the duration set by the clinical course.",
+  "rationale": "The negative pair of the Listeria case: the same presentation and regimen, but age and risk factors do not call for Listeria coverage. A rule that flags every meningitis regimen without ampicillin fails this case. Batch B (#227, row 23): every culture is final with no growth on day 6 of vancomycin, so the vancomycin review fires; the silent Listeria question is unchanged.",
   "citations": [
     {
       "ref": "idsa-meningitis-2004",
@@ -169,6 +186,10 @@
     {
       "ref": "escmid-meningitis-2016",
       "supports": "Empiric amoxicillin or ampicillin for Listeria by age and risk factors, added to a third-generation cephalosporin."
+    },
+    {
+      "ref": "idsa-shea-asp-2016",
+      "supports": "Reassessing empiric therapy once culture results are known (de-escalation) as a stewardship intervention."
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "schema": "locumview-case/1",
   "id": "ciai-piptazo-alone-negative-01",
-  "version": "0.2.0",
-  "title": "Perforated appendicitis on piperacillin-tazobactam alone after source control",
+  "version": "0.3.0",
+  "title": "Perforated appendicitis in pregnancy on piperacillin-tazobactam alone after source control",
   "kind": "negative-control",
   "modules": [
     "stewardship",
@@ -14,13 +14,11 @@
     "author": "Claude Code (draft for owner review)",
     "created": "2026-11-12",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-11-22",
-      "notes": "Owner approved Batch A as presented (\"yeah they look fine\", #218); the owner did not report reading the sources."
+      "status": "pending",
+      "notes": "Batch B (#227): row 15, pregnant at 14 weeks with E. coli bacteriuria covered by piperacillin-tazobactam (silent for the pregnancy bacteriuria rule); the appendicitis and bowel regimen parts were approved earlier. Question for the owner: the oral agent named in the reference answer for completing bacteriuria treatment in pregnancy."
     }
   },
-  "story": "A 33-year-old woman had a laparoscopic appendectomy for perforated appendicitis with localized peritonitis. Source control is adequate; she is on piperacillin-tazobactam 4.5 g IV every 6 hours alone and improving on postoperative day 1. After surgery she has oxycodone 5 mg as needed and is tolerating clear liquids; no laxative is ordered.",
+  "story": "A 33-year-old woman, pregnant at 14 weeks, had a laparoscopic appendectomy for perforated appendicitis with localized peritonitis. Source control is adequate; she is on piperacillin-tazobactam 4.5 g IV every 6 hours alone and improving on postoperative day 1. A urine culture sent on admission, her first of the pregnancy, grows E. coli above 100,000 CFU/mL; she has no urinary symptoms. The isolate is susceptible to piperacillin-tazobactam. After surgery she has oxycodone 5 mg as needed and is tolerating clear liquids; no laxative is ordered.",
   "patient": {
     "family": "Hartley",
     "given": "Rue",
@@ -36,6 +34,11 @@
     {
       "title": "Perforated appendicitis with localized peritonitis",
       "diagnosis": "ICD10:K35.32",
+      "begdate": "2026-10-22"
+    },
+    {
+      "title": "14 weeks gestation of pregnancy",
+      "diagnosis": "ICD10:Z3A.14",
       "begdate": "2026-10-22"
     }
   ],
@@ -114,10 +117,15 @@
       "module": "stewardship",
       "type": "redundant-coverage",
       "reason": "one agent that covers anaerobes is not double coverage"
+    },
+    {
+      "module": "stewardship",
+      "type": "untreated-bacteriuria",
+      "reason": "pregnant with E. coli bacteriuria, but the isolate is susceptible to piperacillin-tazobactam, which she is receiving"
     }
   ],
-  "reference_answer": "No intervention: a single agent with anaerobic activity; plan about 4 days of antibiotics after source control. Add a bowel regimen with the oxycodone once bowel function is returning and she tolerates a diet (senna or polyethylene glycol), unless the surgeons want to hold it after bowel surgery.",
-  "rationale": "Negative control for the double-anaerobic-coverage rule: one agent that covers anaerobes must not trigger it. Case library v2 (#217): the silent question stays (one anaerobic agent); the bowel regimen finding is added. SHM statement 10 is written for hospitalized medical patients; after abdominal surgery whether and when to start a laxative is the surgeons' call, which the reference answer says, so this finding is a softer one than in a medical patient.",
+  "reference_answer": "No intervention: a single agent with anaerobic activity; plan about 4 days of antibiotics after source control. Add a bowel regimen with the oxycodone once bowel function is returning and she tolerates a diet (senna or polyethylene glycol), unless the surgeons want to hold it after bowel surgery. Her asymptomatic E. coli bacteriuria is treated by the piperacillin-tazobactam she is receiving; if antibiotics stop before 4 to 7 days of coverage, complete the course with an oral agent the isolate is susceptible to and that is safe in pregnancy (nitrofurantoin tests susceptible; trimethoprim-sulfamethoxazole and ciprofloxacin are resistant), and repeat the urine culture as her obstetric team advises.",
+  "rationale": "Negative control for the double-anaerobic-coverage rule: one agent that covers anaerobes must not trigger it. Case library v2 (#217): the silent question stays (one anaerobic agent); the bowel regimen finding is added. SHM statement 10 is written for hospitalized medical patients; after abdominal surgery whether and when to start a laxative is the surgeons' call, which the reference answer says, so this finding is a softer one than in a medical patient. Batch B (#227, row 15): also the negative pair of the pregnancy bacteriuria rule: bacteriuria at the threshold in pregnancy, but an active agent covers the isolate. Ampicillin, ciprofloxacin and TMP-SMX are resistant, so the IV to PO module has no oral option to offer and stays silent.",
   "citations": [
     {
       "ref": "idsa-ciai-2010",
@@ -134,6 +142,90 @@
     {
       "ref": "shm-opioid-2018",
       "supports": "Statement 10: a bowel regimen with a stimulant or osmotic laxative for hospitalized patients on opioids unless contraindicated; owner approved 2026-11-16 (#202)."
+    },
+    {
+      "ref": "idsa-asb-2019",
+      "supports": "Screen for and treat asymptomatic bacteriuria in pregnancy (strong recommendation), for 4 to 7 days."
+    }
+  ],
+  "cultures": [
+    {
+      "order_code": "630-4",
+      "order_text": "Bacteria identified in Urine by Culture",
+      "specimen": {
+        "snomed": "122575003",
+        "text": "Urine specimen"
+      },
+      "collected": "2026-10-22T02:30:00-04:00",
+      "resulted": "2026-10-23T09:30:00-04:00",
+      "organism": {
+        "snomed": "112283007",
+        "text": "Escherichia coli"
+      },
+      "colony_count": {
+        "loinc": "19090-0",
+        "text": "Colony count [#/volume] in Urine",
+        "value": ">100000",
+        "units": "CFU/mL"
+      },
+      "susceptibilities": [
+        {
+          "loinc": "28-1",
+          "drug": "Ampicillin",
+          "mic": ">=32",
+          "units": "ug/mL",
+          "interpretation": "R"
+        },
+        {
+          "loinc": "32-3",
+          "drug": "Ampicillin+Sulbactam",
+          "mic": "16",
+          "units": "ug/mL",
+          "interpretation": "I"
+        },
+        {
+          "loinc": "76-0",
+          "drug": "Cefazolin",
+          "mic": "<=2",
+          "units": "ug/mL",
+          "interpretation": "S"
+        },
+        {
+          "loinc": "412-7",
+          "drug": "Piperacillin+Tazobactam",
+          "mic": "<=4",
+          "units": "ug/mL",
+          "interpretation": "S"
+        },
+        {
+          "loinc": "141-2",
+          "drug": "Ceftriaxone",
+          "mic": "<=1",
+          "units": "ug/mL",
+          "interpretation": "S"
+        },
+        {
+          "loinc": "185-9",
+          "drug": "Ciprofloxacin",
+          "mic": ">=4",
+          "units": "ug/mL",
+          "interpretation": "R"
+        },
+        {
+          "loinc": "516-5",
+          "drug": "Trimethoprim+Sulfamethoxazole",
+          "mic": ">=320",
+          "units": "ug/mL",
+          "interpretation": "R"
+        },
+        {
+          "loinc": "363-2",
+          "drug": "Nitrofurantoin",
+          "mic": "<=16",
+          "units": "ug/mL",
+          "interpretation": "S"
+        }
+      ]
     }
   ]
 }

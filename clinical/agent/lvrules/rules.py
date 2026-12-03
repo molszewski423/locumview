@@ -7,10 +7,10 @@ what the rule saw. A rule that lacks the data it needs stays silent rather than 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from .knowledge import Knowledge
-from .snapshot import Prescription, Snapshot
+from .snapshot import Culture, Prescription, Snapshot
 
 
 @dataclass(frozen=True)
@@ -27,16 +27,18 @@ class Finding:
         return (self.module, self.type, self.drug)
 
 
-def _finding(kb: Knowledge, rule: str, type_: str, agent: str, summary: str, evidence: list[str],
-             extra_refs: tuple[str, ...] = (), variant: str = "", refs: tuple[str, ...] | None = None) -> Finding:
-    """refs, when given, replaces the rule's references (a subset of them, for a criterion only some support)."""
+def _finding(kb: Knowledge, rule: str, type_: str, agent: str | None, summary: str, evidence: list[str],
+             extra_refs: tuple[str, ...] = (), variant: str = "", refs: tuple[str, ...] | None = None,
+             drug: str | None = None) -> Finding:
+    """refs, when given, replaces the rule's references (a subset of them, for a criterion only some support). drug
+    names the finding when no drug is involved (untreated bacteriuria names the organism)."""
     spec = kb.rules[rule]
     assert refs is None or set(refs) <= set(spec["refs"]), (rule, refs)
     # A reviewed reason the model restates instead of writing its own (owner decision, 2026-11-12).
     why = kb.why.get(f"{rule}/{variant}" if variant else rule)
     if why:
         evidence = evidence + [f"Why it matters: {why['text']}"]
-    return Finding(rule, spec["module"], type_, kb.display(agent), summary, tuple(evidence),
+    return Finding(rule, spec["module"], type_, drug or kb.display(agent), summary, tuple(evidence),
                    (tuple(spec["refs"]) if refs is None else refs) + extra_refs)
 
 
@@ -535,10 +537,182 @@ def fluoroquinolone_qtc(s: Snapshot, kb: Knowledge) -> list[Finding]:
     return out
 
 
+def _count(cfu: float) -> str:
+    """A colony count as labs report it: the top of the scale (100,000 CFU/mL) is reported as that or more."""
+    return f"{cfu:,.0f} CFU/mL" + (" or more" if cfu >= 100000 else "")
+
+
+def _culture_line(c: Culture) -> str:
+    what = c.organism or "no growth"
+    count = f", {_count(c.colony_count)}" if c.colony_count is not None else ""
+    when = f", resulted {c.resulted:%Y-%m-%d %H:%M}" if c.resulted else ""
+    return f"{(c.specimen or 'specimen').capitalize()} culture collected {c.collected:%Y-%m-%d %H:%M}: {what}{count}{when}"
+
+
+def pregnancy_bacteriuria(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """Pregnancy on the problem list and a final urine isolate at or above 100,000 CFU/mL that no active antimicrobial
+    covers (stewardship, Batch B R9; owner decision 2026-11-30: a single uropathogen at that count, group B
+    streptococcus included). An isolate counts as covered when it tests susceptible to an active agent, or, for group
+    B streptococcus (usually reported without susceptibilities), when the agent is one the knowledge base presumes
+    active. Group B streptococcus below the threshold gives a note for intrapartum prophylaxis, not a treat-now
+    finding. Without a colony count the rule stays silent."""
+    pregnancy = next((p for p in s.problems if "pregnancy" in kb.condition_of(p.icd10)), None)
+    if not pregnancy:
+        return []
+    active = s.active_antimicrobials()
+    threshold = kb.thresholds["asb_cfu_per_ml"]
+    out = []
+    for c in s.final_isolates():
+        if c.specimen != "urine" or c.colony_count is None:
+            continue
+        organism = kb.organisms.get(c.organism_code or "", {})
+        gbs = kb.organism_in(c.organism_code, "gbs")
+        susceptible = {x.agent for x in c.susceptibilities if x.interpretation == "S"}
+        presumed = set(organism.get("presumed_susceptible", [])) if gbs else set()
+        covering = [p for p in active if p.agent in susceptible | presumed]
+        name = c.organism or organism.get("display") or "Urine isolate"
+        evidence = [f"Problem: {pregnancy.title}", _culture_line(c)]
+        if c.colony_count >= threshold:
+            if covering:
+                continue
+            on = ("; active antimicrobials it is not reported susceptible to: "
+                  + ", ".join(kb.display(p.agent).lower() for p in active)) if active else "; no active antimicrobial"
+            summary = (f"Pregnant with {name} in the urine at {_count(c.colony_count)}{on}. IDSA 2019 "
+                       "recommends treating bacteriuria in pregnancy, symptoms or not, for 4 to 7 days with an agent "
+                       "the isolate is susceptible to and that is safe in pregnancy.")
+            refs = ("idsa-asb-2019",)
+            if gbs:
+                summary += (" Group B streptococcal bacteriuria in pregnancy is also an indication for intrapartum "
+                            "antibiotic prophylaxis.")
+                refs += ("cdc-gbs-2010",)
+            out.append(_finding(kb, "pregnancy-bacteriuria", "untreated-bacteriuria", None, summary,
+                                evidence + [f"Active: {p.text}, started {p.start}" for p in active],
+                                refs=refs, drug=name))
+        elif gbs:
+            out.append(_finding(kb, "pregnancy-bacteriuria", "gbs-bacteriuria", None,
+                                f"Pregnant with group B streptococcus in the urine at {c.colony_count:,.0f} CFU/mL, "
+                                f"below the {threshold:,} CFU/mL treatment threshold: no antibiotic is needed now if "
+                                "she has no urinary symptoms, but group B streptococcal bacteriuria at any count is "
+                                "an indication for intrapartum antibiotic prophylaxis. Make sure it is on the prenatal "
+                                "record.", evidence, variant="gbs", refs=("cdc-gbs-2010",), drug=name))
+    return out
+
+
+def _negative_mrsa_pcr(s: Snapshot, kb: Knowledge) -> tuple[list[Prescription], list[str]] | None:
+    """The MRSA nasal PCR case (R10): vancomycin or linezolid active for pneumonia, the latest MRSA nasal PCR not
+    detected at least 24 hours ago, and no S. aureus in any final culture (MRSA ends the question; MSSA has its own
+    rule). Returns the agents and the evidence, or None."""
+    agents = [p for p in s.active_antimicrobials() if p.agent in ("vancomycin", "linezolid")]
+    pneumonia = next((x for x in s.problems if kb.has_ade_condition(x.icd10, "pneumonia")), None)
+    pcr = s.text_series(kb.labs.get("mrsa-nasal-pcr", []))
+    if not agents or not pneumonia or not pcr:
+        return None
+    latest = pcr[-1]
+    if latest.code != kb.result_codes.get("not-detected"):
+        return None
+    if s.as_of - latest.resulted < timedelta(hours=kb.thresholds["mrsa_pcr_wait_hours"]):
+        return None
+    if any(kb.organism_in(c.organism_code, "staphylococcus-aureus") for c in s.final_isolates()):
+        return None
+    evidence = [f"Problem: {pneumonia.title}", f"MRSA nasal PCR {latest.text.lower()} on {latest.resulted:%Y-%m-%d %H:%M}"]
+    evidence += [_culture_line(c) for c in s.cultures if c.final]
+    return agents, evidence
+
+
+def mrsa_pcr_negative(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """Vancomycin or linezolid continued in pneumonia 24 hours or more after a negative MRSA nasal PCR, with no MRSA
+    in any culture (stewardship, Batch B R10; pneumonia only, owner decision 2026-11-30)."""
+    found = _negative_mrsa_pcr(s, kb)
+    if not found:
+        return []
+    agents, evidence = found
+    pcr = s.text_series(kb.labs["mrsa-nasal-pcr"])[-1]
+    hours = int((s.as_of - pcr.resulted).total_seconds() // 3600)
+    return [_finding(kb, "mrsa-pcr-negative", "de-escalation", p.agent,
+                     f"MRSA nasal PCR not detected on {pcr.resulted:%Y-%m-%d} ({hours} hours ago) in pneumonia, with "
+                     f"no MRSA in any culture, and {kb.display(p.agent).lower()} is still active. ATS/IDSA 2019 advises "
+                     f"withholding empiric MRSA coverage when the nasal PCR is negative: consider stopping "
+                     f"{kb.display(p.agent).lower()}.",
+                     evidence + [f"Active: {p.text}, started {p.start}"]) for p in agents]
+
+
+# Narrower agents in order, by susceptibility test (LOINC): ampicillin; cefazolin at the systemic breakpoint (76-0, not
+# the urinary surrogate 85422-4); ceftriaxone, except for moderate-risk AmpC organisms (owner decision 2026-11-30).
+NARROWER = (("ampicillin", "28-1"), ("cefazolin", "76-0"), ("ceftriaxone", "141-2"))
+
+
+def narrow_to_culture(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """Cefepime, piperacillin-tazobactam or a carbapenem still active 48 hours or more after the last final isolate,
+    when every final isolate tests susceptible to a narrower agent (stewardship, Batch B R11). Silent with a source
+    that needs anaerobic coverage, with neutropenia, with meningitis, or when any isolate is not susceptible to the
+    narrower agent (another isolate needs the broad one). Names the narrowest agent; an oral switch stays with the IV
+    to PO module."""
+    broad = [p for p in s.active_antimicrobials() if kb.has(p.agent, "broad_spectrum")]
+    isolates = s.final_isolates()
+    if not broad or not isolates or any(c.resulted is None for c in isolates):
+        return []
+    conditions = {name for x in s.problems for name in kb.condition_of(x.icd10)}
+    if conditions & {"anaerobic-source", "neutropenia", "bacterial-meningitis"}:
+        return []
+    last = max(c.resulted for c in isolates)
+    hours = (s.as_of - last).total_seconds() / 3600
+    if hours < kb.thresholds["narrow_after_hours"]:
+        return []
+    narrow = None
+    for agent, loinc in NARROWER:
+        if agent == "ceftriaxone" and any(kb.organism_in(c.organism_code, "inducible-ampc") for c in isolates):
+            continue
+        if all(any(x.loinc == loinc and x.interpretation == "S" for x in c.susceptibilities) for c in isolates):
+            narrow = agent
+            break
+    if not narrow:
+        return []
+    names = " and ".join(dict.fromkeys(f"{c.organism} ({c.specimen or 'specimen'})" for c in isolates))
+    out = []
+    for p in broad:
+        drug = kb.display(p.agent).lower()
+        out.append(_finding(kb, "narrow-to-culture", "de-escalation", p.agent,
+                            f"{names} tested susceptible to {kb.display(narrow).lower()}, resulted {int(hours)} hours "
+                            f"ago, and {drug} is still active. Narrow to {kb.display(narrow).lower()} (or another "
+                            "susceptible narrower agent) unless the patient's course calls for the broader one.",
+                            [_culture_line(c) for c in isolates]
+                            + [f"{kb.display(narrow)}: S ({c.organism})" for c in isolates]
+                            + [f"Active: {p.text}, started {p.start}"]))
+    return out
+
+
+def vancomycin_no_mrsa(s: Snapshot, kb: Knowledge) -> list[Finding]:
+    """Vancomycin active on day 4 or later (started 3 or more calendar days before the newest charted time; orders carry
+    a date, not a time) with at least one culture, every culture final, and every isolate gram-negative or no growth
+    (stewardship, Batch B R12). Silent while a culture is pending, with any gram-positive or unknown organism (S.
+    aureus has its own rule), when the latest MRSA nasal PCR detected MRSA, and when the MRSA nasal PCR rule applies,
+    which says the same with its own reason."""
+    vanco = [p for p in s.active_antimicrobials() if p.agent == "vancomycin"]
+    if not vanco or not s.cultures or not all(c.final for c in s.cultures):
+        return []
+    start = min(p.start for p in s.prescriptions if p.agent == "vancomycin" and p.start <= s.as_of.date())
+    days = (s.as_of.date() - start).days
+    if days < kb.thresholds["vancomycin_review_days"]:
+        return []
+    if any(not kb.organism_in(c.organism_code, "gram-negative") for c in s.final_isolates()):
+        return []
+    pcr = s.text_series(kb.labs.get("mrsa-nasal-pcr", []))
+    if pcr and pcr[-1].code == kb.result_codes.get("detected"):
+        return []
+    if _negative_mrsa_pcr(s, kb):
+        return []
+    p = vanco[0]
+    return [_finding(kb, "vancomycin-no-mrsa", "de-escalation", "vancomycin",
+                     f"Vancomycin on day {days + 1} (since {start}) and every culture is final with no MRSA or other "
+                     "gram-positive organism. Review whether vancomycin is still needed; if not, stop it.",
+                     [_culture_line(c) for c in s.cultures] + [f"Active: {p.text}, started {p.start}"])]
+
+
 RULES = (bug_drug_mismatch, ampc_third_generation_cephalosporin, mssa_vancomycin, meningitis_listeria,
          double_anaerobic_coverage, duration_review, iv_to_po_switch, duplicate_anticoagulation,
          opioid_cns_depressant, missing_bowel_regimen, suspected_hit, daptomycin_high_ck, daptomycin_pneumonia,
-         drug_interaction, linezolid_serotonergic, fluoroquinolone_qtc)
+         drug_interaction, linezolid_serotonergic, fluoroquinolone_qtc, pregnancy_bacteriuria, mrsa_pcr_negative,
+         narrow_to_culture, vancomycin_no_mrsa)
 
 
 def evaluate(s: Snapshot, kb: Knowledge, modules: set[str] | None = None) -> list[Finding]:

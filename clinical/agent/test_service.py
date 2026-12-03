@@ -29,8 +29,8 @@ class ServiceTests(unittest.TestCase):
         reply = self.post({"resources": fixture("uti-esbl-mismatch-01")})
         self.assertEqual(reply.status_code, 200)
         body = reply.json()
-        self.assertEqual(body["as_of"], "2026-10-22T09:40:00-04:00")
-        (finding,) = body["findings"]
+        self.assertEqual(body["as_of"], "2026-10-23T08:00:00-04:00")
+        (finding,) = [f for f in body["findings"] if f["type"] == "bug-drug-mismatch"]
         self.assertEqual((finding["module"], finding["type"], finding["drug"]),
                          ("stewardship", "bug-drug-mismatch", "Ceftriaxone"))
         self.assertTrue(finding["evidence"])
@@ -90,7 +90,7 @@ class ServiceTests(unittest.TestCase):
             create_app(Knowledge.load(), CITATIONS, "Mars/Olympus_Mons")
 
     def test_health_reports_the_knowledge_version(self):
-        self.assertEqual(self.client.get("/healthz").json(), {"status": "ok", "knowledge_version": "0.15.0"})
+        self.assertEqual(self.client.get("/healthz").json(), {"status": "ok", "knowledge_version": "0.16.0"})
 
     def test_no_api_documentation_is_served(self):
         for path in ("/docs", "/redoc", "/openapi.json"):

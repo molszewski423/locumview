@@ -1,12 +1,12 @@
 {
   "_note": "Knowledge base for the Phase 9 lite rules (plan M4). Versioned with the rules: raise version on every change. Every rule names the references in clinical/scenarios/citations.json it rests on. Codes: RxNorm (prescribed products), LOINC (susceptibility results), SNOMED CT (organisms, specimens), ICD-10-CM (problems). Group inducible-ampc holds IDSA 2026's moderate-risk AmpC organisms (Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii, Hafnia alvei) by SNOMED CT code; 62592009 is one concept that also carries the former name Enterobacter aerogenes. IDSA's low-risk Serratia, Morganella and Providencia are deliberately not in it.",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "agents": {
     "amoxicillin": {"display": "Amoxicillin"},
     "ampicillin": {"display": "Ampicillin", "covers_listeria": true},
     "ampicillin-sulbactam": {"display": "Ampicillin-sulbactam", "anaerobic": true},
     "cefazolin": {"display": "Cefazolin", "antistaphylococcal_beta_lactam": true},
-    "cefepime": {"display": "Cefepime"},
+    "cefepime": {"display": "Cefepime", "broad_spectrum": true},
     "cefpodoxime": {"display": "Cefpodoxime"},
     "ceftriaxone": {"display": "Ceftriaxone", "third_generation_cephalosporin": true},
     "cefotaxime": {"display": "Cefotaxime", "third_generation_cephalosporin": true},
@@ -14,16 +14,16 @@
     "cephalexin": {"display": "Cephalexin"},
     "ciprofloxacin": {"display": "Ciprofloxacin", "oral_bioequivalent": true, "qt_label": "fda-ciprofloxacin-label"},
     "daptomycin": {"display": "Daptomycin"},
-    "ertapenem": {"display": "Ertapenem", "anaerobic": true},
+    "ertapenem": {"display": "Ertapenem", "anaerobic": true, "broad_spectrum": true},
     "fluconazole": {"display": "Fluconazole", "oral_bioequivalent": true},
     "levofloxacin": {"display": "Levofloxacin", "oral_bioequivalent": true, "qt_label": "fda-levofloxacin-label"},
     "linezolid": {"display": "Linezolid", "oral_bioequivalent": true, "serotonergic_interaction": true},
-    "meropenem": {"display": "Meropenem", "anaerobic": true, "covers_listeria": true},
+    "meropenem": {"display": "Meropenem", "anaerobic": true, "covers_listeria": true, "broad_spectrum": true},
     "metronidazole": {"display": "Metronidazole", "anaerobic": true, "anaerobic_only": true, "oral_bioequivalent": true},
     "nafcillin": {"display": "Nafcillin", "antistaphylococcal_beta_lactam": true},
     "oxacillin": {"display": "Oxacillin", "antistaphylococcal_beta_lactam": true},
     "penicillin-g": {"display": "Penicillin G", "covers_listeria": true},
-    "piperacillin-tazobactam": {"display": "Piperacillin-tazobactam", "anaerobic": true},
+    "piperacillin-tazobactam": {"display": "Piperacillin-tazobactam", "anaerobic": true, "broad_spectrum": true},
     "trimethoprim-sulfamethoxazole": {"display": "Trimethoprim-sulfamethoxazole", "oral_bioequivalent": true},
     "vancomycin": {"display": "Vancomycin"}
   },
@@ -78,7 +78,13 @@
     "_note": "Laboratory results the medication-safety rules read, by LOINC code (Batch B, #224).",
     "platelets": ["777-3", "26515-7"],
     "creatine-kinase": ["2157-6"],
-    "qtc": ["8636-3"]
+    "qtc": ["8636-3"],
+    "mrsa-nasal-pcr": ["90001-9"]
+  },
+  "result_codes": {
+    "_note": "SNOMED CT answers of coded lab results (the loader sends them as CWE; FHIR returns \"<code> (<text>)\").",
+    "not-detected": "260415000",
+    "detected": "260373001"
   },
   "interactions": {
     "_note": "Drug pairs from the labels, one row each (case library v2: a new pair is a row with its source, not new code). 'drug' is the restricted drug the finding names; 'with' the drug that restricts it. Text is the label's own advice (Paxlovid Table 2 and Eliquis 2.6/7.1, read 2026-11-30).",
@@ -186,13 +192,20 @@
     "496-0": {"agent": "tetracycline"}
   },
   "organisms": {
-    "112283007": {"display": "Escherichia coli", "groups": []},
-    "414102007": {"display": "Enterobacter cloacae complex", "groups": ["inducible-ampc"]},
-    "62592009": {"display": "Klebsiella aerogenes", "groups": ["inducible-ampc"]},
-    "6265002": {"display": "Citrobacter freundii", "groups": ["inducible-ampc"]},
-    "782522004": {"display": "Citrobacter freundii complex", "groups": ["inducible-ampc"]},
-    "76694001": {"display": "Hafnia alvei", "groups": ["inducible-ampc"]},
-    "417943000": {"display": "Methicillin susceptible Staphylococcus aureus", "groups": ["staphylococcus-aureus"]}
+    "112283007": {"display": "Escherichia coli", "groups": ["gram-negative"]},
+    "56415008": {"display": "Klebsiella pneumoniae", "groups": ["gram-negative"]},
+    "73457008": {"display": "Proteus mirabilis", "groups": ["gram-negative"]},
+    "414102007": {"display": "Enterobacter cloacae complex", "groups": ["inducible-ampc", "gram-negative"]},
+    "62592009": {"display": "Klebsiella aerogenes", "groups": ["inducible-ampc", "gram-negative"]},
+    "6265002": {"display": "Citrobacter freundii", "groups": ["inducible-ampc", "gram-negative"]},
+    "782522004": {"display": "Citrobacter freundii complex", "groups": ["inducible-ampc", "gram-negative"]},
+    "76694001": {"display": "Hafnia alvei", "groups": ["inducible-ampc", "gram-negative"]},
+    "417943000": {"display": "Methicillin susceptible Staphylococcus aureus", "groups": ["staphylococcus-aureus", "gram-positive"]},
+    "115329001": {"display": "Methicillin resistant Staphylococcus aureus", "groups": ["staphylococcus-aureus", "mrsa", "gram-positive"]},
+    "78065002": {"display": "Enterococcus faecalis", "groups": ["gram-positive"]},
+    "43492007": {"display": "Streptococcus agalactiae (group B streptococcus)", "groups": ["gbs", "gram-positive"],
+      "presumed_susceptible": ["penicillin-g", "ampicillin", "amoxicillin", "cefazolin", "cephalexin"],
+      "_presumed_note": "Agents counted as active for group B streptococcus without a susceptibility result (pregnancy bacteriuria rule; owner review pending)."}
   },
   "specimens": {
     "119297000": "blood",
@@ -204,7 +217,10 @@
     "cellulitis": {"icd10_prefixes": ["L03"], "recommended_days": 5, "review_after_days": 7, "refs": ["idsa-ssti-2014"]},
     "community-acquired-pneumonia": {"icd10_prefixes": ["J18"], "review_after_days": 4, "duration_text": "ATS 2025 suggests fewer than 5 days (at least 3) once clinically stable in nonsevere pneumonia, and 5 days or more in severe pneumonia", "refs": ["ats-idsa-cap-2019"], "duration_refs": ["ats-cap-2025"]},
     "cystitis": {"display": "cystitis", "icd10_prefixes": ["N30"]},
-    "pyelonephritis": {"display": "pyelonephritis", "icd10_prefixes": ["N10"], "refs": ["idsa-cuti-2025-ivpo"], "complicated_uti": true}
+    "pyelonephritis": {"display": "pyelonephritis", "icd10_prefixes": ["N10"], "refs": ["idsa-cuti-2025-ivpo"], "complicated_uti": true},
+    "pregnancy": {"display": "pregnancy", "icd10_prefixes": ["Z33.1", "Z34", "Z3A", "O09", "O21", "O23"]},
+    "anaerobic-source": {"display": "a source that needs anaerobic coverage", "icd10_prefixes": ["K35", "K57", "K61", "K63.0", "K65", "K75.0", "K81", "K83.0", "J69.0", "J85", "J86", "G06", "E08.621", "E09.621", "E10.621", "E11.621", "E13.621"]},
+    "neutropenia": {"display": "neutropenia", "icd10_prefixes": ["D70"]}
   },
   "listeria_risk_factors": {
     "_comment": "Chart problems that call for empiric Listeria coverage in suspected bacterial meningitis at any adult age (owner decision 2026-11-12): the groups ESCMID 2016 names (immunosuppressive drugs, diabetes, cancer, other immunocompromising conditions). WHO-only factors (pregnancy, end-stage kidney disease, cirrhosis, alcohol use disorder) are not triggers; who marks the groups WHO 2025 also lists.",
@@ -222,7 +238,11 @@
     "listeria_age": 50, "listeria_age_who": 60,
     "hit_fall_fraction": 0.5, "hit_onset_days": [5, 10],
     "daptomycin_ck": 1000, "daptomycin_ck_without_symptoms": 2000,
-    "qtc_ms": 500, "qtc_rise_ms": 60
+    "qtc_ms": 500, "qtc_rise_ms": 60,
+    "asb_cfu_per_ml": 100000,
+    "mrsa_pcr_wait_hours": 24,
+    "narrow_after_hours": 48,
+    "vancomycin_review_days": 3
   },
   "why": {
     "_note": "One fixed line per rule (and variant) that the finding's data carries as 'Why it matters', so the model restates a reviewed reason instead of writing its own; 'key' is the term try_explanations.py checks the explanation keeps (owner decision, 2026-11-12).",
@@ -243,7 +263,12 @@
     "daptomycin-pneumonia": {"text": "daptomycin is not indicated for pneumonia; in community-acquired pneumonia trials it lacked therapeutic effectiveness", "key": "pneumonia"},
     "drug-interaction": {"text": "the label of one of the drugs restricts this combination", "key": "label"},
     "linezolid-serotonergic": {"text": "the linezolid label reports serotonin syndrome, including fatal cases, when it is given with serotonergic drugs", "key": "serotonin"},
-    "fluoroquinolone-qtc": {"text": "fluoroquinolones prolong the QT interval and can cause torsade de pointes; their labels say to avoid them with known QT prolongation", "key": "QT"}
+    "fluoroquinolone-qtc": {"text": "fluoroquinolones prolong the QT interval and can cause torsade de pointes; their labels say to avoid them with known QT prolongation", "key": "QT"},
+    "pregnancy-bacteriuria": {"text": "IDSA 2019 recommends screening for and treating asymptomatic bacteriuria in pregnant women", "key": "pregnan"},
+    "pregnancy-bacteriuria/gbs": {"text": "group B streptococcal bacteriuria at any count during pregnancy is an indication for intrapartum antibiotic prophylaxis; below the treatment threshold it needs no antibiotic now if she has no symptoms", "key": "intrapartum"},
+    "mrsa-pcr-negative": {"text": "ATS/IDSA 2019 advises withholding empiric MRSA therapy for pneumonia when a rapid MRSA nasal PCR is negative", "key": "nasal"},
+    "narrow-to-culture": {"text": "once the culture shows a narrower agent will work, continuing the broad-spectrum agent adds resistance pressure and adverse effects without benefit", "key": "resistance pressure"},
+    "vancomycin-no-mrsa": {"text": "empiric vancomycin is reassessed once cultures are final; with no MRSA or other gram-positive organism to treat, continuing it adds adverse effects without benefit", "key": "gram-positive"}
   },
   "rules": {
     "bug-drug-mismatch": {"module": "stewardship", "refs": ["clsi-m100", "idsa-shea-asp-2016"]},
@@ -261,6 +286,10 @@
     "daptomycin-pneumonia": {"module": "stewardship", "refs": ["fda-daptomycin-label", "ats-idsa-cap-2019"]},
     "drug-interaction": {"module": "ade", "refs": ["fda-paxlovid-label", "fda-apixaban-label", "fda-rivaroxaban-label", "fda-warfarin-label", "fda-tmp-smx-label", "fda-fluconazole-label", "fda-metronidazole-label"]},
     "linezolid-serotonergic": {"module": "ade", "refs": ["fda-linezolid-label"]},
-    "fluoroquinolone-qtc": {"module": "ade", "refs": ["fda-levofloxacin-label", "fda-ciprofloxacin-label", "aha-torsade-2010"]}
+    "fluoroquinolone-qtc": {"module": "ade", "refs": ["fda-levofloxacin-label", "fda-ciprofloxacin-label", "aha-torsade-2010"]},
+    "pregnancy-bacteriuria": {"module": "stewardship", "refs": ["idsa-asb-2019", "cdc-gbs-2010"]},
+    "mrsa-pcr-negative": {"module": "stewardship", "refs": ["ats-idsa-cap-2019", "idsa-shea-asp-2016"]},
+    "narrow-to-culture": {"module": "stewardship", "refs": ["idsa-shea-asp-2016", "clsi-m100"]},
+    "vancomycin-no-mrsa": {"module": "stewardship", "refs": ["idsa-shea-asp-2016"]}
   }
 }

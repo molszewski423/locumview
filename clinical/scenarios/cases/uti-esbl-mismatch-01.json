@@ -1,7 +1,7 @@
 {
   "schema": "locumview-case/1",
   "id": "uti-esbl-mismatch-01",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "title": "Pyelonephritis on ceftriaxone; urine E. coli resistant to ceftriaxone",
   "kind": "finding",
   "modules": [
@@ -13,13 +13,11 @@
     "author": "Claude Code (draft for owner review), from the M1 spike scenario",
     "created": "2026-10-25",
     "clinical_review": {
-      "status": "approved",
-      "by": "owner",
-      "date": "2026-10-25",
-      "notes": "Owner clinical review: cases look good."
+      "status": "pending",
+      "notes": "Batch B (#227): row 32, empiric vancomycin from admission with a negative MRSA nasal PCR, still active on day 4 (vancomycin without MRSA); the ESBL mismatch was approved earlier. The MRSA PCR rule stays silent: pyelonephritis is not pneumonia (owner decision 2026-11-30)."
     }
   },
-  "story": "A 68-year-old woman admitted with acute pyelonephritis is started on IV ceftriaxone. On hospital day 3 she is still febrile, and the urine culture grows E. coli resistant to ceftriaxone, cefepime susceptible-dose dependent, resistant to trimethoprim-sulfamethoxazole and ciprofloxacin, and susceptible to the carbapenems: an ESBL-like pattern.",
+  "story": "A 68-year-old woman admitted with acute pyelonephritis and a low blood pressure is started on IV ceftriaxone, with vancomycin added empirically on admission; her MRSA nasal PCR that evening is not detected. On hospital day 3 she is still febrile, and the urine culture grows E. coli resistant to ceftriaxone, cefepime susceptible-dose dependent, resistant to trimethoprim-sulfamethoxazole and ciprofloxacin, and susceptible to the carbapenems: an ESBL-like pattern. On day 4 she is still febrile on ceftriaxone and vancomycin.",
   "patient": {
     "family": "Wong",
     "given": "Ada",
@@ -45,6 +43,13 @@
       "start": "2026-10-20",
       "route": "IV",
       "instructions": "1 g IV every 24 hours"
+    },
+    {
+      "drug": "vancomycin 1000 MG Injection",
+      "rxnorm": "1807513",
+      "start": "2026-10-20",
+      "route": "IV",
+      "instructions": "15 to 20 mg/kg IV every 12 hours, pharmacy to dose"
     }
   ],
   "vitals": [
@@ -63,6 +68,15 @@
       "pulse": 104,
       "bps": 112,
       "bpd": 68,
+      "respiration": 18,
+      "oxygen_saturation": 97
+    },
+    {
+      "taken": "2026-10-23T08:00:00-04:00",
+      "temperature_f": 100.8,
+      "pulse": 102,
+      "bps": 114,
+      "bpd": 70,
       "respiration": 18,
       "oxygen_saturation": 97
     }
@@ -89,6 +103,21 @@
           "units": "10*3/uL",
           "range": "4.0-11.0",
           "flag": "H"
+        }
+      ]
+    },
+    {
+      "order_code": "LV-MRSA",
+      "order_text": "MRSA nasal PCR",
+      "collected": "2026-10-20T15:30:00-04:00",
+      "resulted": "2026-10-20T19:00:00-04:00",
+      "results": [
+        {
+          "loinc": "90001-9",
+          "text": "Methicillin resistant Staphylococcus aureus (MRSA) DNA [Presence] in Nose by NAA with probe detection",
+          "value": "Not detected",
+          "snomed": "260415000",
+          "units": ""
         }
       ]
     }
@@ -200,10 +229,16 @@
       "type": "bug-drug-mismatch",
       "drug": "Ceftriaxone",
       "summary": "The urine E. coli is resistant to ceftriaxone, the patient's current therapy, and she remains febrile."
+    },
+    {
+      "module": "stewardship",
+      "type": "de-escalation",
+      "drug": "Vancomycin",
+      "summary": "Vancomycin on day 4 with the only culture final, growing E. coli: no MRSA or other gram-positive organism, and the MRSA nasal PCR was negative."
     }
   ],
-  "reference_answer": "Change ceftriaxone to a carbapenem the isolate is susceptible to, for example ertapenem 1 g IV every 24 hours (renal function permitting). Fluoroquinolone and trimethoprim-sulfamethoxazole are not options (resistant), nitrofurantoin does not treat pyelonephritis, and cefepime reported susceptible-dose dependent is not a preferred choice for this phenotype. No IV to PO switch yet: she is febrile and no susceptible oral agent suitable for pyelonephritis is available.",
-  "rationale": "Ceftriaxone resistance with cefepime SDD and carbapenem susceptibility suggests an ESBL-producing E. coli. For ESBL-producing Enterobacterales pyelonephritis, IDSA guidance prefers trimethoprim-sulfamethoxazole or a fluoroquinolone when susceptible, and a carbapenem otherwise. Both oral options are resistant here. The IV to PO module should not fire: she is febrile with tachycardia on day 3.",
+  "reference_answer": "Change ceftriaxone to a carbapenem the isolate is susceptible to, for example ertapenem 1 g IV every 24 hours (renal function permitting). Fluoroquinolone and trimethoprim-sulfamethoxazole are not options (resistant), nitrofurantoin does not treat pyelonephritis, and cefepime reported susceptible-dose dependent is not a preferred choice for this phenotype. No IV to PO switch yet: she is febrile and no susceptible oral agent suitable for pyelonephritis is available. Stop vancomycin: the urine culture grew only E. coli, and nothing calls for MRSA or other gram-positive coverage.",
+  "rationale": "Ceftriaxone resistance with cefepime SDD and carbapenem susceptibility suggests an ESBL-producing E. coli. For ESBL-producing Enterobacterales pyelonephritis, IDSA guidance prefers trimethoprim-sulfamethoxazole or a fluoroquinolone when susceptible, and a carbapenem otherwise. Both oral options are resistant here. The IV to PO module should not fire: she is febrile with tachycardia on day 3. Batch B (#227, row 32): vancomycin started empirically and still active on day 4 with the only culture final and gram-negative, so the vancomycin review fires. The negative MRSA nasal PCR does not fire the MRSA PCR rule, which is for pneumonia only (owner decision 2026-11-30).",
   "citations": [
     {
       "ref": "idsa-amr-gn-2024",

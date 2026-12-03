@@ -73,7 +73,8 @@ class KnowledgeTests(unittest.TestCase):
     def test_every_product_and_test_names_a_known_agent_where_a_rule_needs_it(self):
         self.assertEqual(set(KB.products.values()) - set(KB.agents), set())
         rule_flags = ("anaerobic", "anaerobic_only", "covers_listeria", "third_generation_cephalosporin",
-                      "antistaphylococcal_beta_lactam", "oral_bioequivalent", "qt_label", "serotonergic_interaction")
+                      "antistaphylococcal_beta_lactam", "oral_bioequivalent", "qt_label", "serotonergic_interaction",
+                      "broad_spectrum")
         for name, agent in KB.agents.items():
             self.assertTrue(set(agent) <= {"display", *rule_flags}, name)
 
@@ -194,7 +195,7 @@ class RuleBoundaryTests(unittest.TestCase):
     def test_mismatch_ignores_a_stopped_drug(self):
         c = case("uti-esbl-mismatch-01")
         c["prescriptions"][0]["end"] = "2026-10-21"
-        self.assertEqual(keys(c), [])
+        self.assertNotIn(("stewardship", "bug-drug-mismatch", "Ceftriaxone"), keys(c))   # vancomycin's review stays
 
     def test_mismatch_ignores_a_pending_culture(self):
         c = case("uti-esbl-mismatch-01")
@@ -369,7 +370,7 @@ class RuleBoundaryTests(unittest.TestCase):
 
     def test_as_of_is_the_newest_charted_time(self):
         s = from_case(case("uti-esbl-mismatch-01"), KB)
-        self.assertEqual(s.as_of.isoformat(), "2026-10-22T09:40:00-04:00")
+        self.assertEqual(s.as_of.isoformat(), "2026-10-23T08:00:00-04:00")
 
 
 class DuplicateAnticoagulationTests(unittest.TestCase):
@@ -780,6 +781,282 @@ class FluoroquinoloneQtcTests(unittest.TestCase):
         self.assertEqual(self.found(c), [])
 
 
+def by_rule(c, rule):
+    return [f for f in evaluate(from_case(c, KB), KB) if f.rule == rule]
+
+
+AMPICILLIN = {"drug": "ampicillin 1000 MG Injection", "rxnorm": "1721476", "route": "IV", "start": "2026-10-22",
+              "instructions": "1 g IV every 6 hours"}
+GBS = {"snomed": "43492007", "text": "Streptococcus agalactiae (group B streptococcus)"}
+
+
+class PregnancyBacteriuriaTests(unittest.TestCase):
+    """Stewardship, Batch B R9 (#227): pregnancy with a urine isolate at 100,000 CFU/mL or more that no active agent
+    covers. Rue Hartley (row 15) is the negative pair: piperacillin-tazobactam covers her E. coli."""
+    BASE = "ciai-piptazo-alone-negative-01"
+
+    def test_a_covered_isolate_is_silent(self):
+        self.assertEqual(by_rule(case(self.BASE), "pregnancy-bacteriuria"), [])
+
+    def test_with_no_active_antibiotic_it_fires_and_names_the_organism(self):
+        c = case(self.BASE)
+        c["prescriptions"][0]["end"] = "2026-10-23"
+        (f,) = by_rule(c, "pregnancy-bacteriuria")
+        self.assertEqual(f.key(), ("stewardship", "untreated-bacteriuria", "Escherichia coli"))
+        self.assertIn("100,000 CFU/mL or more; no active antimicrobial", f.summary)
+        self.assertIn("4 to 7 days", f.summary)
+        self.assertEqual(f.refs, ("idsa-asb-2019",))
+
+    def test_an_active_agent_the_isolate_is_not_susceptible_to_does_not_cover_it(self):
+        c = case(self.BASE)
+        for x in c["cultures"][0]["susceptibilities"]:
+            if x["loinc"] == "412-7":
+                x["interpretation"] = "R"
+        (f,) = by_rule(c, "pregnancy-bacteriuria")
+        self.assertIn("not reported susceptible to: piperacillin-tazobactam", f.summary)
+
+    def test_without_pregnancy_it_is_silent(self):
+        c = case(self.BASE)
+        c["prescriptions"][0]["end"] = "2026-10-23"
+        c["problems"] = [x for x in c["problems"] if not x["diagnosis"].startswith("ICD10:Z3A")]
+        self.assertEqual(by_rule(c, "pregnancy-bacteriuria"), [])
+
+    def test_below_the_threshold_or_without_a_count_it_is_silent(self):
+        for count in ("50000", None):
+            c = case(self.BASE)
+            c["prescriptions"][0]["end"] = "2026-10-23"
+            if count:
+                c["cultures"][0]["colony_count"]["value"] = count
+            else:
+                c["cultures"][0].pop("colony_count")
+            with self.subTest(count=count):
+                self.assertEqual(by_rule(c, "pregnancy-bacteriuria"), [])
+
+    def test_gbs_at_the_threshold_untreated_also_names_intrapartum_prophylaxis(self):
+        c = case(self.BASE)
+        c["prescriptions"][0]["end"] = "2026-10-23"
+        c["cultures"][0]["organism"] = GBS
+        c["cultures"][0]["susceptibilities"] = []
+        (f,) = by_rule(c, "pregnancy-bacteriuria")
+        self.assertEqual(f.type, "untreated-bacteriuria")
+        self.assertIn("intrapartum antibiotic prophylaxis", f.summary)
+        self.assertEqual(f.refs, ("idsa-asb-2019", "cdc-gbs-2010"))
+
+    def test_gbs_without_susceptibilities_is_covered_by_a_presumed_active_beta_lactam(self):
+        c = case(self.BASE)
+        c["prescriptions"][0]["end"] = "2026-10-23"
+        c["prescriptions"].append(AMPICILLIN)
+        c["cultures"][0]["organism"] = GBS
+        c["cultures"][0]["susceptibilities"] = []
+        self.assertEqual(by_rule(c, "pregnancy-bacteriuria"), [])
+
+    def test_gbs_below_the_threshold_gives_the_intrapartum_note(self):
+        c = case(self.BASE)
+        c["cultures"][0]["organism"] = GBS
+        c["cultures"][0]["susceptibilities"] = []
+        c["cultures"][0]["colony_count"]["value"] = "20000"
+        (f,) = by_rule(c, "pregnancy-bacteriuria")
+        self.assertEqual(f.type, "gbs-bacteriuria")
+        self.assertIn("no antibiotic is needed now", f.summary)
+        self.assertIn("Streptococcus agalactiae (group B streptococcus), 20,000 CFU/mL, resulted", " ".join(f.evidence))
+        self.assertNotIn("20,000 CFU/mL or more", " ".join(f.evidence))
+        self.assertEqual(f.refs, ("cdc-gbs-2010",))
+        self.assertIn("Why it matters: " + KB.why["pregnancy-bacteriuria/gbs"]["text"], f.evidence)
+
+
+def pneumonia_on_vancomycin():
+    """Ada Wong (row 32) with pneumonia instead of pyelonephritis: vancomycin, a negative MRSA nasal PCR 61 hours
+    before the newest charted time, and an E. coli urine culture."""
+    c = case("uti-esbl-mismatch-01")
+    c["problems"] = [{"title": "Community-acquired pneumonia", "diagnosis": "ICD10:J18.9", "begdate": "2026-10-20"}]
+    return c
+
+
+def pcr(c):
+    return c["labs"][-1]["results"][0]
+
+
+class MrsaPcrNegativeTests(unittest.TestCase):
+    """Stewardship, Batch B R10 (#227): vancomycin or linezolid in pneumonia 24 hours or more after a negative MRSA
+    nasal PCR, with no MRSA in any culture."""
+
+    def test_pneumonia_with_a_negative_pcr_fires_instead_of_the_vancomycin_review(self):
+        c = pneumonia_on_vancomycin()
+        (f,) = by_rule(c, "mrsa-pcr-negative")
+        self.assertEqual(f.key(), ("stewardship", "de-escalation", "Vancomycin"))
+        self.assertIn("MRSA nasal PCR not detected on 2026-10-20 (61 hours ago)", f.summary)
+        self.assertEqual(by_rule(c, "vancomycin-no-mrsa"), [])
+
+    def test_outside_pneumonia_it_is_silent(self):
+        self.assertEqual(by_rule(case("uti-esbl-mismatch-01"), "mrsa-pcr-negative"), [])
+
+    def test_a_detected_pcr_is_silent_and_keeps_vancomycin(self):
+        c = pneumonia_on_vancomycin()
+        pcr(c).update(value="Detected", snomed="260373001")
+        self.assertEqual(by_rule(c, "mrsa-pcr-negative"), [])
+        self.assertEqual(by_rule(c, "vancomycin-no-mrsa"), [])
+
+    def test_less_than_24_hours_after_the_pcr_is_silent(self):
+        c = pneumonia_on_vancomycin()
+        c["labs"][-1].update(collected="2026-10-22T09:00:00-04:00", resulted="2026-10-22T09:00:00-04:00")
+        self.assertEqual(by_rule(c, "mrsa-pcr-negative"), [])      # 23 hours before 08:00 on 10-23
+
+    def test_linezolid_counts(self):
+        c = pneumonia_on_vancomycin()
+        c["prescriptions"][1].update(drug="linezolid 600 MG Oral Tablet", rxnorm="311347", route="PO")
+        (f,) = by_rule(c, "mrsa-pcr-negative")
+        self.assertEqual(f.drug, "Linezolid")
+
+    def test_s_aureus_in_a_culture_is_silent(self):
+        c = pneumonia_on_vancomycin()
+        c["cultures"][0]["organism"] = {"snomed": "417943000", "text": "Methicillin susceptible Staphylococcus aureus"}
+        self.assertEqual(by_rule(c, "mrsa-pcr-negative"), [])
+
+
+def broad_course(agent=("piperacillin 4000 MG / tazobactam 500 MG Injection", "1659149")):
+    """Ada Wong's chart on a broad agent alone: E. coli in the urine resistant to ampicillin and cefazolin,
+    susceptible to ceftriaxone, resulted 48 hours before the newest charted time."""
+    c = case("uti-esbl-mismatch-01")
+    c["prescriptions"] = [{"drug": agent[0], "rxnorm": agent[1], "route": "IV", "start": "2026-10-20",
+                           "instructions": "IV"}]
+    cu = c["cultures"][0]
+    cu["resulted"] = "2026-10-21T08:00:00-04:00"
+    cu["susceptibilities"] = [
+        {"loinc": "28-1", "drug": "Ampicillin", "mic": ">=32", "units": "ug/mL", "interpretation": "R"},
+        {"loinc": "76-0", "drug": "Cefazolin", "mic": ">=64", "units": "ug/mL", "interpretation": "R"},
+        {"loinc": "141-2", "drug": "Ceftriaxone", "mic": "<=1", "units": "ug/mL", "interpretation": "S"},
+        {"loinc": "412-7", "drug": "Piperacillin+Tazobactam", "mic": "<=4", "units": "ug/mL", "interpretation": "S"}]
+    return c
+
+
+def set_test(c, loinc, interpretation, culture=0):
+    for x in c["cultures"][culture]["susceptibilities"]:
+        if x["loinc"] == loinc:
+            x["interpretation"] = interpretation
+            return
+    c["cultures"][culture]["susceptibilities"].append(
+        {"loinc": loinc, "drug": loinc, "mic": "1", "units": "ug/mL", "interpretation": interpretation})
+
+
+class NarrowToCultureTests(unittest.TestCase):
+    """Stewardship, Batch B R11 (#227): a broad agent 48 hours or more after a final isolate susceptible to a narrower
+    agent (ampicillin, cefazolin at the systemic breakpoint, ceftriaxone except for moderate-risk AmpC organisms)."""
+
+    def test_48_hours_after_the_result_it_names_the_narrowest_agent(self):
+        (f,) = by_rule(broad_course(), "narrow-to-culture")
+        self.assertEqual(f.key(), ("stewardship", "de-escalation", "Piperacillin-tazobactam"))
+        self.assertIn("Escherichia coli (urine) tested susceptible to ceftriaxone, resulted 48 hours ago", f.summary)
+        self.assertIn("Narrow to ceftriaxone", f.summary)
+
+    def test_before_48_hours_it_is_silent(self):
+        c = broad_course()
+        c["cultures"][0]["resulted"] = "2026-10-21T08:30:00-04:00"
+        self.assertEqual(by_rule(c, "narrow-to-culture"), [])
+
+    def test_ampicillin_then_cefazolin_come_first(self):
+        c = broad_course()
+        set_test(c, "76-0", "S")
+        (f,) = by_rule(c, "narrow-to-culture")
+        self.assertIn("Narrow to cefazolin", f.summary)
+        set_test(c, "28-1", "S")
+        (f,) = by_rule(c, "narrow-to-culture")
+        self.assertIn("Narrow to ampicillin", f.summary)
+
+    def test_the_cefazolin_urinary_surrogate_does_not_count(self):
+        c = broad_course()
+        set_test(c, "85422-4", "S")
+        (f,) = by_rule(c, "narrow-to-culture")
+        self.assertIn("Narrow to ceftriaxone", f.summary)
+
+    def test_cefepime_counts(self):
+        (f,) = by_rule(broad_course(("cefepime 2000 MG Injection", "1665088")), "narrow-to-culture")
+        self.assertEqual(f.drug, "Cefepime")
+
+    def test_a_moderate_risk_ampc_organism_is_not_narrowed_to_ceftriaxone(self):
+        c = broad_course()
+        c["cultures"][0]["organism"] = {"snomed": "414102007", "text": "Enterobacter cloacae complex"}
+        self.assertEqual(by_rule(c, "narrow-to-culture"), [])
+
+    def test_an_anaerobic_source_or_neutropenia_keeps_it_silent(self):
+        for code, title in (("K35.80", "Acute appendicitis"), ("D70.9", "Neutropenia"),
+                            ("E11.621", "Diabetic foot ulcer")):
+            c = broad_course()
+            c["problems"].append({"title": title, "diagnosis": f"ICD10:{code}", "begdate": "2026-10-20"})
+            with self.subTest(problem=title):
+                self.assertEqual(by_rule(c, "narrow-to-culture"), [])
+
+    def test_another_isolate_that_needs_the_broad_agent_keeps_it_silent(self):
+        c = broad_course()
+        blood = copy.deepcopy(c["cultures"][0])
+        blood.update(order_code="600-7", order_text="Bacteria identified in Blood by Culture",
+                     specimen={"snomed": "119297000", "text": "Blood specimen"})
+        blood.pop("colony_count")
+        c["cultures"].append(blood)
+        self.assertEqual(len(by_rule(c, "narrow-to-culture")), 1)   # both susceptible
+        set_test(c, "141-2", "R", culture=1)
+        self.assertEqual(by_rule(c, "narrow-to-culture"), [])
+
+    def test_a_narrow_agent_is_not_flagged(self):
+        self.assertEqual(by_rule(case("uti-esbl-mismatch-01"), "narrow-to-culture"), [])
+
+
+class VancomycinNoMrsaTests(unittest.TestCase):
+    """Stewardship, Batch B R12 (#227): vancomycin on day 4 or later with every culture final and no gram-positive
+    organism. Ada Wong (row 32) and Gil Barrett (row 23) fire."""
+
+    def test_day_4_with_a_gram_negative_isolate_fires(self):
+        (f,) = by_rule(case("uti-esbl-mismatch-01"), "vancomycin-no-mrsa")
+        self.assertEqual(f.key(), ("stewardship", "de-escalation", "Vancomycin"))
+        self.assertIn("Vancomycin on day 4 (since 2026-10-20)", f.summary)
+
+    def test_no_growth_everywhere_fires(self):
+        (f,) = by_rule(case("meningitis-young-negative-01"), "vancomycin-no-mrsa")
+        self.assertIn("Vancomycin on day 6", f.summary)
+
+    def test_day_3_is_silent(self):
+        c = case("uti-esbl-mismatch-01")
+        c["vitals"].pop()
+        self.assertEqual(by_rule(c, "vancomycin-no-mrsa"), [])
+
+    def test_a_pending_culture_is_silent(self):
+        c = case("meningitis-young-negative-01")
+        for k in ("resulted", "no_growth"):
+            c["cultures"][1].pop(k)
+        c["cultures"][1]["status"] = "pending"
+        self.assertEqual(by_rule(c, "vancomycin-no-mrsa"), [])
+
+    def test_a_gram_positive_or_unknown_organism_is_silent(self):
+        for organism in ({"snomed": "78065002", "text": "Enterococcus faecalis"},
+                         {"snomed": "9861002", "text": "Streptococcus pneumoniae"}):
+            c = case("uti-esbl-mismatch-01")
+            c["cultures"][0]["organism"] = organism
+            with self.subTest(organism=organism["text"]):
+                self.assertEqual(by_rule(c, "vancomycin-no-mrsa"), [])
+
+    def test_without_any_culture_it_is_silent(self):
+        c = case("uti-esbl-mismatch-01")
+        c["cultures"] = []
+        self.assertEqual(by_rule(c, "vancomycin-no-mrsa"), [])
+
+    def test_a_detected_mrsa_pcr_is_silent(self):
+        c = case("uti-esbl-mismatch-01")
+        pcr(c).update(value="Detected", snomed="260373001")
+        self.assertEqual(by_rule(c, "vancomycin-no-mrsa"), [])
+
+
+class CodedResultTests(unittest.TestCase):
+    def test_a_coded_result_is_read_from_the_case_and_a_number_stays_a_lab(self):
+        s = from_case(case("uti-esbl-mismatch-01"), KB)
+        (x,) = s.text_results
+        self.assertEqual((x.loinc, x.code, x.text), ("90001-9", "260415000", "Not detected"))
+        self.assertNotIn("90001-9", {lab.loinc for lab in s.labs})
+
+    def test_a_colony_count_with_a_comparator_or_comma_is_a_number(self):
+        from lvrules.snapshot import colony_count
+        self.assertEqual([colony_count(v) for v in (">100000", "> 100000", "10,000", ">=1000", "many")],
+                         [100000, 100000, 10000, 1000, None])
+
+
 class FhirAdapterTests(unittest.TestCase):
     """The same rules over OpenEMR's FHIR read-back of each case (fixtures/fhir, recorded with patches 0001 and 0002
     and the loader's start dates) give the same snapshot and the same findings as over the case file."""
@@ -798,7 +1075,7 @@ class FhirAdapterTests(unittest.TestCase):
             return sorted((p.agent or "", p.route, p.start, p.active_on(s.as_of.date())) for p in s.prescriptions)
 
         def cultures(s):
-            return sorted((c.specimen, c.final, c.organism_code or "", c.collected,
+            return sorted((c.specimen, c.final, c.organism_code or "", c.collected, c.resulted, c.colony_count or 0,
                            sorted((x.loinc, x.interpretation) for x in c.susceptibilities)) for c in s.cultures)
 
         def vitals(s):
@@ -807,6 +1084,9 @@ class FhirAdapterTests(unittest.TestCase):
 
         def labs(s):
             return sorted((x.loinc, x.value, x.resulted) for x in s.labs)
+
+        def coded(s):
+            return sorted((x.loinc, x.code or "", x.text, x.resulted) for x in s.text_results)
 
         for path in sorted(CASES.glob("*.json")):
             c = json.loads(path.read_text())
@@ -818,6 +1098,7 @@ class FhirAdapterTests(unittest.TestCase):
                 self.assertEqual(cultures(a), cultures(b))
                 self.assertEqual(vitals(a), vitals(b))
                 self.assertEqual(labs(a), labs(b))
+                self.assertEqual(coded(a), coded(b))
 
     def test_dates_are_judged_in_the_site_time_zone(self):
         # The newest charted time is 23:35 in New York, 03:35 the next day in UTC.
@@ -885,7 +1166,8 @@ class FhirAdapterTests(unittest.TestCase):
                 r["valueString"] = "264868006 (No growth)"
         s = from_fhir(resources, KB, SITE_TZ)
         self.assertEqual([(c.final, c.organism_code) for c in s.cultures], [(True, None)])
-        self.assertEqual(fhir_keys(resources, {"stewardship"}), [])
+        # No isolate, so no mismatch; a final culture with no growth leaves vancomycin's review (#227).
+        self.assertEqual(fhir_keys(resources, {"stewardship"}), [("stewardship", "de-escalation", "Vancomycin")])
 
 
 if __name__ == "__main__":

@@ -49,6 +49,8 @@ export const TYPE_LABELS: Record<string, string> = {
   "not-indicated": "Not indicated",
   "drug-interaction": "Drug interaction",
   "qt-prolongation": "QT prolongation",
+  "untreated-bacteriuria": "Untreated bacteriuria in pregnancy",
+  "gbs-bacteriuria": "Group B streptococcal bacteriuria in pregnancy",
 };
 
 export interface Explanation {

@@ -25,6 +25,7 @@ class Knowledge:
         self.why = {k: v for k, v in data.get("why", {}).items() if not k.startswith("_")}
         self.labs = {k: v for k, v in data.get("labs", {}).items() if not k.startswith("_")}
         self.interactions = {k: v for k, v in data.get("interactions", {}).items() if not k.startswith("_")}
+        self.result_codes = {k: v for k, v in data.get("result_codes", {}).items() if not k.startswith("_")}
 
     @classmethod
     def load(cls, path: Path = DEFAULT) -> "Knowledge":
