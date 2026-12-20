@@ -3973,3 +3973,25 @@ Agent: Claude Code
   save. Check in LocumView Clinical: Thea and Yara show suspected HIT, Quinn the two drug interactions.
 
 Agent: Claude Code
+
+## 226. Demo desktop: no password aging for the guest account (2026-12-19)
+
+- **Found:** after lv-demo01 was restarted, "LocumView Demo" (port 3391) stayed down. The demo session unit was
+  active, but its only process, `gdm-new-session`, hung and no session for `demo` existed. The journal showed
+  `pam_unix(gdm-autologin:account): expired password for user demo (password aged)`, then `chauthtok: conversation
+  failed`: the STIG's maximum password age (60 days) had expired the local `demo` account (last change 2026-10-21,
+  expiry 2026-12-20 UTC). Autologin cannot complete a forced password change, so the session never started and the
+  user-mode GNOME Remote Desktop on 3391 never came up. Independent of the restart itself; it would have happened at
+  the next session start anyway.
+- **Recovered (owner, on the VM):** `chage -d <today> demo`, then `systemctl restart gnome-headless-session@demo`
+  (the hung process is killed after the 90 s stop timeout). Port 3391 listening again; the demo desktop opened the EHR
+  login.
+- **Changed:** `packaging/remote-access/demo-user-root.sh` sets `chage -M -1 -I -1 demo` after locking the password.
+  The account's password is locked and never used (it only logs in through GDM autologin), so aging protects nothing
+  there and only breaks the guest desktop. Exception to the STIG maximum-password-age rule for this one account,
+  accepted by the owner (2026-12-19); other accounts keep the policy.
+- **Existing desktops:** the change applies when the script runs (new desktops, or a re-run). On a running demo
+  desktop, the owner runs `sudo chage -M -1 -I -1 demo` once.
+- **Verified:** `bash -n` on the script; the owner run on the existing demo desktop is listed above.
+
+Agent: Claude Code

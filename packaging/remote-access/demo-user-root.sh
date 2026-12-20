@@ -18,6 +18,10 @@ set -x
 # 1. Account: no wheel, password locked (no console/SSH login), home 700.
 id "$U" >/dev/null 2>&1 || useradd -m -c "LocumView demo (guest)" -s /bin/bash "$U"
 passwd -l "$U"
+# No password aging for demo (changelog #226). Its password is locked and never used; the account only logs in
+# through GDM autologin for the headless session. The STIG's 60-day maximum age still expired it, and an expired
+# password makes autologin hang on a forced change it cannot do: the session never starts and port 3391 stays closed.
+chage -M -1 -I -1 "$U"
 chmod 700 "/home/$U"
 id "$U"; ! id -nG "$U" | grep -qw wheel
 # In the bootc image the STIG locks the screen lock on, so the guest uses its own dconf profile, built into the
