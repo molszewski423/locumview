@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every case's findings through the real model, to see what the guard shows and withholds (synthetic cases only).
 
-    OLLAMA_URL=http://<ollama>:11434 python3 clinical/agent/try_explanations.py [case id ...]
+    MODEL_URL=http://<model server> python3 clinical/agent/try_explanations.py [case id ...]
 
 Prints, per finding, the explanation's status and its text or the guard's reason, then a count. Exits non-zero if the
 server's model is not the pinned one or any explanation was withheld or missing. It also reports whether each shown
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def main(ids: list[str]) -> int:
-    explainer = Explainer(os.environ["OLLAMA_URL"])
+    explainer = Explainer(os.environ["MODEL_URL"])
     try:
         explainer.check_model()
     except ModelUnavailable as error:

@@ -3973,3 +3973,38 @@ Agent: Claude Code
   save. Check in LocumView Clinical: Thea and Yara show suspected HIT, Quinn the two drug interactions.
 
 Agent: Claude Code
+
+## 228. Finding explanations by Qwen4 on llama-server (2026-12-28)
+
+- **Owner decision (2026-12-28):** the explainer moves from `gemma4:26b` on Ollama to Qwen4 35B-A3B on llama-server,
+  the homelab's shared local model, kept loaded on the GPU. Gemma had to load into the little GPU memory Qwen4 left and
+  ran mostly on the CPU.
+- **Comparison (synthetic cases only, local):** all 37 findings of the 32 cases, prompt v2, both models: both passed the
+  guard on 37 of 37. Gemma averaged 3.0 s and about 570 characters; Qwen4 3.7 s and about 820. Every added Qwen4 claim
+  checked against the finding came from the rule's summary (the HIT percentage and day, the apixaban dose advice, the
+  food-and-drink check, the WHO age threshold). Qwen4 sometimes judged the care ("a missed opportunity"), worked out a
+  number the rule did not state (days past the course) and used dashes. Gemma wrote one date as `2026-10 $\text{22}$`,
+  which the guard let through (22 is in the finding).
+- **Prompt v3** (`prompts/explain-v3.txt`; v2 unchanged): two or three sentences, at most 600 characters, no numbers
+  worked out from the finding, no judgment of the care, no dashes. With Qwen4: 37 of 37 shown, 36 of 37 "why" keys kept
+  (the apixaban one says "prescribing information" for the key "label"), mean 649 characters, longest 856, no dashes,
+  113 s for all 37. One wording slip to review: "suspected heparin-induced thrombocytopenia hit".
+- **Pin:** llama-server reports no digest. `model.json` now names the server, the two model files with their sha256
+  hashes and the llama.cpp build. Before explaining, the agent checks the alias, the loaded file's name and the build
+  through `/props`; `verify_model_files.py` checks the hashes on the model host (owner run, after any model file or
+  llama.cpp change). Weaker than Ollama's digest, by owner choice: a different file under the same name passes the
+  agent's check until the script runs. The Ollama path stays supported and tested, so a return to gemma is a
+  `model.json` change.
+- **Waiting:** llama-server answers one request at a time, so an explanation can wait behind a chat or coding answer;
+  the request timeout goes from 60 to 180 s.
+- **Settings renamed:** `OLLAMA_URL`, `OLLAMA_NAMESPACE`, `OLLAMA_APP` become `MODEL_URL`, `MODEL_NAMESPACE`,
+  `MODEL_APP`, and the network policy's port name is a site value, `MODEL_PORT` (it was fixed at `ollama`).
+- **Tests:** test_explain (14: both servers, the llama-server pin, the cache key) and test_service (21) and test_rules
+  pass; the real cases ran through `try_explanations.py` against llama-server, including the pin check.
+- **Deploy (owner, after merge):** in `k8s/clinical/site.env` replace the three `OLLAMA_*` lines with `MODEL_URL`
+  (the model server's Service and port), `MODEL_NAMESPACE`, `MODEL_APP` and `MODEL_PORT`; on the model host run
+  `python3 clinical/agent/verify_model_files.py <model directory>`; then pin the new agent image (a follow-up commit),
+  `scripts/clinical/verify-images.sh`, `kubectl diff -k k8s/clinical` (the agent's ConfigMap, its policy's port and
+  image), `kubectl apply -k k8s/clinical`. Explanations held in the running agent's memory are lost at the restart.
+
+Agent: Claude Code

@@ -63,17 +63,21 @@ OpenEMR 8.4.1 with LocumView's fix (`clinical/images/openemr/`), MariaDB, and th
      appear under each module.
 
 10. Finding explanations (Phase 9 lite M4 step 5; `clinical/agent/README.md`, Explanations): the agent asks the
-   in-cluster Ollama server to explain each finding, sending the finding only. The model and its digest are pinned in
-   `clinical/agent/model.json`; the agent refuses to explain if the server's copy differs.
-   - Add `OLLAMA_URL`, `OLLAMA_NAMESPACE` and `OLLAMA_APP` to `k8s/clinical/site.env` (see `site.env.example`). The
-     agent's network policy then allows it out to those pods, on their container port named `ollama`, and nowhere
-     else. If Ollama's namespace gets its own ingress policy, it must admit the agent (namespace `clinical`, label
-     `app=agent`).
+   in-cluster model server (llama-server since changelog #228, Ollama before) to explain each finding, sending the
+   finding only. The model and its pin are in `clinical/agent/model.json`; the agent refuses to explain if the server
+   runs anything else.
+   - Set `MODEL_URL`, `MODEL_NAMESPACE`, `MODEL_APP` and `MODEL_PORT` in `k8s/clinical/site.env` (see
+     `site.env.example`; they replace `OLLAMA_URL`, `OLLAMA_NAMESPACE` and `OLLAMA_APP` from #228). The agent's network
+     policy then allows it out to those pods, on that container port, and nowhere else. If the model server's namespace
+     gets its own ingress policy, it must admit the agent (namespace `clinical`, label `app=agent`).
+   - On a llama-server, run `python3 clinical/agent/verify_model_files.py <model directory>` on the model host after
+     any model file or llama.cpp change.
    - After the change merges, CI builds new agent and gateway images; a follow-up commit pins them. Then
-     `scripts/clinical/verify-images.sh`, `kubectl diff -k k8s/clinical` (the agent's ConfigMap gains `OLLAMA_URL`,
+     `scripts/clinical/verify-images.sh`, `kubectl diff -k k8s/clinical` (the agent's ConfigMap gains `MODEL_URL`,
      its policy the egress rule, both Deployments new images), `kubectl apply -k k8s/clinical`.
    - Launch the app from a scenario patient's chart: each finding shows "Explaining…", then the explanation, or says
-     why there is none. The first one after the model was unloaded takes longer (it loads, about 18 s).
+     why there is none. On Ollama, the first one after the model was unloaded takes longer (it loads, about 18 s); on
+     llama-server one may wait behind another request.
 
 11. The demo login and the nightly reset (changelog #178; `reset.yaml`):
    - `scripts/clinical/openemr-demo-user.sh` creates OpenEMR's shared demo user `demo` (Guest Pharmacist, access group

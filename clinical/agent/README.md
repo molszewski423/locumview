@@ -20,7 +20,7 @@ evidence and its references (title, source, PubMed id or DOI), the knowledge-bas
 It holds no EHR credential (owner decision, 2026-11-09); its only outbound request is to the model server, for
 explanations. It refuses a request without exactly one Patient and an Encounter,
 with unknown modules, or with more than 5,000 resources, and does not echo chart content in errors. `GET /healthz`
-reports the knowledge-base version. Settings: `SITE_TZ` (required), `KNOWLEDGE_FILE`, `CITATIONS_FILE`, `OLLAMA_URL`
+reports the knowledge-base version. Settings: `SITE_TZ` (required), `KNOWLEDGE_FILE`, `CITATIONS_FILE`, `MODEL_URL`
 and `MODEL_FILE`. Packages: `requirements.txt` (FastAPI and Uvicorn, hash-pinned, taken from the gateway's),
 `requirements-test.txt` (httpx for the test client). Image: `clinical/images/agent/`; deployment:
 `k8s/clinical/agent.yaml`.
@@ -30,21 +30,29 @@ and `MODEL_FILE`. Packages: `requirements.txt` (FastAPI and Uvicorn, hash-pinned
 `POST /v1/explanations` takes the same request as `/v1/findings`, runs the same rules, and has the local model
 (`explain.py`) explain each finding the rules made. Nobody can ask it to explain a finding of their own: the gateway
 sends only the chart. Owner decisions, 2026-11-09: `gemma4:26b` on the existing Ollama server, and explanations load
-after the findings, so a slow or missing model never holds the findings back.
+after the findings, so a slow or missing model never holds the findings back. 2026-12-28 (changelog #228): Qwen4
+35B-A3B on llama-server, the cluster's shared local model, with prompt v3. On all 37 findings of the 32 cases both
+models passed the guard; Qwen4 kept more of the rule's context, and gemma once garbled a date the guard let through.
 
 - **What the model sees:** one finding: its type, drug, summary, the data the rule used and its references' titles.
   Never the chart.
-- **Pinned:** `model.json` names the model, its digest, the prompt file (`prompts/explain-v2.txt`; v1 kept as it was) and the
-  generation options (temperature 0, a fixed seed). The service refuses to explain (503) unless the Ollama server's
-  copy of the model has that digest, so an evaluation build's explanations come from one known model. A new prompt is
-  a new file, and `model.json` points at it.
+- **Pinned:** `model.json` names the server, the model, its pin, the prompt file (`prompts/explain-v3.txt`; v1 and v2
+  kept as they were) and the generation options (temperature 0, a fixed seed). The service refuses to explain (503)
+  unless the server runs the pinned model, so an evaluation build's explanations come from one known model. On Ollama
+  the pin is the model's digest. llama-server reports no digest, so there the pin is the model files' names and sha256
+  hashes and the llama.cpp build: the service checks the alias, the loaded file's name and the build (`/props`), and
+  `verify_model_files.py` checks the hashes on the model host (owner run, after any file or llama.cpp change). That is
+  weaker than a digest: a different file under the same name passes the service's check until the script is run. A new
+  prompt is a new file, and `model.json` points at it.
+- **Waiting:** llama-server answers one request at a time, so an explanation can wait behind a chat or coding answer;
+  the request timeout is 180 s. Each finding is explained once and kept in memory.
 - **Guard:** an explanation is shown only if every number in it and every antimicrobial it names is already in the
   finding; antimicrobials are caught by their name stems, so one the knowledge base does not list is caught too,
   while classes (cephalosporins, carbapenems) are allowed. A reply that fails is withheld, never repaired; the app
   says so and the finding stands. It is a floor, not proof that the prose is right: a pharmacist reads it against the
   data shown beside it.
 - **Reply:** per finding `status` `ok` with `text`, `withheld` with `reason`, or `unavailable`, plus the model's name,
-  digest and prompt.
+  pin and prompt.
 
 ## How it fits together
 

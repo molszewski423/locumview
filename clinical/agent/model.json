@@ -1,7 +1,12 @@
 {
-  "_note": "The local model that writes finding explanations (plan M4, owner decision 2026-11-09: gemma4:26b, explanations after the findings). The agent refuses to explain if the Ollama server's copy of the model has a different digest. Change the prompt by adding a new file, never by editing one in use.",
-  "name": "gemma4:26b",
-  "digest": "sha256:5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
-  "prompt": "prompts/explain-v2.txt",
-  "options": {"temperature": 0, "seed": 7, "num_predict": 400}
+  "_note": "The local model that writes finding explanations (plan M4). Owner decisions: 2026-11-09 gemma4:26b on Ollama, explanations after the findings; 2026-12-28 Qwen4 35B-A3B on llama-server (changelog #228). llama-server reports no digest: the explainer checks the alias, the first file's name and the llama.cpp build against /props, and verify_model_files.py (owner run, on the model host) checks the files' hashes. Change the prompt by adding a new file, never by editing one in use.",
+  "server": "llama-server",
+  "name": "qwen4-35b-a3b",
+  "files": {
+    "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf": "sha256:0a55bfdb706aef740d138c4d1c4c0ac19ca4d715eaf5c37523bb0a028edc20e4",
+    "Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf": "sha256:419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+  },
+  "build": "b13759-fb64e154a",
+  "prompt": "prompts/explain-v3.txt",
+  "options": {"temperature": 0, "seed": 7, "max_tokens": 300}
 }

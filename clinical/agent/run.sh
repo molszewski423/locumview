@@ -3,7 +3,7 @@
 # installing the hash-pinned requirements first. The rules' own tests (test_rules.py) need no packages.
 #   clinical/agent/run.sh test
 #   clinical/agent/run.sh serve [port]      (local test: http on 127.0.0.1, default port 8090; SITE_TZ from the env,
-#                                            and OLLAMA_URL for explanations)
+#                                            and MODEL_URL for explanations)
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=docker.io/library/python@sha256:073ffebb96ae4d0ed73ccad59f08c47bd84af8a79f5258130f8458ac50ad9ff4  # pragma: allowlist secret (an image digest)
@@ -16,7 +16,7 @@ case "${1:-}" in
   serve)
     port=${2:-8090}
     exec podman run --rm --replace --name lv-clinical-agent --network host -e "SITE_TZ=${SITE_TZ:?set SITE_TZ}" \
-      -e "OLLAMA_URL=${OLLAMA_URL:-}" \
+      -e "MODEL_URL=${MODEL_URL:-}" \
       -v "$PWD/..:/clinical:ro,Z" -w /clinical/agent "$PY" \
       sh -c "$SETUP && /tmp/v/bin/uvicorn service:main --factory --host 127.0.0.1 --port $port --no-server-header"
     ;;
