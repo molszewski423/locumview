@@ -15,7 +15,7 @@ kind: ConfigMap
 metadata: {name: agent, namespace: clinical}
 data:
   SITE_TZ: SITE_TZ   # set from site.env: the site's IANA time zone, for example America/New_York
-  OLLAMA_URL: OLLAMA_URL   # set from site.env: the in-cluster Ollama Service, for finding explanations
+  MODEL_URL: MODEL_URL     # set from site.env: the in-cluster model server's Service, for finding explanations
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -67,8 +67,8 @@ spec:
     - from: [{podSelector: {matchLabels: {app: gateway}}}]
       ports: [{protocol: TCP, port: 8080}]
   egress:
-    # The Ollama server's pods (namespace and app label set from site.env), on the container port named "ollama".
+    # The model server's pods (namespace, app label and container port name set from site.env).
     - to:
-        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: OLLAMA_NAMESPACE}}
-          podSelector: {matchLabels: {app: OLLAMA_APP}}
-      ports: [{protocol: TCP, port: ollama}]
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: MODEL_NAMESPACE}}
+          podSelector: {matchLabels: {app: MODEL_APP}}
+      ports: [{protocol: TCP, port: MODEL_PORT}]

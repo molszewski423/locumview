@@ -7,13 +7,14 @@ sends, and only for the length of the request. Nothing is stored.
 
 POST /v1/explanations takes the same request, runs the same rules and has the local model explain each finding it
 found (explain.py): the explanations are of the service's own findings, so a caller cannot have the model explain, or
-seem to confirm, a finding the rules did not make. The model's only outbound request is to OLLAMA_URL, with the
+seem to confirm, a finding the rules did not make. The model's only outbound request is to MODEL_URL, with the
 finding, never the chart.
 
 Settings (environment): SITE_TZ (the site's IANA time zone, for example America/New_York; required, because the
 EHR returns UTC and the rules judge "today" by date), KNOWLEDGE_FILE and CITATIONS_FILE (defaults: the repository's
-clinical/agent/knowledge/antimicrobials.json and clinical/scenarios/citations.json), OLLAMA_URL (the Ollama server;
-without it /v1/explanations answers 503) and MODEL_FILE (default: model.json beside this file).
+clinical/agent/knowledge/antimicrobials.json and clinical/scenarios/citations.json), MODEL_URL (the model server,
+llama-server or Ollama as model.json says; OLLAMA_URL before changelog #228; without it /v1/explanations answers 503)
+and MODEL_FILE (default: model.json beside this file).
 """
 from __future__ import annotations
 
@@ -95,6 +96,6 @@ def create_app(kb: Knowledge, citations: dict, site_tz: str, explainer: Explaine
 def main() -> FastAPI:
     kb = Knowledge.load(Path(os.environ.get("KNOWLEDGE_FILE", DEFAULT_KNOWLEDGE)))
     citations = json.loads(Path(os.environ.get("CITATIONS_FILE", DEFAULT_CITATIONS)).read_text())["citations"]
-    ollama = os.environ.get("OLLAMA_URL")
-    explainer = Explainer(ollama, Path(os.environ.get("MODEL_FILE", DEFAULT_MODEL_FILE))) if ollama else None
+    url = os.environ.get("MODEL_URL")
+    explainer = Explainer(url, Path(os.environ.get("MODEL_FILE", DEFAULT_MODEL_FILE))) if url else None
     return create_app(kb, citations, os.environ["SITE_TZ"], explainer)

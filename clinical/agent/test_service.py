@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from lvrules import Knowledge
 from service import DEFAULT_CITATIONS, MAX_RESOURCES, create_app
-from test_explain import FakeOllama, explainer
+from test_explain import PINNED, FakeModelServer, explainer
 
 HERE = Path(__file__).resolve().parent
 CITATIONS = json.loads(DEFAULT_CITATIONS.read_text())["citations"]
@@ -99,7 +99,7 @@ class ServiceTests(unittest.TestCase):
 
 class ExplanationTests(unittest.TestCase):
     def test_a_reload_serves_the_explanation_from_memory(self):
-        fake = FakeOllama(reply="Levofloxacin is given IV while the patient is stable.")
+        fake = FakeModelServer(reply="Levofloxacin is given IV while the patient is stable.")
         client = self.client(fake)
         first = client.post("/v1/explanations", json={"resources": fixture("cap-levofloxacin-ivpo-01"), "modules": ["iv-to-po"]}).json()
         calls = len(fake.requests)
@@ -110,16 +110,16 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(a["text"], b["text"])
 
     def test_a_changed_finding_is_explained_again(self):
-        fake = FakeOllama(reply="Levofloxacin is given IV while the patient is stable.")
+        fake = FakeModelServer(reply="Levofloxacin is given IV while the patient is stable.")
         client = self.client(fake)
         client.post("/v1/explanations", json={"resources": fixture("cap-levofloxacin-ivpo-01"), "modules": ["iv-to-po"]})
-        chats = sum(u.endswith("/api/chat") for _, u, _ in fake.requests)
+        chats = sum(u.endswith("/chat/completions") for _, u, _ in fake.requests)
         resources = fixture("pyelo-kaerogenes-ivpo-01")           # another patient: other findings, other data
         client.post("/v1/explanations", json={"resources": resources})
-        self.assertGreater(sum(u.endswith("/api/chat") for _, u, _ in fake.requests), chats)
+        self.assertGreater(sum(u.endswith("/chat/completions") for _, u, _ in fake.requests), chats)
 
     def test_an_unavailable_model_is_tried_again(self):
-        fake = FakeOllama(fail=True)
+        fake = FakeModelServer(fail=True)
         exp = explainer(fake)
         finding = {"type": "t", "module": "m", "drug": "D", "summary": "s", "evidence": ["e"], "citations": []}
         self.assertEqual(exp.explain(finding)["status"], "unavailable")
@@ -129,28 +129,29 @@ class ExplanationTests(unittest.TestCase):
         return TestClient(create_app(Knowledge.load(), CITATIONS, "America/New_York", explainer(fake) if fake else None))
 
     def test_each_of_the_services_own_findings_is_explained(self):
-        fake = FakeOllama(reply="Levofloxacin is given IV while the patient is stable.")
+        fake = FakeModelServer(reply="Levofloxacin is given IV while the patient is stable.")
         reply = self.client(fake).post("/v1/explanations", json={"resources": fixture("cap-levofloxacin-ivpo-01"), "modules": ["iv-to-po"]})
         self.assertEqual(reply.status_code, 200)
         body = reply.json()
-        self.assertEqual(body["model"], {"name": "gemma4:26b", "digest": "sha256:" + "ab" * 32, "prompt": "prompts/explain-v2.txt"})
+        self.assertEqual(body["model"], {"name": "qwen4-35b-a3b", "server": "llama-server", "files": PINNED["files"],
+                                         "build": PINNED["build"], "prompt": "prompts/explain-v3.txt"})
         (e,) = body["explanations"]
         self.assertEqual((e["type"], e["drug"], e["status"]), ("iv-to-po-switch", "Levofloxacin", "ok"))
-        chat = [b for m, u, b in fake.requests if u.endswith("/api/chat")]
+        chat = [b for m, u, b in fake.requests if u.endswith("/v1/chat/completions")]
         self.assertEqual(len(chat), 1)
         sent = json.dumps(chat[0])
         self.assertNotIn("birthDate", sent)          # the finding goes to the model, never the chart
         self.assertNotIn("LV-cap-levofloxacin", sent)
 
     def test_a_reply_that_adds_a_drug_is_withheld(self):
-        fake = FakeOllama(reply="Switch to doxycycline.")
+        fake = FakeModelServer(reply="Switch to doxycycline.")
         (e,) = self.client(fake).post("/v1/explanations",
                                       json={"resources": fixture("cap-levofloxacin-ivpo-01"), "modules": ["iv-to-po"]}).json()["explanations"]
         self.assertEqual(e["status"], "withheld")
         self.assertNotIn("text", e)
 
     def test_no_findings_no_model_call(self):
-        fake = FakeOllama(fail=True)
+        fake = FakeModelServer(fail=True)
         reply = self.client(fake).post("/v1/explanations",
                                        json={"resources": fixture("cap-levofloxacin-ivpo-01"), "modules": ["stewardship"]})
         self.assertEqual(reply.json()["explanations"], [])
@@ -159,14 +160,14 @@ class ExplanationTests(unittest.TestCase):
     def test_without_a_model_or_with_the_wrong_one_the_route_says_so(self):
         body = {"resources": fixture("cap-levofloxacin-ivpo-01")}
         self.assertEqual(self.client(None).post("/v1/explanations", json=body).status_code, 503)
-        wrong = FakeOllama(models=[{"name": "gemma4:26b", "digest": "cd" * 32}])
+        wrong = FakeModelServer(props={**FakeModelServer().props, "build_info": "b14000-0000000"})
         reply = self.client(wrong).post("/v1/explanations", json=body)
         self.assertEqual(reply.status_code, 503)
-        self.assertEqual([u for m, u, b in wrong.requests if u.endswith("/api/chat")], [])
+        self.assertEqual([u for m, u, b in wrong.requests if u.endswith("/chat/completions")], [])
 
     def test_the_same_refusals_as_findings(self):
         resources = [r for r in fixture("cap-levofloxacin-ivpo-01") if r["resourceType"] != "Encounter"]
-        self.assertEqual(self.client(FakeOllama()).post("/v1/explanations", json={"resources": resources}).status_code,
+        self.assertEqual(self.client(FakeModelServer()).post("/v1/explanations", json={"resources": resources}).status_code,
                          422)
 
 
