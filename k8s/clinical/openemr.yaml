@@ -66,15 +66,21 @@ spec:
             - {name: OE_USER, value: admin}
             - {name: OE_PASS, valueFrom: {secretKeyRef: {name: clinical-db, key: admin}}}
           ports: [{containerPort: 80, name: http}]
+          # timeoutSeconds 5 (default 1): the login page takes 0.3 to 0.7 s on an idle node and over 1 s when the node is
+          # busy, so 1 s probes failed: the pod left the Service for minutes at a time and was restarted 94 times in 17
+          # hours, and desktops could not open the EHR (#230).
           readinessProbe:
             httpGet: {path: /interface/login/login.php, port: 80}
             initialDelaySeconds: 30
             periodSeconds: 15
+            timeoutSeconds: 5
             failureThreshold: 40
           livenessProbe:
             httpGet: {path: /interface/login/login.php, port: 80}
             initialDelaySeconds: 600
             periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 5
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: {drop: [NET_RAW]}
