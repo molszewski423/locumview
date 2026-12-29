@@ -4008,3 +4008,17 @@ Agent: Claude Code
   image), `kubectl apply -k k8s/clinical`. Explanations held in the running agent's memory are lost at the restart.
 
 Agent: Claude Code
+
+## 229. The agent image with Qwen4 explanations pinned (2026-12-28)
+
+- **Image:** clinical-images for the merge of #228 (commit 430091b): agent `sha256:809fd459…` (pulled: revision label
+  430091b, prompt v3 present). `scripts/clinical/verify-images.sh` verifies the signature and SBOM attestation of all
+  four pinned images. The gateway stays pinned: #228 changed only the app's test script, not the gateway image's code.
+- **Deploy (owner run, operator-laptop):** in `k8s/clinical/site.env` replace `OLLAMA_URL`, `OLLAMA_NAMESPACE` and
+  `OLLAMA_APP` with `MODEL_URL`, `MODEL_NAMESPACE`, `MODEL_APP` and `MODEL_PORT` (#228); on the model host
+  `python3 clinical/agent/verify_model_files.py <model directory>`; `scripts/clinical/verify-images.sh`;
+  `kubectl diff -k k8s/clinical` (the agent's ConfigMap, its policy's port, its image); `kubectl apply -k k8s/clinical`;
+  rollout status for the agent. Check in LocumView Clinical: a scenario patient's findings show explanations, the model
+  named qwen4-35b-a3b with prompt explain-v3.
+
+Agent: Claude Code

@@ -25,9 +25,9 @@ images:
     # and SBOM attestation verified by CI and by scripts/clinical/verify-images.sh 2026-11-30
     digest: sha256:9087176a65e7e13331a50617b674a2affa56edf2fbdf50a328fb384901241dee
   - name: git.lan/mike/locumview-clinical-agent
-    # commit 65d909a, clinical-images (Gitea run 592): knowledge base 0.14.0, Batch B rules R2, R4, R5, R8 (#224);
-    # signature and SBOM attestation verified by CI and by scripts/clinical/verify-images.sh 2026-11-30
-    digest: sha256:7bea528635b6ab51b2e9c028c7c41eb6be1e77c1ec53cf3f713246fc0978d361
+    # commit 430091b, clinical-images: explanations by Qwen4 on llama-server, prompt v3, MODEL_* settings (#228);
+    # signature and SBOM attestation verified by scripts/clinical/verify-images.sh 2026-12-28
+    digest: sha256:809fd459c4c64d2289367f7ff889545778a8610dbf3813beaeeb2e98d137a815
 
 # Site values (not secret, but site-specific): read from site.env by the replacements below and never applied.
 configMapGenerator:
