@@ -76,3 +76,13 @@ replacements:
       - select: {kind: StatefulSet, name: keycloak-db}
         fieldPaths:
           - "spec.template.spec.nodeSelector.[kubernetes.io/hostname]"
+  # The access layer (remote desktop proxy, Guacamole, Keycloak) on a node with CPU to spare: guacd encodes every
+  # desktop's screen (#231).
+  - source: {kind: ConfigMap, name: site-values, fieldPath: data.ACCESS_NODE}
+    targets:
+      - select: {kind: Deployment, name: guacd}
+        fieldPaths: ["spec.template.spec.nodeSelector.[kubernetes.io/hostname]"]
+      - select: {kind: Deployment, name: guacamole}
+        fieldPaths: ["spec.template.spec.nodeSelector.[kubernetes.io/hostname]"]
+      - select: {kind: Deployment, name: keycloak}
+        fieldPaths: ["spec.template.spec.nodeSelector.[kubernetes.io/hostname]"]

@@ -4035,3 +4035,18 @@ Agent: Claude Code
   `kubectl apply -k k8s/clinical` and rollout status for openemr (a pod restart, about 1 minute of EHR downtime).
 
 Agent: Claude Code
+
+## 231. The access layer on its own node (2026-12-28)
+
+- **Problem:** desktops were very slow. guacd, which encodes every desktop's screen, ran at a full core on the
+  cluster's smallest node (a 2-core low-power CPU), next to the EHR stack, with memory short and processes waiting on
+  disk. The scheduler had put guacd, Guacamole and Keycloak there; nothing pinned them.
+- **Change:** a new site value `ACCESS_NODE` (`site.env.example`) pins guacd, Guacamole and Keycloak through
+  `k8s/locumview/kustomization.yaml`. Choose a node with CPU to spare that is not the desktops' host. Applied live on
+  2026-12-28 by patching the three Deployments; the desktops accept RDP from the new node (checked) and the sign-in
+  page answers.
+- **Deploy (owner run, operator-laptop):** add `ACCESS_NODE=<node>` to `k8s/locumview/site.env`, then
+  `kubectl diff -k k8s/locumview` (no change expected when it matches the live node) and `kubectl apply -k k8s/locumview`.
+- **Next:** the EHR stack moves the same way (`CLINICAL_NODE`), with a data copy.
+
+Agent: Claude Code
