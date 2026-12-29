@@ -25,6 +25,7 @@ spec:
       labels: {app.kubernetes.io/name: keycloak, app.kubernetes.io/part-of: locumview}
     spec:
       automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/hostname: ACCESS_NODE}   # set from site.env (#231)
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
