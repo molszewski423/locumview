@@ -4022,3 +4022,16 @@ Agent: Claude Code
   named qwen4-35b-a3b with prompt explain-v3.
 
 Agent: Claude Code
+
+## 230. OpenEMR's health checks wait 5 seconds (2026-12-28)
+
+- **Problem:** desktops could not open the EHR. OpenEMR's readiness and liveness probes used the default 1 second
+  timeout; its login page takes 0.3 to 0.7 s on an idle node and more when the node is busy (the remote desktop proxy,
+  disk reads). Readiness failed 4485 times in 8 days, taking the pod out of the Service, and liveness restarted it 94
+  times in 17 hours.
+- **Change:** `k8s/clinical/openemr.yaml`: `timeoutSeconds: 5` on both probes, liveness `failureThreshold: 5` (2.5
+  minutes of failures before a restart).
+- **Deploy (owner run, operator-laptop):** `kubectl diff -k k8s/clinical` (only the openemr Deployment's probes), then
+  `kubectl apply -k k8s/clinical` and rollout status for openemr (a pod restart, about 1 minute of EHR downtime).
+
+Agent: Claude Code
